@@ -370,9 +370,9 @@
                 },
                 "DebugCameraComponent": {
                     "center": [
-                        26.95571517944336,
-                        12.253440856933594,
-                        72.29183197021484
+                        2.7259883880615234,
+                        44.594573974609375,
+                        -6.567387580871582
                     ],
                     "distance": 24.76100730895996,
                     "drawCenter": false,
@@ -387,10 +387,10 @@
                 "TransformComponent": {
                     "parent": null,
                     "rotation": [
-                        0.025867024436593056,
-                        -0.9740185141563416,
-                        0.1513461321592331,
-                        0.1664724498987198
+                        0.3571799695491791,
+                        0.2591601312160492,
+                        -0.10385219007730484,
+                        0.8913323283195496
                     ],
                     "scale": [
                         1.0,
@@ -398,9 +398,9 @@
                         1.0
                     ],
                     "translate": [
-                        34.79170227050781,
-                        19.766925811767578,
-                        94.54609680175781
+                        -6.876521110534668,
+                        61.69355392456055,
+                        -21.684404373168945
                     ]
                 }
             }
@@ -1620,6 +1620,1131 @@
                 }
             }
         },
+        "StagePreset_1": {
+            "components": {
+                "CollisionLayerComponent": {
+                    "layer": "Terrain"
+                },
+                "EditTag": {
+                    "name": "StagePreset_1",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kNormal",
+                    "castShadow": true,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kDefault",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/blackboard.png",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland1.gltf"
+                },
+                "StageComponent": {
+                    "stageColliderName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland1.gltf"
+                },
+                "TerrainMesh": null,
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        -0.2654549181461334,
+                        0.0,
+                        0.9641233086585999
+                    ],
+                    "scale": [
+                        2.0195999145507813,
+                        2.0196001529693604,
+                        2.0195999145507813
+                    ],
+                    "translate": [
+                        35.451107025146484,
+                        10.067680358886719,
+                        13.8125
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CollisionLayerComponent": {
+                        "layer": "Terrain"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kNormal",
+                        "castShadow": true,
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "drawOutline": false,
+                        "edgeColor": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "noise0",
+                        "receiveShadow": true,
+                        "renderMode": "kDefault",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "resources/game/ClockworksDisease/Model/primitive/Cylinder.gltf"
+                    },
+                    "StageComponent": {
+                        "stageColliderName": "resources/game/ClockworksDisease/Model/primitive/Cylinder.gltf"
+                    },
+                    "TerrainMesh": null,
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            28.840557098388672,
+                            0.9113578796386719,
+                            73.15335083007813
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\StagePreset.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/MaterialComponent/textureName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/HubStage/blackboard.png"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/MeshComponent/meshName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland1.gltf"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/StageComponent/stageColliderName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland1.gltf"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/rotation",
+                    "value": [
+                        0.0,
+                        -0.2654549181461334,
+                        0.0,
+                        0.9641233086585999
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/scale",
+                    "value": [
+                        2.0195999145507813,
+                        2.0196001529693604,
+                        2.0195999145507813
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        35.451107025146484,
+                        10.067680358886719,
+                        13.8125
+                    ]
+                }
+            ]
+        },
+        "StagePreset_1_2": {
+            "components": {
+                "CollisionLayerComponent": {
+                    "layer": "Terrain"
+                },
+                "EditTag": {
+                    "name": "StagePreset_1_2",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kNormal",
+                    "castShadow": true,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kDefault",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/blackboard.png",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                "StageComponent": {
+                    "stageColliderName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                "TerrainMesh": null,
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        -0.1825506091117859,
+                        0.9831964373588562
+                    ],
+                    "scale": [
+                        8.442723274230957,
+                        8.442723274230957,
+                        8.442721366882324
+                    ],
+                    "translate": [
+                        -6.119694232940674,
+                        2.1546177864074707,
+                        -10.406319618225098
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CollisionLayerComponent": {
+                        "layer": "Terrain"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kNormal",
+                        "castShadow": true,
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "drawOutline": false,
+                        "edgeColor": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "noise0",
+                        "receiveShadow": true,
+                        "renderMode": "kDefault",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "resources/game/ClockworksDisease/Model/primitive/Cylinder.gltf"
+                    },
+                    "StageComponent": {
+                        "stageColliderName": "resources/game/ClockworksDisease/Model/primitive/Cylinder.gltf"
+                    },
+                    "TerrainMesh": null,
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            28.840557098388672,
+                            0.9113578796386719,
+                            73.15335083007813
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\StagePreset.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/MaterialComponent/textureName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/HubStage/blackboard.png"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/MeshComponent/meshName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/StageComponent/stageColliderName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/rotation",
+                    "value": [
+                        0.0,
+                        0.0,
+                        -0.1825506091117859,
+                        0.9831964373588562
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/scale",
+                    "value": [
+                        8.442723274230957,
+                        8.442723274230957,
+                        8.442721366882324
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        -6.119694232940674,
+                        2.1546177864074707,
+                        -10.406319618225098
+                    ]
+                }
+            ]
+        },
+        "StagePreset_1_2_2": {
+            "components": {
+                "CollisionLayerComponent": {
+                    "layer": "Terrain"
+                },
+                "EditTag": {
+                    "name": "StagePreset_1_2_2",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kNormal",
+                    "castShadow": true,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kDefault",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/blackboard.png",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                "StageComponent": {
+                    "stageColliderName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                "TerrainMesh": null,
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.008777111768722534,
+                        0.9999614953994751
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        -32.99077606201172,
+                        14.167486190795898,
+                        -11.650789260864258
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CollisionLayerComponent": {
+                        "layer": "Terrain"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kNormal",
+                        "castShadow": true,
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "drawOutline": false,
+                        "edgeColor": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "noise0",
+                        "receiveShadow": true,
+                        "renderMode": "kDefault",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "resources/game/ClockworksDisease/Model/primitive/Cylinder.gltf"
+                    },
+                    "StageComponent": {
+                        "stageColliderName": "resources/game/ClockworksDisease/Model/primitive/Cylinder.gltf"
+                    },
+                    "TerrainMesh": null,
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            28.840557098388672,
+                            0.9113578796386719,
+                            73.15335083007813
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\StagePreset.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/MaterialComponent/textureName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/HubStage/blackboard.png"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/MeshComponent/meshName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/StageComponent/stageColliderName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/rotation",
+                    "value": [
+                        0.0,
+                        0.0,
+                        0.008777111768722534,
+                        0.9999614953994751
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        -32.99077606201172,
+                        14.167486190795898,
+                        -11.650789260864258
+                    ]
+                }
+            ]
+        },
+        "StagePreset_1_2_2_2": {
+            "components": {
+                "CollisionLayerComponent": {
+                    "layer": "Terrain"
+                },
+                "EditTag": {
+                    "name": "StagePreset_1_2_2_2",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kNormal",
+                    "castShadow": true,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kDefault",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/blackboard.png",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                "StageComponent": {
+                    "stageColliderName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                "TerrainMesh": null,
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.008777111768722534,
+                        0.9999614953994751
+                    ],
+                    "scale": [
+                        1.8399999141693115,
+                        1.8399999141693115,
+                        1.8399999141693115
+                    ],
+                    "translate": [
+                        32.062530517578125,
+                        8.062126159667969,
+                        21.69774055480957
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CollisionLayerComponent": {
+                        "layer": "Terrain"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kNormal",
+                        "castShadow": true,
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "drawOutline": false,
+                        "edgeColor": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "noise0",
+                        "receiveShadow": true,
+                        "renderMode": "kDefault",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "resources/game/ClockworksDisease/Model/primitive/Cylinder.gltf"
+                    },
+                    "StageComponent": {
+                        "stageColliderName": "resources/game/ClockworksDisease/Model/primitive/Cylinder.gltf"
+                    },
+                    "TerrainMesh": null,
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            28.840557098388672,
+                            0.9113578796386719,
+                            73.15335083007813
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\StagePreset.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/MaterialComponent/textureName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/HubStage/blackboard.png"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/MeshComponent/meshName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/StageComponent/stageColliderName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/rotation",
+                    "value": [
+                        0.0,
+                        0.0,
+                        0.008777111768722534,
+                        0.9999614953994751
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/scale",
+                    "value": [
+                        1.8399999141693115,
+                        1.8399999141693115,
+                        1.8399999141693115
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        32.062530517578125,
+                        8.062126159667969,
+                        21.69774055480957
+                    ]
+                }
+            ]
+        },
+        "StagePreset_1_2_2_2_2": {
+            "components": {
+                "CollisionLayerComponent": {
+                    "layer": "Terrain"
+                },
+                "EditTag": {
+                    "name": "StagePreset_1_2_2_2_2",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kNormal",
+                    "castShadow": true,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kDefault",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/blackboard.png",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                "StageComponent": {
+                    "stageColliderName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                "TerrainMesh": null,
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.004988246131688356,
+                        -0.5683001279830933,
+                        0.0072218929417431355,
+                        0.8227745294570923
+                    ],
+                    "scale": [
+                        1.8399999141693115,
+                        1.8399999141693115,
+                        1.8399999141693115
+                    ],
+                    "translate": [
+                        49.259403228759766,
+                        14.139564514160156,
+                        6.6612868309021
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CollisionLayerComponent": {
+                        "layer": "Terrain"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kNormal",
+                        "castShadow": true,
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "drawOutline": false,
+                        "edgeColor": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "noise0",
+                        "receiveShadow": true,
+                        "renderMode": "kDefault",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "resources/game/ClockworksDisease/Model/primitive/Cylinder.gltf"
+                    },
+                    "StageComponent": {
+                        "stageColliderName": "resources/game/ClockworksDisease/Model/primitive/Cylinder.gltf"
+                    },
+                    "TerrainMesh": null,
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            28.840557098388672,
+                            0.9113578796386719,
+                            73.15335083007813
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\StagePreset.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/MaterialComponent/textureName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/HubStage/blackboard.png"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/MeshComponent/meshName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/StageComponent/stageColliderName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/rotation",
+                    "value": [
+                        0.004988246131688356,
+                        -0.5683001279830933,
+                        0.0072218929417431355,
+                        0.8227745294570923
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/scale",
+                    "value": [
+                        1.8399999141693115,
+                        1.8399999141693115,
+                        1.8399999141693115
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        49.259403228759766,
+                        14.139564514160156,
+                        6.6612868309021
+                    ]
+                }
+            ]
+        },
+        "StagePreset_1_3": {
+            "components": {
+                "CollisionLayerComponent": {
+                    "layer": "Terrain"
+                },
+                "EditTag": {
+                    "name": "StagePreset_1_3",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kNormal",
+                    "castShadow": true,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kDefault",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/blackboard.png",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland1.gltf"
+                },
+                "StageComponent": {
+                    "stageColliderName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland1.gltf"
+                },
+                "TerrainMesh": null,
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        -2.5352181864946033e-07,
+                        0.8325527310371399,
+                        -2.5352181864946033e-07,
+                        0.5539458990097046
+                    ],
+                    "scale": [
+                        2.0195999145507813,
+                        2.0196001529693604,
+                        2.0195999145507813
+                    ],
+                    "translate": [
+                        41.7325439453125,
+                        12.263318061828613,
+                        8.487427711486816
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CollisionLayerComponent": {
+                        "layer": "Terrain"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kNormal",
+                        "castShadow": true,
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "drawOutline": false,
+                        "edgeColor": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "noise0",
+                        "receiveShadow": true,
+                        "renderMode": "kDefault",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "resources/game/ClockworksDisease/Model/primitive/Cylinder.gltf"
+                    },
+                    "StageComponent": {
+                        "stageColliderName": "resources/game/ClockworksDisease/Model/primitive/Cylinder.gltf"
+                    },
+                    "TerrainMesh": null,
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            28.840557098388672,
+                            0.9113578796386719,
+                            73.15335083007813
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\StagePreset.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/MaterialComponent/textureName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/HubStage/blackboard.png"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/MeshComponent/meshName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland1.gltf"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/StageComponent/stageColliderName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland1.gltf"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/rotation",
+                    "value": [
+                        -2.5352181864946033e-07,
+                        0.8325527310371399,
+                        -2.5352181864946033e-07,
+                        0.5539458990097046
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/scale",
+                    "value": [
+                        2.0195999145507813,
+                        2.0196001529693604,
+                        2.0195999145507813
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        41.7325439453125,
+                        12.263318061828613,
+                        8.487427711486816
+                    ]
+                }
+            ]
+        },
         "StagePreset_2": {
             "components": {
                 "CollisionLayerComponent": {
@@ -1762,7 +2887,7 @@
                     ],
                     "translate": [
                         48.98859405517578,
-                        2.331495761871338,
+                        -0.5987567901611328,
                         24.054473876953125
                     ]
                 }
@@ -2360,6 +3485,80 @@
                 }
             }
         },
+        "StagePreset_4_5_2_2_2": {
+            "components": {
+                "CollisionLayerComponent": {
+                    "layer": "Terrain"
+                },
+                "EditTag": {
+                    "name": "StagePreset_4_5_2_2_2",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kNormal",
+                    "castShadow": true,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kDefault",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "resources/game/ClockworksDisease/Model/StageMap/FlowerStage/blackboard.png",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/primitive/Cone.gltf"
+                },
+                "StageComponent": {
+                    "stageColliderName": "resources/game/ClockworksDisease/Model/primitive/Cone.gltf"
+                },
+                "TerrainMesh": null,
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        -0.0570795014500618,
+                        -0.10627631098031998,
+                        0.9920855760574341,
+                        -0.03483590856194496
+                    ],
+                    "scale": [
+                        3.16294264793396,
+                        5.6735334396362305,
+                        2.957521438598633
+                    ],
+                    "translate": [
+                        30.66579818725586,
+                        0.8254703879356384,
+                        28.767316818237305
+                    ]
+                }
+            }
+        },
         "StartDialogue": {
             "components": {
                 "DialogueComponent": {
@@ -2705,15 +3904,15 @@
                     "CapsuleCollider": {
                         "localP0": [
                             0.0,
-                            -0.05000000074505806,
+                            -0.05,
                             0.0
                         ],
                         "localP1": [
                             0.0,
-                            0.05000000074505806,
+                            0.05,
                             0.0
                         ],
-                        "radius": 0.44999998807907104
+                        "radius": 0.45
                     },
                     "CollisionBody": {
                         "type": "Dynamic"
@@ -2796,7 +3995,7 @@
                         "jumpSpeed": 5.0,
                         "loseDistance": 8.0,
                         "maxHeightDifference": 2.0,
-                        "walkSpeed": 1.399999976158142,
+                        "walkSpeed": 1.4,
                         "wanderRadius": 2.0
                     }
                 }
@@ -2805,12 +4004,40 @@
             "prefabOverrides": [
                 {
                     "op": "replace",
+                    "path": "/components/CapsuleCollider/localP0",
+                    "value": [
+                        0.0,
+                        -0.05000000074505806,
+                        0.0
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/CapsuleCollider/localP1",
+                    "value": [
+                        0.0,
+                        0.05000000074505806,
+                        0.0
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/CapsuleCollider/radius",
+                    "value": 0.44999998807907104
+                },
+                {
+                    "op": "replace",
                     "path": "/components/TransformComponent/translate",
                     "value": [
                         30.394882202148438,
                         0.4113502502441406,
                         48.125335693359375
                     ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/WanderHopEnemyComponent/walkSpeed",
+                    "value": 1.399999976158142
                 }
             ]
         },
@@ -2924,15 +4151,15 @@
                     "CapsuleCollider": {
                         "localP0": [
                             0.0,
-                            -0.05000000074505806,
+                            -0.05,
                             0.0
                         ],
                         "localP1": [
                             0.0,
-                            0.05000000074505806,
+                            0.05,
                             0.0
                         ],
-                        "radius": 0.44999998807907104
+                        "radius": 0.45
                     },
                     "CollisionBody": {
                         "type": "Dynamic"
@@ -3015,7 +4242,7 @@
                         "jumpSpeed": 5.0,
                         "loseDistance": 8.0,
                         "maxHeightDifference": 2.0,
-                        "walkSpeed": 1.399999976158142,
+                        "walkSpeed": 1.4,
                         "wanderRadius": 2.0
                     }
                 }
@@ -3024,12 +4251,40 @@
             "prefabOverrides": [
                 {
                     "op": "replace",
+                    "path": "/components/CapsuleCollider/localP0",
+                    "value": [
+                        0.0,
+                        -0.05000000074505806,
+                        0.0
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/CapsuleCollider/localP1",
+                    "value": [
+                        0.0,
+                        0.05000000074505806,
+                        0.0
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/CapsuleCollider/radius",
+                    "value": 0.44999998807907104
+                },
+                {
+                    "op": "replace",
                     "path": "/components/TransformComponent/translate",
                     "value": [
                         19.579315185546875,
                         0.41135406494140625,
                         51.41572570800781
                     ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/WanderHopEnemyComponent/walkSpeed",
+                    "value": 1.399999976158142
                 }
             ]
         },
@@ -3143,15 +4398,15 @@
                     "CapsuleCollider": {
                         "localP0": [
                             0.0,
-                            -0.05000000074505806,
+                            -0.05,
                             0.0
                         ],
                         "localP1": [
                             0.0,
-                            0.05000000074505806,
+                            0.05,
                             0.0
                         ],
-                        "radius": 0.44999998807907104
+                        "radius": 0.45
                     },
                     "CollisionBody": {
                         "type": "Dynamic"
@@ -3234,7 +4489,7 @@
                         "jumpSpeed": 5.0,
                         "loseDistance": 8.0,
                         "maxHeightDifference": 2.0,
-                        "walkSpeed": 1.399999976158142,
+                        "walkSpeed": 1.4,
                         "wanderRadius": 2.0
                     }
                 }
@@ -3243,12 +4498,40 @@
             "prefabOverrides": [
                 {
                     "op": "replace",
+                    "path": "/components/CapsuleCollider/localP0",
+                    "value": [
+                        0.0,
+                        -0.05000000074505806,
+                        0.0
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/CapsuleCollider/localP1",
+                    "value": [
+                        0.0,
+                        0.05000000074505806,
+                        0.0
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/CapsuleCollider/radius",
+                    "value": 0.44999998807907104
+                },
+                {
+                    "op": "replace",
                     "path": "/components/TransformComponent/translate",
                     "value": [
                         31.054033279418945,
                         0.4113578796386719,
                         59.3400764465332
                     ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/WanderHopEnemyComponent/walkSpeed",
+                    "value": 1.399999976158142
                 }
             ]
         },
@@ -3304,22 +4587,22 @@
                 },
                 "OBBCollider": {
                     "extents": [
-                        3.7617862224578857,
-                        15.641012191772461,
+                        6.668335914611816,
+                        18.087200164794922,
                         6.704807758331299
                     ]
                 },
                 "TransformComponent": {
                     "parent": null,
                     "rotation": [
-                        0.5200819373130798,
+                        0.5529797077178955,
                         0.0,
                         0.0,
-                        0.8541163802146912
+                        0.8331947326660156
                     ],
                     "scale": [
-                        3.7617862224578857,
-                        15.641012191772461,
+                        6.668335914611816,
+                        18.087200164794922,
                         6.704807758331299
                     ],
                     "translate": [
