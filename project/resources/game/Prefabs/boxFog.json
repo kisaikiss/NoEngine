@@ -1,0 +1,39 @@
+{
+    "components": {
+        "EditTag": {
+            "name": "boxFog",
+            "parent": null
+        },
+        "FogVolumeComponent": {
+            "density": 0.44999998807907104,
+            "edgeFade": 1.75,
+            "enabled": true,
+            "noiseFrequency": 0.6000000238418579,
+            "noiseStrength": 0.5,
+            "windVelocity": [
+                -0.5,
+                0.0,
+                0.8999999761581421
+            ]
+        },
+        "TransformComponent": {
+            "parent": null,
+            "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "scale": [
+                139.53810119628906,
+                3.0,
+                56.35580062866211
+            ],
+            "translate": [
+                29.93342399597168,
+                0.0,
+                -0.2842886447906494
+            ]
+        }
+    }
+}

@@ -370,9 +370,9 @@
                 },
                 "DebugCameraComponent": {
                     "center": [
-                        -63.95890808105469,
-                        56.44389343261719,
-                        31.532196044921875
+                        48.02729415893555,
+                        7.685365676879883,
+                        44.241920471191406
                     ],
                     "distance": 24.76100730895996,
                     "drawCenter": false,
@@ -387,10 +387,10 @@
                 "TransformComponent": {
                     "parent": null,
                     "rotation": [
-                        0.17868906259536743,
-                        0.7729801535606384,
-                        -0.24856255948543549,
-                        0.5556874871253967
+                        0.09740583598613739,
+                        0.2137148678302765,
+                        -0.021421333774924278,
+                        0.9717917442321777
                     ],
                     "scale": [
                         1.0,
@@ -398,9 +398,9 @@
                         1.0
                     ],
                     "translate": [
-                        -83.03082275390625,
-                        70.87605285644531,
-                        37.941734313964844
+                        37.8455810546875,
+                        12.599743843078613,
+                        22.212646484375
                     ]
                 }
             }
@@ -4099,6 +4099,201 @@
                     ]
                 }
             }
+        },
+        "warpBlock": {
+            "components": {
+                "CollisionLayerComponent": {
+                    "layer": "Item"
+                },
+                "EditTag": {
+                    "name": "warpBlock",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kAdd",
+                    "castShadow": true,
+                    "color": [
+                        6.098039150238037,
+                        0.6901960968971252,
+                        0.0,
+                        1.0
+                    ],
+                    "drawOutline": true,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kToon",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/gimmick/warpBlock.gltf"
+                },
+                "SphereCollider": {
+                    "localCenter": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "radius": 0.5
+                },
+                "StageTransitionComponent": {
+                    "destinationScene": "FlowerDimension",
+                    "returnPosition": [
+                        47.09550476074219,
+                        8.343963623046875,
+                        41.168914794921875
+                    ],
+                    "transitionTime": 0.5
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        50.008880615234375,
+                        9.570798873901367,
+                        45.73057174682617
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CollisionLayerComponent": {
+                        "layer": "Item"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kAdd",
+                        "castShadow": true,
+                        "color": [
+                            6.098039150238037,
+                            0.6901960968971252,
+                            0.0,
+                            1.0
+                        ],
+                        "drawOutline": true,
+                        "edgeColor": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "noise0",
+                        "receiveShadow": true,
+                        "renderMode": "kToon",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "resources/game/ClockworksDisease/Model/gimmick/warpBlock.gltf"
+                    },
+                    "SphereCollider": {
+                        "localCenter": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "radius": 0.5
+                    },
+                    "StageTransitionComponent": {
+                        "destinationScene": "GameScene",
+                        "returnPosition": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "transitionTime": 0.5
+                    },
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            1.512355923652649,
+                            0.8763733506202698,
+                            4.76885986328125
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\warpBlock.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/StageTransitionComponent/destinationScene",
+                    "value": "FlowerDimension"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/StageTransitionComponent/returnPosition",
+                    "value": [
+                        47.09550476074219,
+                        8.343963623046875,
+                        41.168914794921875
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        50.008880615234375,
+                        9.570798873901367,
+                        45.73057174682617
+                    ]
+                }
+            ]
         }
     },
     "renderPasses": [

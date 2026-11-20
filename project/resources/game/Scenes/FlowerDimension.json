@@ -370,9 +370,9 @@
                 },
                 "DebugCameraComponent": {
                     "center": [
-                        2.7259883880615234,
-                        44.594573974609375,
-                        -6.567387580871582
+                        -8.386232376098633,
+                        4.350215911865234,
+                        25.756887435913086
                     ],
                     "distance": 24.76100730895996,
                     "drawCenter": false,
@@ -387,10 +387,10 @@
                 "TransformComponent": {
                     "parent": null,
                     "rotation": [
-                        0.3571799695491791,
-                        0.2591601312160492,
-                        -0.10385219007730484,
-                        0.8913323283195496
+                        0.263383150100708,
+                        -0.39332032203674316,
+                        0.11868666112422943,
+                        0.872835636138916
                     ],
                     "scale": [
                         1.0,
@@ -398,9 +398,9 @@
                         1.0
                     ],
                     "translate": [
-                        -6.876521110534668,
-                        61.69355392456055,
-                        -21.684404373168945
+                        7.066810607910156,
+                        18.046621322631836,
+                        12.092351913452148
                     ]
                 }
             }
@@ -1106,7 +1106,7 @@
                     "rotationSpeed": 2.0,
                     "terrainAvoidanceAngularSpeed": 2.5,
                     "terrainAvoidanceStartRatio": 0.8500000238418579,
-                    "theta": 2.200000047683716
+                    "theta": 0.5
                 },
                 "GimmickGraphComponent": {
                     "graphPath": "resources/game/ClockworksDisease/GimmickGraph/NucleusDimension/StartEvent.json"
@@ -1125,9 +1125,9 @@
                         1.0
                     ],
                     "translate": [
-                        -16.781492233276367,
-                        13.644932746887207,
-                        18.198490142822266
+                        18.138240814208984,
+                        13.644933700561523,
+                        76.79139709472656
                     ]
                 },
                 "TransformRoutineComponent": {
@@ -1283,20 +1283,24 @@
                 "DialogueComponent": {
                     "defaultProfileId": "",
                     "enabled": true,
-                    "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
+                    "fontName": "resources/game/ClockworksDisease/Font/MsMincho/MS-PMincho-02.ttf",
                     "interactDistance": 3.0,
                     "interactable": true,
                     "lines": [
                         {
                             "profileId": "",
-                            "text": "いらっしゃい。レベルアップで貯めたSPを、スキルと交換できますよ。"
+                            "text": "来たな！！！さあ魔法を教えてやろうじゃないか！！！"
                         }
                     ],
-                    "portraitFrameCount": 1,
-                    "portraitTexture": "resources/game/ClockworksDisease/Texture/UI/SkillShop/ShopkeeperPortrait.png",
+                    "portraitFrameCount": 4,
+                    "portraitTexture": "resources/game/ClockworksDisease/Texture/Portrait/Striker.png",
                     "profiles": [],
-                    "voiceFiles": [],
-                    "voiceVolume": 0.0
+                    "voiceFiles": [
+                        "resources/game/ClockworksDisease/Sounds/Voice/Striker/01.wav",
+                        "resources/game/ClockworksDisease/Sounds/Voice/Striker/02.wav",
+                        "resources/game/ClockworksDisease/Sounds/Voice/Striker/03.wav"
+                    ],
+                    "voiceVolume": 1.0
                 },
                 "DialogueInteractPromptSettings": {
                     "interval": 0.5,
@@ -1505,6 +1509,45 @@
                 },
                 {
                     "op": "replace",
+                    "path": "/components/DialogueComponent/fontName",
+                    "value": "resources/game/ClockworksDisease/Font/MsMincho/MS-PMincho-02.ttf"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/DialogueComponent/lines",
+                    "value": [
+                        {
+                            "profileId": "",
+                            "text": "来たな！！！さあ魔法を教えてやろうじゃないか！！！"
+                        }
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/DialogueComponent/portraitFrameCount",
+                    "value": 4
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/DialogueComponent/portraitTexture",
+                    "value": "resources/game/ClockworksDisease/Texture/Portrait/Striker.png"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/DialogueComponent/voiceFiles",
+                    "value": [
+                        "resources/game/ClockworksDisease/Sounds/Voice/Striker/01.wav",
+                        "resources/game/ClockworksDisease/Sounds/Voice/Striker/02.wav",
+                        "resources/game/ClockworksDisease/Sounds/Voice/Striker/03.wav"
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/DialogueComponent/voiceVolume",
+                    "value": 1.0
+                },
+                {
+                    "op": "replace",
                     "path": "/components/MaterialComponent/renderMode",
                     "value": "kToon"
                 },
@@ -1542,6 +1585,376 @@
                             0.0
                         ],
                         "radius": 1.600000023841858
+                    }
+                }
+            ]
+        },
+        "SkillShopkeeper_2": {
+            "components": {
+                "DialogueAutoTriggerComponent": {
+                    "once": true,
+                    "radius": 5.400000095367432
+                },
+                "DialogueComponent": {
+                    "defaultProfileId": "",
+                    "enabled": true,
+                    "fontName": "resources/game/ClockworksDisease/Font/MsMincho/MS-PMincho-02.ttf",
+                    "interactDistance": 3.0,
+                    "interactable": false,
+                    "lines": [
+                        {
+                            "profileId": "",
+                            "text": "しゃあああああああああ！！！！！"
+                        },
+                        {
+                            "profileId": "",
+                            "text": "来たな！！ここは薄暗くて不安だったんだ！！！！"
+                        },
+                        {
+                            "profileId": "profile_1",
+                            "text": "....だれ？"
+                        },
+                        {
+                            "profileId": "",
+                            "text": "はあ？！！俺だよ！！カール・ストライカー！！！"
+                        },
+                        {
+                            "profileId": "",
+                            "text": "お前に魔法を教えたのは俺じゃないか！！"
+                        },
+                        {
+                            "profileId": "",
+                            "text": "魔法玉を集めたらいつも俺のところに来ていたじゃないか！！！"
+                        },
+                        {
+                            "profileId": "",
+                            "text": "これからも魔法玉を集めて！！！"
+                        },
+                        {
+                            "profileId": "",
+                            "text": "スキルポイントが溜まったら俺のところへ来るべきじゃないか！！！"
+                        },
+                        {
+                            "profileId": "",
+                            "text": "そしたら俺が魔法を教えるべきじゃないか！！！！！！！！！"
+                        },
+                        {
+                            "profileId": "profile_1",
+                            "text": "わかったわ、ストライカーさん..."
+                        }
+                    ],
+                    "portraitFrameCount": 4,
+                    "portraitTexture": "resources/game/ClockworksDisease/Texture/Portrait/Striker.png",
+                    "profiles": [
+                        {
+                            "fontName": "resources/game/ClockworksDisease/Font/Kiwi_Maru/KiwiMaru-Regular.ttf",
+                            "id": "profile_1",
+                            "portraitFrameCount": 6,
+                            "portraitTexture": "resources/game/ClockworksDisease/Texture/Portrait/player.png",
+                            "showPortrait": true,
+                            "textScale": 1.5,
+                            "voiceFiles": [
+                                "resources/game/ClockworksDisease/Sounds/Voice/Player/01.wav",
+                                "resources/game/ClockworksDisease/Sounds/Voice/Player/02.wav",
+                                "resources/game/ClockworksDisease/Sounds/Voice/Player/03.wav"
+                            ],
+                            "voiceVolume": 0.30000001192092896
+                        }
+                    ],
+                    "voiceFiles": [
+                        "resources/game/ClockworksDisease/Sounds/Voice/Striker/01.wav",
+                        "resources/game/ClockworksDisease/Sounds/Voice/Striker/02.wav",
+                        "resources/game/ClockworksDisease/Sounds/Voice/Striker/03.wav"
+                    ],
+                    "voiceVolume": 1.0
+                },
+                "EditTag": {
+                    "name": "SkillShopkeeper_2",
+                    "parent": null
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        -3.397086913992098e-07,
+                        0.8686854839324951,
+                        -3.397086913992098e-07,
+                        0.4953640401363373
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        -13.13863754272461,
+                        -0.275450736284256,
+                        30.254945755004883
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "AnimatorComponent": {
+                        "animationEvents": [],
+                        "animationSpeedMagnification": 1.0,
+                        "blendDuration": 0.20000000298023224,
+                        "currentAnimation": 0,
+                        "drawSkeleton": false,
+                        "enableSkinning": false,
+                        "loop": true
+                    },
+                    "CapsuleCollider": {
+                        "localP0": [
+                            0.0,
+                            0.5,
+                            0.0
+                        ],
+                        "localP1": [
+                            0.0,
+                            2.9000000953674316,
+                            0.0
+                        ],
+                        "radius": 0.699999988079071
+                    },
+                    "DialogueComponent": {
+                        "defaultProfileId": "",
+                        "enabled": true,
+                        "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
+                        "interactDistance": 3.0,
+                        "interactable": true,
+                        "lines": [
+                            {
+                                "profileId": "",
+                                "text": "いらっしゃい。レベルアップで貯めたSPを、スキルと交換できますよ。"
+                            }
+                        ],
+                        "portraitFrameCount": 1,
+                        "portraitTexture": "resources/game/ClockworksDisease/Texture/UI/SkillShop/ShopkeeperPortrait.png",
+                        "profiles": [],
+                        "voiceFiles": [],
+                        "voiceVolume": 0.0
+                    },
+                    "DialogueInteractPromptSettings": {
+                        "interval": 0.5,
+                        "offset": [
+                            0.0,
+                            4.099999904632568,
+                            0.0
+                        ],
+                        "size": 0.6000000238418579
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kNormal",
+                        "castShadow": true,
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "drawOutline": true,
+                        "edgeColor": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "noise0",
+                        "receiveShadow": true,
+                        "renderMode": "kDefault",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "resources/engine/Model/test/TD_girl/test7.gltf"
+                    },
+                    "SkillShopNpcTag": null,
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            5.400000095367432,
+                            0.0,
+                            -2.799999952316284
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\SkillShopkeeper.json",
+            "prefabOverrides": [
+                {
+                    "op": "remove",
+                    "path": "/components/AnimatorComponent"
+                },
+                {
+                    "op": "remove",
+                    "path": "/components/CapsuleCollider"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/DialogueComponent/fontName",
+                    "value": "resources/game/ClockworksDisease/Font/MsMincho/MS-PMincho-02.ttf"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/DialogueComponent/interactable",
+                    "value": false
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/DialogueComponent/lines",
+                    "value": [
+                        {
+                            "profileId": "",
+                            "text": "しゃあああああああああ！！！！！"
+                        },
+                        {
+                            "profileId": "",
+                            "text": "来たな！！ここは薄暗くて不安だったんだ！！！！"
+                        },
+                        {
+                            "profileId": "profile_1",
+                            "text": "....だれ？"
+                        },
+                        {
+                            "profileId": "",
+                            "text": "はあ？！！俺だよ！！カール・ストライカー！！！"
+                        },
+                        {
+                            "profileId": "",
+                            "text": "お前に魔法を教えたのは俺じゃないか！！"
+                        },
+                        {
+                            "profileId": "",
+                            "text": "魔法玉を集めたらいつも俺のところに来ていたじゃないか！！！"
+                        },
+                        {
+                            "profileId": "",
+                            "text": "これからも魔法玉を集めて！！！"
+                        },
+                        {
+                            "profileId": "",
+                            "text": "スキルポイントが溜まったら俺のところへ来るべきじゃないか！！！"
+                        },
+                        {
+                            "profileId": "",
+                            "text": "そしたら俺が魔法を教えるべきじゃないか！！！！！！！！！"
+                        },
+                        {
+                            "profileId": "profile_1",
+                            "text": "わかったわ、ストライカーさん..."
+                        }
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/DialogueComponent/portraitFrameCount",
+                    "value": 4
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/DialogueComponent/portraitTexture",
+                    "value": "resources/game/ClockworksDisease/Texture/Portrait/Striker.png"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/DialogueComponent/profiles",
+                    "value": [
+                        {
+                            "fontName": "resources/game/ClockworksDisease/Font/Kiwi_Maru/KiwiMaru-Regular.ttf",
+                            "id": "profile_1",
+                            "portraitFrameCount": 6,
+                            "portraitTexture": "resources/game/ClockworksDisease/Texture/Portrait/player.png",
+                            "showPortrait": true,
+                            "textScale": 1.5,
+                            "voiceFiles": [
+                                "resources/game/ClockworksDisease/Sounds/Voice/Player/01.wav",
+                                "resources/game/ClockworksDisease/Sounds/Voice/Player/02.wav",
+                                "resources/game/ClockworksDisease/Sounds/Voice/Player/03.wav"
+                            ],
+                            "voiceVolume": 0.30000001192092896
+                        }
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/DialogueComponent/voiceFiles",
+                    "value": [
+                        "resources/game/ClockworksDisease/Sounds/Voice/Striker/01.wav",
+                        "resources/game/ClockworksDisease/Sounds/Voice/Striker/02.wav",
+                        "resources/game/ClockworksDisease/Sounds/Voice/Striker/03.wav"
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/DialogueComponent/voiceVolume",
+                    "value": 1.0
+                },
+                {
+                    "op": "remove",
+                    "path": "/components/DialogueInteractPromptSettings"
+                },
+                {
+                    "op": "remove",
+                    "path": "/components/MaterialComponent"
+                },
+                {
+                    "op": "remove",
+                    "path": "/components/MeshComponent"
+                },
+                {
+                    "op": "remove",
+                    "path": "/components/SkillShopNpcTag"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/rotation",
+                    "value": [
+                        -3.397086913992098e-07,
+                        0.8686854839324951,
+                        -3.397086913992098e-07,
+                        0.4953640401363373
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        -13.13863754272461,
+                        -0.275450736284256,
+                        30.254945755004883
+                    ]
+                },
+                {
+                    "op": "add",
+                    "path": "/components/DialogueAutoTriggerComponent",
+                    "value": {
+                        "once": true,
+                        "radius": 5.400000095367432
                     }
                 }
             ]
@@ -3263,6 +3676,80 @@
                 }
             }
         },
+        "StagePreset_4_4_2": {
+            "components": {
+                "CollisionLayerComponent": {
+                    "layer": "Terrain"
+                },
+                "EditTag": {
+                    "name": "StagePreset_4_4_2",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kNormal",
+                    "castShadow": true,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kToon",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/StageMap/FlowerStage/head.gltf"
+                },
+                "StageComponent": {
+                    "stageColliderName": "resources/game/ClockworksDisease/Model/StageMap/FlowerStage/head.gltf"
+                },
+                "TerrainMesh": null,
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        9.189276397592039e-07,
+                        0.9999510049819946,
+                        -9.189276397592039e-07,
+                        0.009900790639221668
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        24.192283630371094,
+                        7.1290082931518555,
+                        86.05364227294922
+                    ]
+                }
+            }
+        },
         "StagePreset_4_5": {
             "components": {
                 "CollisionLayerComponent": {
@@ -3555,6 +4042,80 @@
                         30.66579818725586,
                         0.8254703879356384,
                         28.767316818237305
+                    ]
+                }
+            }
+        },
+        "StagePreset_4_5_2_2_2_2": {
+            "components": {
+                "CollisionLayerComponent": {
+                    "layer": "Terrain"
+                },
+                "EditTag": {
+                    "name": "StagePreset_4_5_2_2_2_2",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kNormal",
+                    "castShadow": true,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kDefault",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "resources/game/ClockworksDisease/Model/StageMap/FlowerStage/blackboard.png",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/item/ball.gltf"
+                },
+                "StageComponent": {
+                    "stageColliderName": "resources/game/ClockworksDisease/Model/item/ball.gltf"
+                },
+                "TerrainMesh": null,
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        13.12607192993164,
+                        6.544950485229492,
+                        13.12605094909668
+                    ],
+                    "translate": [
+                        13.206782341003418,
+                        -1.0346765518188477,
+                        28.76732063293457
                     ]
                 }
             }
@@ -4613,6 +5174,100 @@
                 }
             }
         },
+        "boxFog": {
+            "components": {
+                "EditTag": {
+                    "name": "boxFog",
+                    "parent": null
+                },
+                "FogVolumeComponent": {
+                    "density": 0.44999998807907104,
+                    "edgeFade": 1.75,
+                    "enabled": true,
+                    "noiseFrequency": 0.6000000238418579,
+                    "noiseStrength": 0.5,
+                    "windVelocity": [
+                        -0.5,
+                        0.0,
+                        0.8999999761581421
+                    ]
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        2403.822509765625,
+                        2.5,
+                        970.8413696289063
+                    ],
+                    "translate": [
+                        31.45361328125,
+                        -0.0886383056640625,
+                        41.741397857666016
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "FogVolumeComponent": {
+                        "density": 0.44999998807907104,
+                        "edgeFade": 1.75,
+                        "enabled": true,
+                        "noiseFrequency": 0.6000000238418579,
+                        "noiseStrength": 0.5,
+                        "windVelocity": [
+                            -0.5,
+                            0.0,
+                            0.8999999761581421
+                        ]
+                    },
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            139.53810119628906,
+                            3.0,
+                            56.35580062866211
+                        ],
+                        "translate": [
+                            29.93342399597168,
+                            0.0,
+                            -0.2842886447906494
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\boxFog.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/scale",
+                    "value": [
+                        2403.822509765625,
+                        2.5,
+                        970.8413696289063
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        31.45361328125,
+                        -0.0886383056640625,
+                        41.741397857666016
+                    ]
+                }
+            ]
+        },
         "box_2": {
             "components": {
                 "ColliderUpdateTag": null,
@@ -4921,6 +5576,84 @@
                         61.24013137817383,
                         6.464448928833008,
                         -27.37089729309082
+                    ]
+                }
+            }
+        },
+        "box_3": {
+            "components": {
+                "ColliderUpdateTag": null,
+                "CollisionLayerComponent": {
+                    "layer": "Terrain"
+                },
+                "EditTag": {
+                    "name": "box_3",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kNormal",
+                    "castShadow": true,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kDefault",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "resources/game/ClockworksDisease/Model/StageMap/FlowerStage/blackboard.png",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/primitive/box.gltf"
+                },
+                "OBBCollider": {
+                    "extents": [
+                        6.668335914611816,
+                        9.842787742614746,
+                        6.704807758331299
+                    ]
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.7098013162612915,
+                        0.0,
+                        0.0,
+                        0.704401969909668
+                    ],
+                    "scale": [
+                        6.668335914611816,
+                        9.842787742614746,
+                        6.704807758331299
+                    ],
+                    "translate": [
+                        24.302417755126953,
+                        3.4642162322998047,
+                        85.60231018066406
                     ]
                 }
             }
@@ -6064,6 +6797,201 @@
                     ]
                 }
             ]
+        },
+        "warpBlock": {
+            "components": {
+                "CollisionLayerComponent": {
+                    "layer": "Item"
+                },
+                "EditTag": {
+                    "name": "warpBlock",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kAdd",
+                    "castShadow": true,
+                    "color": [
+                        6.098039150238037,
+                        0.6901960968971252,
+                        0.0,
+                        1.0
+                    ],
+                    "drawOutline": true,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kToon",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/gimmick/warpBlock.gltf"
+                },
+                "SphereCollider": {
+                    "localCenter": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "radius": 0.5
+                },
+                "StageTransitionComponent": {
+                    "destinationScene": "NucleusDimension",
+                    "returnPosition": [
+                        24.458276748657227,
+                        8.216109275817871,
+                        78.89298248291016
+                    ],
+                    "transitionTime": 0.5
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        24.276851654052734,
+                        10.044591903686523,
+                        82.23241424560547
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CollisionLayerComponent": {
+                        "layer": "Item"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kAdd",
+                        "castShadow": true,
+                        "color": [
+                            6.098039150238037,
+                            0.6901960968971252,
+                            0.0,
+                            1.0
+                        ],
+                        "drawOutline": true,
+                        "edgeColor": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "noise0",
+                        "receiveShadow": true,
+                        "renderMode": "kToon",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "resources/game/ClockworksDisease/Model/gimmick/warpBlock.gltf"
+                    },
+                    "SphereCollider": {
+                        "localCenter": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "radius": 0.5
+                    },
+                    "StageTransitionComponent": {
+                        "destinationScene": "GameScene",
+                        "returnPosition": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "transitionTime": 0.5
+                    },
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            1.512355923652649,
+                            0.8763733506202698,
+                            4.76885986328125
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\warpBlock.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/StageTransitionComponent/destinationScene",
+                    "value": "NucleusDimension"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/StageTransitionComponent/returnPosition",
+                    "value": [
+                        24.458276748657227,
+                        8.216109275817871,
+                        78.89298248291016
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        24.276851654052734,
+                        10.044591903686523,
+                        82.23241424560547
+                    ]
+                }
+            ]
         }
     },
     "renderPasses": [
@@ -6178,15 +7106,15 @@
             "settings": {
                 "autoClear": false,
                 "chalkColor": [
-                    0.9,
-                    0.92,
-                    0.82
+                    0.7382378578186035,
+                    0.775307834148407,
+                    0.8790035843849182
                 ],
                 "chalkEnabled": true,
-                "chalkRoughness": 0.65,
-                "chalkSurfaceBrightness": 0.35,
-                "chalkThreshold": 0.015,
-                "chalkWidth": 1.6,
+                "chalkRoughness": 1.0,
+                "chalkSurfaceBrightness": 0.20499999821186066,
+                "chalkThreshold": 0.014999999664723873,
+                "chalkWidth": 1.100000023841858,
                 "clearDepth": false,
                 "depthOutput": "",
                 "inputs": {
@@ -6214,6 +7142,49 @@
                     "InputDepth": "MainDepth"
                 },
                 "maxCoCRadius": 0.0,
+                "outputs": [
+                    "MainColor"
+                ],
+                "targetCameraName": "GameCamera",
+                "targetCameraType": 0,
+                "uavOutputs": []
+            }
+        },
+        {
+            "name": "Fog integrate",
+            "settings": {
+                "ambient": 0.15000000596046448,
+                "autoClear": false,
+                "baseHeight": 0.0,
+                "clearDepth": false,
+                "density": 0.023000000044703484,
+                "depthOutput": "",
+                "heightFalloff": 0.03500000014901161,
+                "inputs": {
+                    "InputDepth": "MainDepth"
+                },
+                "maxDistance": 140.0,
+                "outputs": [],
+                "scatteringAlbedo": 0.8500000238418579,
+                "scatteringAnisotropy": 0.949999988079071,
+                "stepCount": 16,
+                "targetCameraName": "GameCamera",
+                "targetCameraType": 0,
+                "traceShadows": false,
+                "uavOutputs": [
+                    "VolumetricFog"
+                ]
+            }
+        },
+        {
+            "name": "Fog composite",
+            "settings": {
+                "autoClear": false,
+                "clearDepth": false,
+                "depthOutput": "",
+                "inputs": {
+                    "Fog": "VolumetricFog"
+                },
                 "outputs": [
                     "MainColor"
                 ],
@@ -6417,6 +7388,7 @@
         "DialogueAutoTriggerSystem",
         "DialogueInteractSystem",
         "DialogueSystem",
+        "SkillShopSystem",
         "PlayerAbilityDebugSystem",
         "LevelUpTextSystem",
         "ParticleEmitterSystem",
