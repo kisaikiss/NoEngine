@@ -12,6 +12,7 @@ void RegisterPlayerGameplay() {
 			}
 			if (!registry.Has<PlayerControlLockTag>(target)) registry.AddComponent<PlayerControlLockTag>(target);
 			if (auto* input = registry.GetComponent<PlayerInputComponent>(target)) *input = {};
+			if (auto* pistol = registry.GetComponent<PlayerPistolControlComponent>(target)) *pistol = {};
 			if (auto* velocity = registry.GetComponent<No::VelocityComponent>(target)) {
 				velocity->linear.x = 0.f;
 				velocity->linear.z = 0.f;

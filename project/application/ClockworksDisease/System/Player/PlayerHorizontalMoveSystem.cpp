@@ -20,6 +20,17 @@ void FacePlayerTowardsMoveDirection(No::TransformComponent* transform, const No:
 	transform->rotation = transform->rotation.Slerp(transform->rotation, newRotation, deltaTime * kSlerpScale);
 }
 
+void SetPlayerWorldFacing(No::Registry& registry, No::TransformComponent& transform, No::Vector3 direction) {
+	auto up = No::Vector3::UP;
+	if (const auto* parent = registry.GetComponent<No::TransformComponent>(transform.parent)) {
+		auto inverseParent = parent->MakeAffineMatrix4x4(registry);
+		inverseParent.Inverse();
+		direction = inverseParent.TransformNormal(direction);
+		up = inverseParent.TransformNormal(up);
+	}
+	transform.rotation.LookRotation(direction, up);
+}
+
 // 水平方向の単位ベクトルを、地面の法線が作る平面上に投影する
 No::Vector3 ProjectOnGroundPlane(const No::Vector3& horizontalDir, const No::Vector3& groundNormal) {
 	No::Vector3 projected = horizontalDir - groundNormal * horizontalDir.Dot(groundNormal);
@@ -82,7 +93,16 @@ void PlayerHorizontalMoveSystem::Update(No::Registry& registry, float deltaTime)
 
 		const auto backflipPhase = transientState->backflipPhase;
 		const bool isBackflipping = backflipPhase != PlayerBackflipPhase::kNone;
-		if (transientState->crouching || backflipPhase == PlayerBackflipPhase::kWindup
+		const bool aiming = playerAction->activeAction == PlayerActionType::kPistolAim;
+		if (aiming) {
+			const auto& inputDir = playerInput->moveAxis;
+			auto direction = GetPlayerMovementCameraRotation(registry, inputDir).RotateVector(inputDir);
+			direction.y = 0.f;
+			if (direction.LengthSquared() > 1e-6f) SetPlayerWorldFacing(registry, *transform, direction);
+			transientState->slopeY = 0.f;
+		}
+		if (aiming || transientState->crouching
+			|| backflipPhase == PlayerBackflipPhase::kWindup
 			|| backflipPhase == PlayerBackflipPhase::kLanding) {
 			if (particleEmitterSphere) particleEmitterSphere->active = false;
 			if (particleEmitter) particleEmitter->active = false;
@@ -99,15 +119,7 @@ void PlayerHorizontalMoveSystem::Update(No::Registry& registry, float deltaTime)
 				playerAction->elapsedTime += stepTime;
 
 				// モデルの正面を、発動時に確定したダッシュ方向へ合わせる。
-				No::Vector3 localDirection = dashDirection;
-				No::Vector3 localUp = No::Vector3::UP;
-				if (const auto* parent = registry.GetComponent<No::TransformComponent>(transform->parent)) {
-					auto inverseParent = parent->MakeAffineMatrix4x4(registry);
-					inverseParent.Inverse();
-					localDirection = inverseParent.TransformNormal(dashDirection);
-					localUp = inverseParent.TransformNormal(No::Vector3::UP);
-				}
-				transform->rotation.LookRotation(localDirection, localUp);
+				SetPlayerWorldFacing(registry, *transform, dashDirection);
 			}
 			transientState->slopeY = 0.f;
 			if (animator) animator->animationSpeedMagnification = 1.2f;

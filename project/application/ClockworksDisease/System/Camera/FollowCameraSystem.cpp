@@ -2,7 +2,6 @@
 #include "../../Component/Player/PlayerComponent.h"
 #include "../../Component/Camera/FollowCameraComponent.h"
 #include "../../Component/Camera/CameraIntroComponent.h"
-#include "../../Component/Game/GameProgressComponent.h"
 #include <array>
 
 namespace {
@@ -148,7 +147,7 @@ void FollowCameraSystem::Update(No::Registry& registry, float deltaTime) {
 		const auto angleDelta = [](float from, float to) {
 			return std::remainder(to - from, 2.0f * PI);
 		};
-		const bool manualControl = std::abs(hInput) > 0.01f || std::abs(vInput) > 0.01f || No::InputIsPress("ViewGoal");
+		const bool manualControl = std::abs(hInput) > 0.01f || std::abs(vInput) > 0.01f;
 		if (manualControl || !playerAllowsMovementYaw) followCameraVariables->movementReferenceLocked = false;
 		if (manualControl) {
 			followCameraVariables->manualControlTimer = std::max(followCameraVariables->autoFollowDelay, 0.0f);
@@ -423,23 +422,9 @@ void FollowCameraSystem::Update(No::Registry& registry, float deltaTime) {
 		followCameraVariables->cameraMoveVelocity = deltaTime > 1e-6f ? moved / deltaTime : No::Vector3::ZERO;
 		followCameraVariables->nominalMoveVelocity = followCameraVariables->cameraMoveVelocity;
 		followCameraVariables->collisionMotionActive = terrainCorrection;
-		followCameraVariables->nextRotation = transform->rotation;
-		float viewSpeed = followCameraVariables->playerViewSpeed;
-		if (No::InputIsPress("ViewGoal")) {
-			// ゴールオブジェクト座標を見る
-			for (auto goalItemE : registry.View<GoalItemTag, No::TransformComponent>()) {
-				No::Vector3 goalItemPos = registry.GetComponent<No::TransformComponent>(goalItemE)->GetWorldPosition(registry);
-				followCameraVariables->nextRotation.LookRotation(goalItemPos - transform->GetWorldPosition(registry), No::Vector3::UP);
-			}
-
-			viewSpeed = followCameraVariables->goalViewSpeed;
-		} else {
-			// プレイヤー + Offset座標を見る
-			cameraFollowPos.y += followCameraVariables->playerPosOffset;
-			followCameraVariables->nextRotation.LookRotation(cameraFollowPos - transform->GetWorldPosition(registry), No::Vector3::UP);
-		}
-
-		const float rotationAlpha = 1.0f - std::exp(-viewSpeed * deltaTime);
+		cameraFollowPos.y += followCameraVariables->playerPosOffset;
+		followCameraVariables->nextRotation.LookRotation(cameraFollowPos - transform->GetWorldPosition(registry), No::Vector3::UP);
+		const float rotationAlpha = 1.0f - std::exp(-followCameraVariables->playerViewSpeed * deltaTime);
 		transform->rotation = No::Quaternion::Slerp(transform->rotation, followCameraVariables->nextRotation, rotationAlpha);
 	
 	}

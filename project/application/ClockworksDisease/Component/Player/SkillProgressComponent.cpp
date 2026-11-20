@@ -122,6 +122,7 @@ void PlayerSkills::ApplyPurchasedAbilities(No::Registry& registry, No::Entity pl
 		case PlayerAbility::kHighJump: GrantTag<HighJumpTag>(registry, player); break;
 		case PlayerAbility::kMultiJump: GrantTag<MultiJumpTag>(registry, player); break;
 		case PlayerAbility::kMagicScaffold: GrantTag<CreateMagicScaffoldTag>(registry, player); break;
+		case PlayerAbility::kPistol: GrantTag<PistolTag>(registry, player); break;
 		case PlayerAbility::kNone: break;
 		}
 	}

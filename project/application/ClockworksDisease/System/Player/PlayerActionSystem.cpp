@@ -21,6 +21,8 @@ void PlayerActionSystem::Update(No::Registry& registry, float deltaTime) {
 		auto* player = registry.GetComponent<PlayerComponent>(entity);
 		auto* input = registry.GetComponent<PlayerInputComponent>(entity);
 		auto* action = registry.GetComponent<PlayerActionComponent>(entity);
+		auto* pistol = registry.GetComponent<PlayerPistolControlComponent>(entity);
+		if (pistol) pistol->fireRequested = false;
 		auto* ground = registry.GetComponent<No::GroundStateComponent>(entity);
 		auto* attackSensor = registry.GetComponent<No::CapsuleSensorComponent>(entity);
 		if (!attackSensor) attackSensor = registry.AddComponent<No::CapsuleSensorComponent>(entity);
@@ -67,6 +69,19 @@ void PlayerActionSystem::Update(No::Registry& registry, float deltaTime) {
 				velocity->linear.x = 0.f;
 				velocity->linear.z = 0.f;
 			}
+		}
+		const bool wasAiming = action->activeAction == PlayerActionType::kPistolAim;
+		if (!actionLocked && animator && ground->isGrounded
+			&& backflipPhase == PlayerBackflipPhase::kNone && (!move || (!move->crouching && !move->justJumped))
+			&& pistol && pistol->aimHeld && registry.Has<PistolTag>(entity)) {
+			action->activeAction = PlayerActionType::kPistolAim;
+			action->elapsedTime = wasAiming ? action->elapsedTime + deltaTime : 0.f;
+			pistol->fireRequested = pistol->fireTriggered;
+			continue;
+		}
+		if (wasAiming) {
+			action->activeAction = PlayerActionType::kNone;
+			action->elapsedTime = 0.f;
 		}
 		if (actionLocked || dashMovementLocked) continue;
 

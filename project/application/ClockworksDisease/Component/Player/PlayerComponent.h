@@ -92,6 +92,7 @@ enum class PlayerActionType {
 	kNone,
 	kAirDash,
 	kSpinAttack,
+	kPistolAim,
 };
 
 // 実行中アクションの共通状態。移動・物理Systemはこの状態を参照して効果を適用する。
@@ -100,6 +101,13 @@ struct PlayerActionComponent {
 	float elapsedTime = 0.0f;
 	No::Vector3 airDashDirection = No::Vector3::ZERO;
 	float animationSpeedBeforeSpinAttack = 1.0f;
+};
+
+// 銃の入力と、このフレームの発砲要求を保持する。シーンへの保存対象にはしない。
+struct PlayerPistolControlComponent {
+	bool aimHeld = false;
+	bool fireTriggered = false;
+	bool fireRequested = false;
 };
 
 // PlayerJumpSystem / PlayerHorizontalMoveSystem / PlayerVerticalVelocitySystem が共有する
@@ -129,6 +137,7 @@ enum class PlayerAbility {
 	kHighJump,
 	kAirDash,
 	kMagicScaffold,
+	kPistol,
 };
 
 struct LevelComponent {

@@ -111,7 +111,7 @@ void DialogueSystem::Update(No::Registry& registry, float deltaTime) {
 	}
 
 	// ボタン入力
-	if (No::InputIsTrigger("Talk")) {
+	if (No::InputIsTrigger("Talk") || No::InputIsTrigger("TalkOnPad")) {
 		if (!IsLineFullyShown()) {
 			// 途中なら全文を即表示する
 			charCount_ = totalChars_;

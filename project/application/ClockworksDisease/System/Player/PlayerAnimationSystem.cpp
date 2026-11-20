@@ -16,6 +16,12 @@ void PlayerAnimationSystem::Update(No::Registry& registry, float deltaTime) {
 		const auto* move = registry.GetComponent<PlayerMoveTransientComponent>(entity);
 		if (move && move->backflipPhase != PlayerBackflipPhase::kNone) continue;
 		animator->loop = true;
+		if (action && action->activeAction == PlayerActionType::kPistolAim) {
+			animator->animationSpeedMagnification = 1.0f;
+			// 銃口が待機ポーズの位置に残らないよう、構えには即座に切り替える。
+			if (animator->SetAnimation("PistolIdle")) animator->isBlending = false;
+			continue;
+		}
 		if (move && move->crouching) {
 			animator->animationSpeedMagnification = 1.0f;
 			animator->SetAnimation("Kneeling");

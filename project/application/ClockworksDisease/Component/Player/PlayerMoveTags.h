@@ -6,3 +6,5 @@ struct HighJumpTag{};
 struct AirDashTag{};
 
 struct CreateMagicScaffoldTag{};
+
+struct PistolTag {};

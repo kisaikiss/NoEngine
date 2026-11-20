@@ -55,6 +55,20 @@
             ]
         },
         {
+            "name": "射撃",
+            "skills": [
+                {
+                    "id": "pistol",
+                    "name": "銃を撃つ",
+                    "cost": 1,
+                    "iconTexture": "resources/game/ClockworksDisease/Texture/UI/XboxSeriesInput/Default/xbox_rb.png",
+                    "previewTexture": "resources/game/ClockworksDisease/Texture/UI/XboxSeriesInput/Default/xbox_button_color_x.png",
+                    "description": "地上で RB を押している間、銃を構える。\n構え中に X を押すたび、正面に1発撃つ。",
+                    "ability": "kPistol"
+                }
+            ]
+        },
+        {
             "name": "スタミナ",
             "skills": [
                 {
