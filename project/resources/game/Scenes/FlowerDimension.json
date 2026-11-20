@@ -1,5 +1,18 @@
 {
     "entities": {
+        "BGM": {
+            "components": {
+                "BgmComponent": {
+                    "filePath": "resources/game/ClockworksDisease/Sounds/BGM/flowerDimension.mp3",
+                    "loop": true,
+                    "volume": 0.5
+                },
+                "EditTag": {
+                    "name": "BGM",
+                    "parent": null
+                }
+            }
+        },
         "Camera": {
             "components": {
                 "CameraComponent": {
@@ -7346,6 +7359,7 @@
     ],
     "systems": [
         "EditSystem",
+        "BgmSystem",
         "MainStageProgressRestoreSystem",
         "PauseMenuSystem",
         "ModelLoadSystem",

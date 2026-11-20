@@ -1,9 +1,9 @@
+#include "stdafx.h"
 #include "Audio.h"
-
-#include "engine/Utilities/Conversion/ConvertString.h"
 
 #include <xaudio2.h>
 #include <mfapi.h>
+#include <mferror.h>
 #include <mfidl.h>
 #include <mfreadwrite.h>
 
@@ -16,32 +16,103 @@
 namespace NoEngine {
 
 namespace {
+struct SourceVoiceDeleter {
+	void operator()(IXAudio2SourceVoice* voice) const { voice->DestroyVoice(); }
+};
 
 struct SoundData {
-	WAVEFORMATEX* waveFormat = nullptr; // WAVEフォーマット
-	BYTE* pBuffer = nullptr; // 音声データ
-	IXAudio2SourceVoice* pSourceVoice = nullptr;
-	std::vector<BYTE> mediaData;
-	std::string name; // 名
 	std::wstring filePath;
+	std::unique_ptr<WAVEFORMATEX, decltype(&CoTaskMemFree)> waveFormat{ nullptr, CoTaskMemFree };
+	std::vector<BYTE> mediaData;
+	std::unique_ptr<IXAudio2SourceVoice, SourceVoiceDeleter> sourceVoice;
 };
 
 Microsoft::WRL::ComPtr<IXAudio2> xAudio2;
 IXAudio2MasteringVoice* masterVoice = nullptr;
 std::map<std::string, SoundData> soundData;
+
+SoundData* FindSound(const std::string& name) {
+	const auto found = soundData.find(name);
+	if (found != soundData.end()) return &found->second;
+
+	LogDebug("Sound not loaded: " + name);
+	return nullptr;
 }
 
-/// <summary>
-/// 音声データアンロード
-/// </summary>
-/// <param name="soundDataPointer">音声データのポインタ</param>
-static void SoundUnload(SoundData* soundDataPointer) {
-	//バッファのメモリを解放
-	delete[] soundDataPointer->pBuffer;
-	soundDataPointer->pBuffer = 0;
-	soundDataPointer->mediaData.clear();
-	CoTaskMemFree(soundDataPointer->waveFormat);
-	LogDebug("sound data unloaded. name : " + soundDataPointer->name);
+bool CheckAudioResult(HRESULT result, const char* operation, const std::string& name) {
+	if (SUCCEEDED(result)) return true;
+	LogWarning(std::string(operation) + " failed for '" + name + "' (HRESULT " + std::to_string(result) + ")");
+	return false;
+}
+
+HRESULT DecodeSound(const std::wstring& filePath, SoundData& sound) {
+	using Microsoft::WRL::ComPtr;
+	constexpr DWORD stream = static_cast<DWORD>(MF_SOURCE_READER_FIRST_AUDIO_STREAM);
+	ComPtr<IMFSourceReader> reader;
+	HRESULT result = MFCreateSourceReaderFromURL(filePath.c_str(), nullptr, reader.GetAddressOf());
+	if (FAILED(result)) return result;
+
+	ComPtr<IMFMediaType> mediaType;
+	result = MFCreateMediaType(mediaType.GetAddressOf());
+	if (FAILED(result)) return result;
+	result = mediaType->SetGUID(MF_MT_MAJOR_TYPE, MFMediaType_Audio);
+	if (FAILED(result)) return result;
+	result = mediaType->SetGUID(MF_MT_SUBTYPE, MFAudioFormat_PCM);
+	if (FAILED(result)) return result;
+	result = reader->SetCurrentMediaType(stream, nullptr, mediaType.Get());
+	if (FAILED(result)) return result;
+	result = reader->GetCurrentMediaType(stream, mediaType.ReleaseAndGetAddressOf());
+	if (FAILED(result)) return result;
+
+	WAVEFORMATEX* waveFormat = nullptr;
+	result = MFCreateWaveFormatExFromMFMediaType(mediaType.Get(), &waveFormat, nullptr);
+	sound.waveFormat.reset(waveFormat);
+	if (FAILED(result)) return result;
+
+	DWORD flags = 0;
+	do {
+		ComPtr<IMFSample> sample;
+		result = reader->ReadSample(stream, 0, nullptr, &flags, nullptr, sample.GetAddressOf());
+		if (FAILED(result)) return result;
+		if (flags & (MF_SOURCE_READERF_ERROR | MF_SOURCE_READERF_CURRENTMEDIATYPECHANGED)) {
+			return MF_E_INVALIDMEDIATYPE;
+		}
+		if (!sample) continue;
+
+		ComPtr<IMFMediaBuffer> buffer;
+		result = sample->ConvertToContiguousBuffer(buffer.GetAddressOf());
+		if (FAILED(result)) return result;
+		DWORD byteCount = 0;
+		result = buffer->GetCurrentLength(&byteCount);
+		if (FAILED(result)) return result;
+		if (byteCount == 0) continue;
+
+		const size_t offset = sound.mediaData.size();
+		if (byteCount > XAUDIO2_MAX_BUFFER_BYTES - offset) return MF_E_INVALIDMEDIATYPE;
+		sound.mediaData.resize(offset + byteCount);
+
+		BYTE* bytes = nullptr;
+		result = buffer->Lock(&bytes, nullptr, nullptr);
+		if (FAILED(result)) return result;
+		memcpy(sound.mediaData.data() + offset, bytes, byteCount);
+		buffer->Unlock();
+	} while (!(flags & MF_SOURCE_READERF_ENDOFSTREAM));
+
+	return sound.mediaData.empty() ? MF_E_INVALIDMEDIATYPE : S_OK;
+}
+
+bool StartSound(IXAudio2SourceVoice& voice, const SoundData& sound,
+	const std::string& name, float volume, bool loop) {
+	XAUDIO2_BUFFER buffer{};
+	buffer.pAudioData = sound.mediaData.data();
+	buffer.Flags = XAUDIO2_END_OF_STREAM;
+	buffer.AudioBytes = static_cast<UINT32>(sound.mediaData.size());
+	buffer.LoopCount = loop ? XAUDIO2_LOOP_INFINITE : 0;
+
+	return CheckAudioResult(voice.SetVolume(volume), "SetVolume", name)
+		&& CheckAudioResult(voice.SubmitSourceBuffer(&buffer), "SubmitSourceBuffer", name)
+		&& CheckAudioResult(voice.Start(), "Start", name);
+}
 }
 
 void AudioInitialize() {
@@ -53,201 +124,89 @@ void AudioInitialize() {
 }
 
 void AudioShutdown() {
-	xAudio2.Reset();
 	for (auto& [key, sound] : soundData) {
-		SoundUnload(&sound);
+		sound.sourceVoice.reset();
 	}
+	xAudio2.Reset();
+	masterVoice = nullptr;
+	soundData.clear();
 	MFShutdown();
 	LogInfo("Audio Finalized\n");
 }
 
 namespace Asset {
-
-void SoundLoad(std::wstring filePath, std::string name) {
-	LogDebug("Sound load begin. filePath : " + ConvertString(filePath) + ", name : " + name + "\n");
-
-	//まだ読み込んでいなければ
-	if (soundData[name].filePath != filePath) {
-		if (soundData[name].name != name) {
-			soundData[name].name = name;
-		} else {
-			LogDebug("SoundData_name : " + name + " is already taken\n");
-			assert(false);
-			return;
-		}
-
-		soundData[name].filePath = filePath;
-
-	} else {
-		LogDebug("filePath : " + ConvertString(filePath) + " is already loaded\n");
-		return;
+bool SoundLoad(const std::wstring& filePath, const std::string& name) {
+	if (filePath.empty() || name.empty() || !xAudio2) {
+		LogWarning("Sound could not be loaded: " + name);
+		return false;
 	}
-	//ソースリーダの作成
-	IMFSourceReader* pMFSourceReader = nullptr;
-	HRESULT hr = MFCreateSourceReaderFromURL(filePath.c_str(), NULL, &pMFSourceReader);
-	assert(SUCCEEDED(hr));
-	//メディアタイプの取得
-	IMFMediaType* pMFMediaType = nullptr;
-	MFCreateMediaType(&pMFMediaType);
-	pMFMediaType->SetGUID(MF_MT_MAJOR_TYPE, MFMediaType_Audio);
-	pMFMediaType->SetGUID(MF_MT_SUBTYPE, MFAudioFormat_PCM);
-	hr = pMFSourceReader->SetCurrentMediaType(static_cast<DWORD>(MF_SOURCE_READER_FIRST_AUDIO_STREAM), nullptr, pMFMediaType);
-	assert(SUCCEEDED(hr));
-
-	pMFMediaType->Release();
-	pMFMediaType = nullptr;
-	hr = pMFSourceReader->GetCurrentMediaType(static_cast<DWORD>(MF_SOURCE_READER_FIRST_AUDIO_STREAM), &pMFMediaType);
-	assert(SUCCEEDED(hr));
-
-
-	//オーディオデータ形式の作成
-	hr = MFCreateWaveFormatExFromMFMediaType(pMFMediaType, &soundData[name].waveFormat, nullptr);
-	assert(SUCCEEDED(hr));
-
-	pMFMediaType->Release();
-
-	while (true) {
-		IMFSample* pMFSample{ nullptr };
-		DWORD dwStreamFlags{ 0 };
-		pMFSourceReader->ReadSample(static_cast<DWORD>(MF_SOURCE_READER_FIRST_AUDIO_STREAM), 0, nullptr, &dwStreamFlags, nullptr, &pMFSample);
-
-		if (dwStreamFlags & MF_SOURCE_READERF_ENDOFSTREAM) {
-			break;
-		}
-
-		IMFMediaBuffer* pMFMediaBuffer{ nullptr };
-		pMFSample->ConvertToContiguousBuffer(&pMFMediaBuffer);
-
-		BYTE* pBuffer{ nullptr };
-		DWORD cbCurrentLength{ 0 };
-		pMFMediaBuffer->Lock(&pBuffer, nullptr, &cbCurrentLength);
-
-		soundData[name].mediaData.resize(soundData[name].mediaData.size() + cbCurrentLength);
-		memcpy(soundData[name].mediaData.data() + soundData[name].mediaData.size() - cbCurrentLength, pBuffer, cbCurrentLength);
-
-		pMFMediaBuffer->Unlock();
-
-		pMFMediaBuffer->Release();
-		pMFSample->Release();
-
+	if (const auto found = soundData.find(name); found != soundData.end()) {
+		if (found->second.filePath == filePath) return true;
+		LogWarning("Sound name is already taken: " + name);
+		return false;
 	}
 
-	pMFSourceReader->Release();
+	SoundData sound;
+	sound.filePath = filePath;
+	if (!CheckAudioResult(DecodeSound(filePath, sound), "SoundLoad", name)) return false;
 
-	//波形フォーマットを元にSourceVoiceの生成
-	hr = xAudio2->CreateSourceVoice(&soundData[name].pSourceVoice, soundData[name].waveFormat);
-	assert(SUCCEEDED(hr));
-	LogDebug("Sound load Succes! filePath : " + ConvertString(filePath) + ", name : " + name + "\n");
+	IXAudio2SourceVoice* voice = nullptr;
+	if (!CheckAudioResult(xAudio2->CreateSourceVoice(&voice, sound.waveFormat.get()),
+		"CreateSourceVoice", name)) return false;
+	sound.sourceVoice.reset(voice);
+	soundData.emplace(name, std::move(sound));
+	return true;
 }
 
-void SoundUnload(std::string name) {
-	if (soundData[name].name != name) {
-		LogDebug("This sound name is Not Found. name : " + name + "\n");
-		return;
-	}
-	//バッファのメモリを解放
-	delete[] soundData[name].pBuffer;
-	soundData[name].pBuffer = 0;
-	soundData[name].mediaData.clear();
-	soundData[name].waveFormat = {};
-	LogDebug("sound data unloaded. name : " + name + "\n");
+void SoundUnload(const std::string& name) {
+	soundData.erase(name);
 }
 
-void SoundPlay(std::string name, float volume, bool isLoop) {
-	if (soundData[name].name != name) {
-		LogDebug("This sound name is Not Found. name : " + name + "\n");
-		return;
-	}
-	HRESULT result;
-
-	//再生する波形データの設定
-	XAUDIO2_BUFFER buf{};
-	if (isLoop) {
-		buf.LoopCount = XAUDIO2_LOOP_INFINITE;
-	}
-	buf.pAudioData = soundData[name].mediaData.data();
-	buf.Flags = XAUDIO2_END_OF_STREAM;
-	buf.AudioBytes = sizeof(BYTE) * static_cast<UINT32>(soundData[name].mediaData.size());
-
-	//波形データの再生
-	result = soundData[name].pSourceVoice->SubmitSourceBuffer(&buf);
-	result = soundData[name].pSourceVoice->Start();
-	assert(SUCCEEDED(result));
-	soundData[name].pSourceVoice->SetVolume(volume);
+bool SoundPlay(const std::string& name, float volume, bool isLoop) {
+	auto* sound = FindSound(name);
+	return sound && StartSound(*sound->sourceVoice, *sound, name, volume, isLoop);
 }
 
 void SoundEffectPlay(std::string name, float volume) {
-	if (soundData[name].name != name) {
-		LogDebug("This sound name is Not Found. name : " + name + "\n");
-		return;
-	}
-	IXAudio2SourceVoice* pSourceVoice;
-	HRESULT hr = xAudio2->CreateSourceVoice(&pSourceVoice, soundData[name].waveFormat);
+	auto* sound = FindSound(name);
+	if (!sound) return;
 
-	//再生する波形データの設定
-	XAUDIO2_BUFFER buf{};
-	buf.pAudioData = soundData[name].mediaData.data();
-	buf.Flags = XAUDIO2_END_OF_STREAM;
-	buf.AudioBytes = sizeof(BYTE) * static_cast<UINT32>(soundData[name].mediaData.size());
-
-	//波形データの再生
-	hr = pSourceVoice->SubmitSourceBuffer(&buf);
-	hr = pSourceVoice->Start();
-	assert(SUCCEEDED(hr));
-	pSourceVoice->SetVolume(volume);
+	IXAudio2SourceVoice* voice = nullptr;
+	if (!CheckAudioResult(xAudio2->CreateSourceVoice(&voice, sound->waveFormat.get()),
+		"CreateSourceVoice", name)) return;
+	if (!StartSound(*voice, *sound, name, volume, false)) voice->DestroyVoice();
 }
 
-void SoundStop(std::string name) {
-	if (soundData[name].name != name) {
-		LogDebug("This sound name is Not Found. name : " + name + "\n");
-		return;
-	}
-	HRESULT hr = soundData[name].pSourceVoice->Stop();
-	if (FAILED(hr)) {
-		LogDebug("SoundStop Failed : " + name);
-		assert(false);
-	}
-	
+bool SoundStop(const std::string& name) {
+	auto* sound = FindSound(name);
+	return sound && CheckAudioResult(sound->sourceVoice->Stop(), "Stop", name);
+}
+
+bool SoundResume(const std::string& name) {
+	auto* sound = FindSound(name);
+	return sound && CheckAudioResult(sound->sourceVoice->Start(), "Resume", name);
 }
 
 void SoundCompleteStop(std::string name) {
-	if (soundData[name].name != name) {
-		LogDebug("This sound name is Not Found. name : " + name + "\n");
-		return;
+	if (SoundStop(name)) {
+		CheckAudioResult(soundData.at(name).sourceVoice->FlushSourceBuffers(), "FlushSourceBuffers", name);
 	}
-	HRESULT hr = soundData[name].pSourceVoice->Stop();
-	assert(SUCCEEDED(hr));
-	hr = soundData[name].pSourceVoice->FlushSourceBuffers();
-	assert(SUCCEEDED(hr));
 }
 
 void SoundAllCompleteStop() {
-	for (auto& data : soundData) {
-		HRESULT hr = data.second.pSourceVoice->Stop();
-		assert(SUCCEEDED(hr));
-		hr = data.second.pSourceVoice->FlushSourceBuffers();
-		assert(SUCCEEDED(hr));
+	for (const auto& [name, sound] : soundData) {
+		if (CheckAudioResult(sound.sourceVoice->Stop(), "Stop", name)) {
+			CheckAudioResult(sound.sourceVoice->FlushSourceBuffers(), "FlushSourceBuffers", name);
+		}
 	}
 }
 
 void SetVolume(std::string name, float volume) {
-	if (soundData[name].name != name) {
-		LogDebug("This sound name is Not Found. name : " + name + "\n");
-		return;
-	}
-	soundData[name].pSourceVoice->SetVolume(volume);
+	if (auto* sound = FindSound(name)) sound->sourceVoice->SetVolume(volume);
 }
 
 void SetPitch(std::string name, float pitch) {
-	if (soundData[name].name != name) {
-		LogDebug("This sound name is Not Found. name : " + name + "\n");
-		return;
-	}
-	soundData[name].pSourceVoice->SetFrequencyRatio(pitch);
+	if (auto* sound = FindSound(name)) sound->sourceVoice->SetFrequencyRatio(pitch);
 }
-
-
 }
-
-
 }

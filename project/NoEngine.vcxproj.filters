@@ -59,6 +59,7 @@
     <ClCompile Include="application\ClockworksDisease\Component\UI\NumberDisplayComponent.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\UI\GameClearInputSystem.cpp" />
     <ClCompile Include="engine\Assets\Audio\Audio.cpp" />
+    <ClCompile Include="engine\Assets\Audio\BgmPlayer.cpp" />
     <ClCompile Include="engine\Functions\Renderer\Primitive.cpp" />
     <ClCompile Include="application\TestApp\System\TestSystem.cpp" />
     <ClCompile Include="engine\Assets\Model\ModelLoader.cpp" />
@@ -211,6 +212,7 @@
     <ClCompile Include="engine\Functions\Renderer\PipelineState\StateObjectManager.cpp" />
     <ClCompile Include="engine\Functions\ECS\System\Loader\SpriteLoadSystem.cpp" />
     <ClCompile Include="engine\Functions\ECS\System\Loader\FontLoadSystem.cpp" />
+    <ClCompile Include="engine\Functions\ECS\System\Audio\BgmSystem.cpp" />
     <ClCompile Include="engine\Functions\Renderer\Initializer\PostEffectInitialzer.cpp" />
     <ClCompile Include="engine\Functions\Renderer\RenderPass\PostEffect\GrayscalePass.cpp" />
     <ClCompile Include="engine\Functions\Input\InputConfig.cpp" />
@@ -259,6 +261,7 @@
     <ClCompile Include="application\ClockworksDisease\Component\UI\UserInterfaceComponent.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\UI\StaminaUISystem.cpp" />
     <ClCompile Include="engine\Functions\ECS\Component\Asset\TextComponent.cpp" />
+    <ClCompile Include="engine\Functions\ECS\Component\Asset\BgmComponent.cpp" />
     <ClCompile Include="engine\Assets\Font\FontManager.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\UI\LevelUpTextSystem.cpp" />
     <ClCompile Include="engine\Functions\Renderer\RenderPass\Rasterization\ParticlePass.cpp" />
@@ -377,11 +380,13 @@
   <ItemGroup>
     <ClInclude Include="application\ClockworksDisease\System\UI\GameClearInputSystem.h" />
     <ClInclude Include="engine\Assets\Audio\Audio.h" />
+    <ClInclude Include="engine\Assets\Audio\BgmPlayer.h" />
     <ClInclude Include="engine\Functions\ECS\Component\Asset\LightComponent.h" />
     <ClInclude Include="engine\Functions\ECS\Component\Asset\FogVolumeComponent.h" />
     <ClInclude Include="engine\Functions\ECS\EventBus.h" />
     <ClInclude Include="engine\Functions\ECS\Event\SceneChangeEvent.h" />
     <ClInclude Include="engine\Functions\ECS\Event\SceneReloadEvent.h" />
+    <ClInclude Include="engine\Functions\ECS\Event\BgmRequestEvent.h" />
     <ClInclude Include="engine\Functions\Renderer\Primitive.h" />
     <ClInclude Include="application\TestApp\System\TestSystem.h" />
     <ClInclude Include="engine\Assets\Model\Animation.h" />
@@ -636,6 +641,7 @@
     <ClInclude Include="externals\magic_enum\magic_enum.hpp" />
     <ClInclude Include="engine\Functions\Command\EditCommand\FunctionCommand.h" />
     <ClInclude Include="engine\Functions\ECS\Component\Asset\TextComponent.h" />
+    <ClInclude Include="engine\Functions\ECS\Component\Asset\BgmComponent.h" />
     <ClInclude Include="engine\Assets\Font\Font.h" />
     <ClInclude Include="engine\Assets\Font\FontManager.h" />
     <ClInclude Include="application\ClockworksDisease\System\UI\LevelUpTextSystem.h" />
@@ -724,6 +730,7 @@
     <ClInclude Include="engine\Editor\Panels\SystemListPanel.h" />
     <ClInclude Include="engine\Editor\Panels\EditorWindowManager.h" />
     <ClInclude Include="engine\Functions\ECS\System\Loader\FontLoadSystem.h" />
+    <ClInclude Include="engine\Functions\ECS\System\Audio\BgmSystem.h" />
     <ClInclude Include="application\ClockworksDisease\Component\Dialogue\DialogueComponent.h" />
     <ClInclude Include="application\ClockworksDisease\System\Dialogue\DialogueInteractSystem.h" />
     <ClInclude Include="application\ClockworksDisease\System\Dialogue\DialogueSystem.h" />

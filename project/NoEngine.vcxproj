@@ -298,6 +298,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClCompile Include="engine\Functions\ECS\Component\Asset\AnimatorComponent.cpp" />
     <ClCompile Include="engine\Functions\ECS\Component\Asset\DissolveComponent.cpp" />
     <ClCompile Include="engine\Functions\ECS\Component\Asset\TextComponent.cpp" />
+    <ClCompile Include="engine\Functions\ECS\Component\Asset\BgmComponent.cpp" />
     <ClCompile Include="engine\Functions\ECS\Component\Common\FloatingComponent.cpp" />
     <ClCompile Include="engine\Functions\ECS\Component\Common\RotationalVelocityComponent.cpp" />
     <ClCompile Include="engine\Functions\ECS\Component\Common\TransformRoutineComponent.cpp" />
@@ -320,6 +321,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClCompile Include="engine\Functions\ECS\Component\Common\VelocityComponent.cpp" />
     <ClCompile Include="engine\Functions\ECS\System\Camera\CameraSystem.cpp" />
     <ClCompile Include="engine\Assets\Audio\Audio.cpp" />
+    <ClCompile Include="engine\Assets\Audio\BgmPlayer.cpp" />
     <ClCompile Include="engine\Editor\DataDriven\SceneSerializer.cpp" />
     <ClCompile Include="engine\Editor\Utilities\EditUtils.cpp" />
     <ClCompile Include="engine\Editor\Utilities\MultiEdit.cpp" />
@@ -357,6 +359,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClCompile Include="engine\Functions\ECS\System\Loader\ModelLoadSystem.cpp" />
     <ClCompile Include="engine\Functions\ECS\System\Loader\SpriteLoadSystem.cpp" />
     <ClCompile Include="engine\Functions\ECS\System\Loader\FontLoadSystem.cpp" />
+    <ClCompile Include="engine\Functions\ECS\System\Audio\BgmSystem.cpp" />
     <ClCompile Include="engine\Functions\ECS\System\Movement\Movement2DSystem.cpp" />
     <ClCompile Include="engine\Functions\ECS\System\Movement\MovementSystem.cpp" />
     <ClCompile Include="engine\Functions\ECS\System\Collision\NarrowPhase2DSystem.cpp" />
@@ -671,6 +674,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClInclude Include="engine\Functions\Command\EditCommand\RemoveComponentCommand.h" />
     <ClInclude Include="engine\Functions\ECS\Component\Asset\DissolveComponent.h" />
     <ClInclude Include="engine\Functions\ECS\Component\Asset\TextComponent.h" />
+    <ClInclude Include="engine\Functions\ECS\Component\Asset\BgmComponent.h" />
     <ClInclude Include="engine\Functions\ECS\Component\Common\FloatingComponent.h" />
     <ClInclude Include="engine\Functions\ECS\Component\Common\RotationalVelocityComponent.h" />
     <ClInclude Include="engine\Functions\ECS\Component\Common\TransformRoutineComponent.h" />
@@ -687,6 +691,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClInclude Include="engine\Functions\ECS\Event\CollisionEvents.h" />
     <ClInclude Include="engine\Functions\ECS\System\Camera\CameraSystem.h" />
     <ClInclude Include="engine\Assets\Audio\Audio.h" />
+    <ClInclude Include="engine\Assets\Audio\BgmPlayer.h" />
     <ClInclude Include="engine\Editor\Reflection\ComponentRegistry.h" />
     <ClInclude Include="engine\Editor\DataDriven\SceneSerializer.h" />
     <ClInclude Include="engine\Editor\Utilities\EditUtils.h" />
@@ -702,6 +707,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClInclude Include="engine\Functions\ECS\EventBus.h" />
     <ClInclude Include="engine\Functions\ECS\Event\SceneChangeEvent.h" />
     <ClInclude Include="engine\Functions\ECS\Event\SceneReloadEvent.h" />
+    <ClInclude Include="engine\Functions\ECS\Event\BgmRequestEvent.h" />
     <ClInclude Include="engine\Functions\ECS\System\Collision\CollisionResolutionSystem.h" />
     <ClInclude Include="engine\Functions\ECS\Component\Common\TriggerComponent.h" />
     <ClInclude Include="engine\Functions\ECS\Component\Common\EventLinkComponent.h" />
@@ -728,6 +734,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClInclude Include="engine\Functions\ECS\System\Effect\ParticleEmitterSystem.h" />
     <ClInclude Include="engine\Functions\ECS\System\Effect\ParticleSystem.h" />
     <ClInclude Include="engine\Functions\ECS\System\Loader\FontLoadSystem.h" />
+    <ClInclude Include="engine\Functions\ECS\System\Audio\BgmSystem.h" />
     <ClInclude Include="engine\Functions\ECS\System\Movement\CapturePlatformPrevTransformSystem.h" />
     <ClInclude Include="engine\Functions\ECS\System\Movement\ComputePlatformDeltaSystem.h" />
     <ClInclude Include="engine\Functions\ECS\System\Movement\Floating2DSystem.h" />

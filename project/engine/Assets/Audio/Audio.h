@@ -10,13 +10,13 @@ namespace Asset {
 /// </summary>
 /// <param name="filePath">ファイルパス</param>
 /// <param name="name">音声データ識別用の名前</param>
-void SoundLoad(std::wstring filePath, std::string name);
+bool SoundLoad(const std::wstring& filePath, const std::string& name);
 
 /// <summary>
 /// 音声データアンロード
 /// </summary>
 /// <param name="name">音声データ識別用の名前</param>
-void SoundUnload(std::string name);
+void SoundUnload(const std::string& name);
 
 /// <summary>
 /// 音声データ再生(ループ再生する場合は停止する関数を呼ぶまでループし続ける)
@@ -24,7 +24,7 @@ void SoundUnload(std::string name);
 /// <param name="name">音声データ識別用の名前</param>
 /// <param name="volume">音量</param>
 /// <param name="isLoop">ループ再生するかどうか</param>
-void SoundPlay(std::string name, float volume, bool isLoop);
+bool SoundPlay(const std::string& name, float volume, bool isLoop);
 
 /// <summary>
 /// 音声データを重なりを許して再生
@@ -37,7 +37,10 @@ void SoundEffectPlay(std::string name, float volume);
 /// 音声データ再生一時停止
 /// </summary>
 /// <param name="name">音声データ識別用の名前</param>
-void SoundStop(std::string name);
+bool SoundStop(const std::string& name);
+
+// 一時停止した Voice を、バッファを追加せずに再開する。
+bool SoundResume(const std::string& name);
 
 /// <summary>
 /// 音声データ再生完全停止(次回再生するときは最初から)
