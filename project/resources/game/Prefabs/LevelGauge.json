@@ -1,11 +1,15 @@
 {
     "components": {
         "EditTag": {
-            "name": "LevelGauge",
-            "path": "UI/newEntity"
+            "name": "SkillGaugeFill",
+            "parent": null
         },
-        "LevelGaugeTag": null,
+        "SkillGaugeFillTag": null,
         "SpriteComponent": {
+            "anchor": [
+                0.0,
+                0.0
+            ],
             "color": [
                 1.0,
                 1.0,
@@ -17,15 +21,16 @@
             "flipY": false,
             "isVisible": true,
             "layer": 0,
-            "maskTextureName": "levelGaugeMask",
-            "nonRenderAngle": 0.0,
-            "orderInLayer": 0,
+            "maskTextureName": "",
+            "nonRenderAngle": 6.2831854820251465,
+            "orderInLayer": 1,
             "pivot": [
                 0.5,
                 0.5
             ],
-            "textureName": "levelGauge",
-            "useMask": true,
+            "space": "Screen",
+            "textureName": "skillGaugeFill",
+            "useMask": false,
             "uv": [
                 0.0,
                 0.0,
@@ -36,12 +41,12 @@
         "Transform2DComponent": {
             "rotation": 0.0,
             "scale": [
-                451.0,
-                83.0
+                92.5,
+                105.0
             ],
             "translate": [
-                252.0,
-                65.4000015258789
+                0.0,
+                0.0
             ]
         }
     }

@@ -2556,319 +2556,6 @@
                 "TutorialMoverTag": null
             }
         },
-        "Level": {
-            "components": {
-                "EditTag": {
-                    "name": "Level",
-                    "parent": "UI"
-                },
-                "SpriteComponent": {
-                    "anchor": [
-                        0.0,
-                        0.0
-                    ],
-                    "color": [
-                        1.0,
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "fill": 0.0,
-                    "flipX": false,
-                    "flipY": false,
-                    "isVisible": true,
-                    "layer": 1,
-                    "maskTextureName": "",
-                    "nonRenderAngle": 0.0,
-                    "orderInLayer": 0,
-                    "pivot": [
-                        0.5,
-                        0.5
-                    ],
-                    "space": "World",
-                    "textureName": "level",
-                    "useMask": false,
-                    "uv": [
-                        0.0,
-                        0.0,
-                        1.0,
-                        1.0
-                    ]
-                },
-                "Transform2DComponent": {
-                    "parent": null,
-                    "rotation": 0.0,
-                    "scale": [
-                        451.0,
-                        83.0
-                    ],
-                    "translate": [
-                        252.0,
-                        65.4000015258789
-                    ]
-                }
-            },
-            "prefabBase": {
-                "components": {
-                    "SpriteComponent": {
-                        "anchor": [
-                            0.0,
-                            0.0
-                        ],
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "fill": 0.0,
-                        "flipX": false,
-                        "flipY": false,
-                        "isVisible": true,
-                        "layer": 1,
-                        "maskTextureName": "",
-                        "nonRenderAngle": 0.0,
-                        "orderInLayer": 0,
-                        "pivot": [
-                            0.5,
-                            0.5
-                        ],
-                        "space": "World",
-                        "textureName": "level",
-                        "useMask": false,
-                        "uv": [
-                            0.0,
-                            0.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "Transform2DComponent": {
-                        "rotation": 0.0,
-                        "scale": [
-                            451.0,
-                            83.0
-                        ],
-                        "translate": [
-                            252.0,
-                            65.4000015258789
-                        ]
-                    }
-                }
-            },
-            "prefabInstance": "resources/game/Prefabs\\Level.json",
-            "prefabOverrides": []
-        },
-        "LevelGauge": {
-            "components": {
-                "EditTag": {
-                    "name": "LevelGauge",
-                    "parent": "UI"
-                },
-                "LevelGaugeTag": null,
-                "SpriteComponent": {
-                    "anchor": [
-                        0.0,
-                        0.0
-                    ],
-                    "color": [
-                        1.0,
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "fill": 0.0,
-                    "flipX": false,
-                    "flipY": false,
-                    "isVisible": true,
-                    "layer": 0,
-                    "maskTextureName": "levelGaugeMask",
-                    "nonRenderAngle": 0.0,
-                    "orderInLayer": 0,
-                    "pivot": [
-                        0.5,
-                        0.5
-                    ],
-                    "space": "World",
-                    "textureName": "levelGauge",
-                    "useMask": true,
-                    "uv": [
-                        0.0,
-                        0.0,
-                        1.0,
-                        1.0
-                    ]
-                },
-                "Transform2DComponent": {
-                    "parent": null,
-                    "rotation": 0.0,
-                    "scale": [
-                        451.0,
-                        83.0
-                    ],
-                    "translate": [
-                        252.0,
-                        65.4000015258789
-                    ]
-                }
-            },
-            "prefabBase": {
-                "components": {
-                    "LevelGaugeTag": null,
-                    "SpriteComponent": {
-                        "anchor": [
-                            0.0,
-                            0.0
-                        ],
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "fill": 0.0,
-                        "flipX": false,
-                        "flipY": false,
-                        "isVisible": true,
-                        "layer": 0,
-                        "maskTextureName": "levelGaugeMask",
-                        "nonRenderAngle": 0.0,
-                        "orderInLayer": 0,
-                        "pivot": [
-                            0.5,
-                            0.5
-                        ],
-                        "space": "World",
-                        "textureName": "levelGauge",
-                        "useMask": true,
-                        "uv": [
-                            0.0,
-                            0.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "Transform2DComponent": {
-                        "rotation": 0.0,
-                        "scale": [
-                            451.0,
-                            83.0
-                        ],
-                        "translate": [
-                            252.0,
-                            65.4000015258789
-                        ]
-                    }
-                }
-            },
-            "prefabInstance": "resources/game/Prefabs\\LevelGauge.json",
-            "prefabOverrides": []
-        },
-        "LevelNumber": {
-            "components": {
-                "EditTag": {
-                    "name": "LevelNumber",
-                    "parent": "UI"
-                },
-                "LevelNumberTag": null,
-                "SpriteComponent": {
-                    "anchor": [
-                        0.0,
-                        0.0
-                    ],
-                    "color": [
-                        1.0,
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "fill": 0.0,
-                    "flipX": false,
-                    "flipY": false,
-                    "isVisible": true,
-                    "layer": 3,
-                    "maskTextureName": "",
-                    "nonRenderAngle": 0.0,
-                    "orderInLayer": 0,
-                    "pivot": [
-                        0.5,
-                        0.5
-                    ],
-                    "space": "World",
-                    "textureName": "levelNumbers",
-                    "useMask": false,
-                    "uv": [
-                        0.10000000149011612,
-                        0.0,
-                        0.10000000149011612,
-                        1.0
-                    ]
-                },
-                "Transform2DComponent": {
-                    "parent": null,
-                    "rotation": 0.0,
-                    "scale": [
-                        64.0,
-                        64.0
-                    ],
-                    "translate": [
-                        223.60000610351563,
-                        47.599998474121094
-                    ]
-                }
-            },
-            "prefabBase": {
-                "components": {
-                    "LevelNumberTag": null,
-                    "SpriteComponent": {
-                        "anchor": [
-                            0.0,
-                            0.0
-                        ],
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "fill": 0.0,
-                        "flipX": false,
-                        "flipY": false,
-                        "isVisible": true,
-                        "layer": 3,
-                        "maskTextureName": "",
-                        "nonRenderAngle": 0.0,
-                        "orderInLayer": 0,
-                        "pivot": [
-                            0.5,
-                            0.5
-                        ],
-                        "space": "World",
-                        "textureName": "levelNumbers",
-                        "useMask": false,
-                        "uv": [
-                            0.10000000149011612,
-                            0.0,
-                            0.10000000149011612,
-                            1.0
-                        ]
-                    },
-                    "Transform2DComponent": {
-                        "rotation": 0.0,
-                        "scale": [
-                            64.0,
-                            64.0
-                        ],
-                        "translate": [
-                            223.60000610351563,
-                            47.599998474121094
-                        ]
-                    }
-                }
-            },
-            "prefabInstance": "resources/game/Prefabs\\LevelNumber.json",
-            "prefabOverrides": []
-        },
         "LevelUpEffect": {
             "components": {
                 "EditTag": {
@@ -83102,6 +82789,340 @@
                 "EditTag": {
                     "name": "SavePoints",
                     "parent": null
+                }
+            }
+        },
+        "SkillGaugeEmpty": {
+            "components": {
+                "EditTag": {
+                    "name": "SkillGaugeEmpty",
+                    "parent": "SkillPointNumber"
+                },
+                "SpriteComponent": {
+                    "anchor": [
+                        0.0,
+                        0.0
+                    ],
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "fill": 0.0,
+                    "flipX": false,
+                    "flipY": false,
+                    "isVisible": true,
+                    "layer": 0,
+                    "maskTextureName": "",
+                    "nonRenderAngle": 0.0,
+                    "orderInLayer": 0,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "space": "Screen",
+                    "textureName": "skillGaugeEmpty",
+                    "useMask": false,
+                    "uv": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "Transform2DComponent": {
+                    "parent": "SkillPointNumber",
+                    "rotation": 0.0,
+                    "scale": [
+                        92.5,
+                        105.0
+                    ],
+                    "translate": [
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "SpriteComponent": {
+                        "anchor": [
+                            0.0,
+                            0.0
+                        ],
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "fill": 0.0,
+                        "flipX": false,
+                        "flipY": false,
+                        "isVisible": true,
+                        "layer": 0,
+                        "maskTextureName": "",
+                        "nonRenderAngle": 0.0,
+                        "orderInLayer": 0,
+                        "pivot": [
+                            0.5,
+                            0.5
+                        ],
+                        "space": "Screen",
+                        "textureName": "skillGaugeEmpty",
+                        "useMask": false,
+                        "uv": [
+                            0.0,
+                            0.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "Transform2DComponent": {
+                        "rotation": 0.0,
+                        "scale": [
+                            92.5,
+                            105.0
+                        ],
+                        "translate": [
+                            0.0,
+                            0.0
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\Level.json",
+            "prefabOverrides": []
+        },
+        "SkillGaugeFill": {
+            "components": {
+                "EditTag": {
+                    "name": "SkillGaugeFill",
+                    "parent": "SkillPointNumber"
+                },
+                "SkillGaugeFillTag": null,
+                "SpriteComponent": {
+                    "anchor": [
+                        0.0,
+                        0.0
+                    ],
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "fill": 0.0,
+                    "flipX": false,
+                    "flipY": false,
+                    "isVisible": true,
+                    "layer": 0,
+                    "maskTextureName": "",
+                    "nonRenderAngle": 6.2831854820251465,
+                    "orderInLayer": 1,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "space": "Screen",
+                    "textureName": "skillGaugeFill",
+                    "useMask": false,
+                    "uv": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "Transform2DComponent": {
+                    "parent": "SkillPointNumber",
+                    "rotation": 0.0,
+                    "scale": [
+                        92.5,
+                        105.0
+                    ],
+                    "translate": [
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "SkillGaugeFillTag": null,
+                    "SpriteComponent": {
+                        "anchor": [
+                            0.0,
+                            0.0
+                        ],
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "fill": 0.0,
+                        "flipX": false,
+                        "flipY": false,
+                        "isVisible": true,
+                        "layer": 0,
+                        "maskTextureName": "",
+                        "nonRenderAngle": 6.2831854820251465,
+                        "orderInLayer": 1,
+                        "pivot": [
+                            0.5,
+                            0.5
+                        ],
+                        "space": "Screen",
+                        "textureName": "skillGaugeFill",
+                        "useMask": false,
+                        "uv": [
+                            0.0,
+                            0.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "Transform2DComponent": {
+                        "rotation": 0.0,
+                        "scale": [
+                            92.5,
+                            105.0
+                        ],
+                        "translate": [
+                            0.0,
+                            0.0
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\LevelGauge.json",
+            "prefabOverrides": []
+        },
+        "SkillPointDigit": {
+            "components": {
+                "EditTag": {
+                    "name": "SkillPointDigit",
+                    "parent": "SkillPointNumber"
+                },
+                "SpriteComponent": {
+                    "anchor": [
+                        0.0,
+                        0.0
+                    ],
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "fill": 0.0,
+                    "flipX": false,
+                    "flipY": false,
+                    "isVisible": true,
+                    "layer": 0,
+                    "maskTextureName": "",
+                    "nonRenderAngle": 0.0,
+                    "orderInLayer": 2,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "space": "Screen",
+                    "textureName": "levelNumbers",
+                    "useMask": false,
+                    "uv": [
+                        0.0,
+                        0.0,
+                        0.1,
+                        1.0
+                    ]
+                },
+                "Transform2DComponent": {
+                    "parent": "SkillPointNumber",
+                    "rotation": 0.0,
+                    "scale": [
+                        34.0,
+                        34.0
+                    ],
+                    "translate": [
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "SpriteComponent": {
+                        "anchor": [
+                            0.0,
+                            0.0
+                        ],
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "fill": 0.0,
+                        "flipX": false,
+                        "flipY": false,
+                        "isVisible": true,
+                        "layer": 0,
+                        "maskTextureName": "",
+                        "nonRenderAngle": 0.0,
+                        "orderInLayer": 2,
+                        "pivot": [
+                            0.5,
+                            0.5
+                        ],
+                        "space": "Screen",
+                        "textureName": "levelNumbers",
+                        "useMask": false,
+                        "uv": [
+                            0.0,
+                            0.0,
+                            0.1,
+                            1.0
+                        ]
+                    },
+                    "Transform2DComponent": {
+                        "rotation": 0.0,
+                        "scale": [
+                            34.0,
+                            34.0
+                        ],
+                        "translate": [
+                            0.0,
+                            0.0
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\LevelNumber.json",
+            "prefabOverrides": []
+        },
+        "SkillPointNumber": {
+            "components": {
+                "EditTag": {
+                    "name": "SkillPointNumber",
+                    "parent": null
+                },
+                "SkillPointNumberTag": {
+                    "firstDigit": "SkillPointDigit"
+                },
+                "Transform2DComponent": {
+                    "parent": null,
+                    "rotation": 0.0,
+                    "scale": [
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        73.0,
+                        77.0
+                    ]
                 }
             }
         },

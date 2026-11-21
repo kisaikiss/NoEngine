@@ -3,8 +3,10 @@
 #include "../../Component/UI/NumberDisplayComponent.h"
 #include "../Game/GameResult.h"
 
-namespace {
-constexpr float kDigitUVWidth = 1.0f / 10.0f;
+void NumberDisplaySystem::SetDigitUV(No::SpriteComponent& sprite, uint32_t digit) {
+	constexpr float kDigitUVWidth = 1.0f / 10.0f;
+	sprite.uv.width = kDigitUVWidth;
+	sprite.uv.x = static_cast<float>(digit) * kDigitUVWidth;
 }
 
 void NumberDisplaySystem::Update(No::Registry& registry, float deltaTime) {
@@ -34,8 +36,7 @@ void NumberDisplaySystem::Update(No::Registry& registry, float deltaTime) {
 		for (size_t i = 0; i < display->digitEntities.size() && i < digits.size(); ++i) {
 			auto* sprite = registry.GetComponent<No::SpriteComponent>(display->digitEntities[i]);
 			if (!sprite) continue;
-			sprite->uv.width = kDigitUVWidth;
-			sprite->uv.x = static_cast<float>(digits[i]) * kDigitUVWidth;
+			SetDigitUV(*sprite, digits[i]);
 		}
 	}
 }

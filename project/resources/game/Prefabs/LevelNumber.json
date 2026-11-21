@@ -1,11 +1,14 @@
 {
     "components": {
         "EditTag": {
-            "name": "LevelNumber",
-            "path": "UI/newEntity"
+            "name": "SkillPointDigit",
+            "parent": null
         },
-        "LevelNumberTag": null,
         "SpriteComponent": {
+            "anchor": [
+                0.0,
+                0.0
+            ],
             "color": [
                 1.0,
                 1.0,
@@ -16,32 +19,33 @@
             "flipX": false,
             "flipY": false,
             "isVisible": true,
-            "layer": 3,
+            "layer": 0,
             "maskTextureName": "",
             "nonRenderAngle": 0.0,
-            "orderInLayer": 0,
+            "orderInLayer": 2,
             "pivot": [
                 0.5,
                 0.5
             ],
+            "space": "Screen",
             "textureName": "levelNumbers",
             "useMask": false,
             "uv": [
-                0.10000000149011612,
                 0.0,
-                0.10000000149011612,
+                0.0,
+                0.1,
                 1.0
             ]
         },
         "Transform2DComponent": {
             "rotation": 0.0,
             "scale": [
-                64.0,
-                64.0
+                34.0,
+                34.0
             ],
             "translate": [
-                223.60000610351563,
-                47.599998474121094
+                0.0,
+                0.0
             ]
         }
     }
