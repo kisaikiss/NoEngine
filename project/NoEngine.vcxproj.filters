@@ -764,6 +764,7 @@
     <ClInclude Include="application\ClockworksDisease\System\Player\PlayerActionSystem.h" />
     <ClInclude Include="application\ClockworksDisease\System\Player\PlayerScaffoldActionSystem.h" />
     <ClInclude Include="application\ClockworksDisease\System\Player\PlayerInputSystem.h" />
+    <ClInclude Include="engine\Functions\ECS\System\PlayModeStaticState.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="NoEngine.rc" />
@@ -780,6 +781,7 @@
     <None Include="resources\engine\Shaders\Particle\Particle.hlsli" />
     <None Include="resources\game\ClockworksDisease\Shaders\BackgroundCommon.hlsli" />
     <None Include="resources\game\ClockworksDisease\Shaders\Chalkboard.PS.hlsl" />
+    <None Include="resources\game\ClockworksDisease\Shaders\TangledThreads.PS.hlsl" />
     <None Include="externals\imgui\imgui_bezier_math.inl" />
     <None Include="externals\imgui\imgui_extra_math.inl" />
     <None Include="externals\imgui\imgui_node_editor_internal.inl" />
