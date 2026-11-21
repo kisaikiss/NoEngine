@@ -9,15 +9,21 @@
 #include "application/ClockworksDisease/Component/Camera/FollowCameraComponent.h"
 #include "application/ClockworksDisease/Component/Camera/CameraIntroComponent.h"
 #include "MainStageProgress.h"
+#include "../../Progress/ProgressSession.h"
 
 namespace {
 
-void IncrementCollectedCount(No::Registry& registry, No::Entity item) {
-	if (!registry.Has<CollectibleItemTag>(item)) return;
-	MainStageProgress::RecordCollectedItem(registry, item);
+bool ClaimItem(No::Registry& registry, No::Entity item, const std::string& sceneName, const StageCatalog::Stage* stage) {
+	const auto* tag = registry.GetComponent<CollectibleItemTag>(item);
+	if (!tag) return true;
+	if (stage) {
+		const auto id = MainStageProgress::PlacementId(registry, item, sceneName, tag->persistentId);
+		if (!id.empty()) return ProgressSession::Collect(*stage, id);
+	}
 	for (auto e : registry.View<GameProgressComponent>()) {
 		registry.GetComponent<GameProgressComponent>(e)->collectedItemCount++;
 	}
+	return true;
 }
 
 bool GoalDirectionInProgress(No::Registry& registry) {
@@ -74,6 +80,9 @@ void ItemGetSystem::Update(No::Registry& registry, float deltaTime) {
 	static_cast<void>(deltaTime);
 
 	auto events = registry.PollAllEvents<ItemGetEvent>();
+	const auto sceneName = No::GetCurrentSceneName(registry);
+	const auto* stage = StageCatalog::FindByScene(sceneName);
+	std::unordered_set<No::Entity> touchedCheckpoints;
 	for (auto event : events) {
 		// ゴールアイテムなら他の処理より先に演出を開始する(即座には遷移しない)
 		if (registry.Has<GoalItemTag>(event.item)) {
@@ -84,7 +93,7 @@ void ItemGetSystem::Update(No::Registry& registry, float deltaTime) {
 		}
 
 		if (registry.Has<PowerItemComponent>(event.item)) {
-			IncrementCollectedCount(registry, event.item);
+			if (registry.Has<PowerItemGetTag>(event.item) || !ClaimItem(registry, event.item, sceneName, stage)) continue;
 			registry.AddComponent<PowerItemGetTag>(event.item)->playerEntity = event.player;
 			registry.AddComponent<No::VelocityComponent>(event.item)->linear.y = registry.GetComponent<PowerItemComponent>(event.item)->riseSpeed;
 			registry.RemoveComponent<No::SphereCollider>(event.item);
@@ -94,7 +103,7 @@ void ItemGetSystem::Update(No::Registry& registry, float deltaTime) {
 		}
 
 		if (registry.Has<BigPowerItemComponent>(event.item)) {
-			IncrementCollectedCount(registry, event.item);
+			if (registry.Has<BigPowerGetTag>(event.item) || !ClaimItem(registry, event.item, sceneName, stage)) continue;
 			registry.AddComponent<BigPowerGetTag>(event.item);
 			registry.GetComponent<No::ParticleEmitterComponent>(event.item)->active = true;
 			registry.RemoveComponent<No::SphereCollider>(event.item);
@@ -102,17 +111,13 @@ void ItemGetSystem::Update(No::Registry& registry, float deltaTime) {
 			registry.GetComponent<LevelComponent>(event.player)->power += registry.GetComponent<BigPowerItemComponent>(event.item)->grantPower;
 		}
 
-		if (registry.Has<SavePointComponent>(event.item)) {
-			auto* savePoint = registry.GetComponent<SavePointComponent>(event.item);
+		if (const auto* savePoint = registry.GetComponent<SavePointComponent>(event.item)) {
+			const bool firstContact = touchedCheckpoints.insert(event.item).second;
+			if (!firstContact || savePoint->touching) continue;
 			auto* player = registry.GetComponent<PlayerComponent>(event.player);
-			auto* transform = registry.GetComponent<No::TransformComponent>(event.item);
-			if (player->respawnPoint == transform->GetWorldPosition(registry)) continue;
-
-			savePoint->rotateTimer = savePoint->rotateTime;
-			registry.GetComponent<No::AnimatorComponent>(event.item)->animationSpeedMagnification = 20.0f;
-			registry.GetComponent<No::MaterialComponent>(event.item)->color = No::Color::YELLOW * savePoint->colorMagnification;
-
+			const auto* transform = registry.GetComponent<No::TransformComponent>(event.item);
 			player->respawnPoint = transform->GetWorldPosition(registry);
+			MainStageProgress::QueueSave(event.player, event.item);
 		}
 
 		if (registry.HasAll<StageTransitionComponent, No::TransformComponent, No::SphereCollider>(event.item)) {
@@ -135,6 +140,9 @@ void ItemGetSystem::Update(No::Registry& registry, float deltaTime) {
 			}
 			continue;
 		}
+	}
+	for (auto entity : registry.View<SavePointComponent>()) {
+		registry.GetComponent<SavePointComponent>(entity)->touching = touchedCheckpoints.contains(entity);
 	}
 }
 

@@ -3,7 +3,9 @@
 
 // 収集対象アイテムに付けるタグ。総数カウントと取得数カウントの両方に使う。
 // 既存のPowerItemComponent/BigPowerItemComponentを持つEntityに追加で付ける想定（エディタのAdd Componentから）。
-struct CollectibleItemTag {};
+struct CollectibleItemTag {
+	std::string persistentId;
+};
 
 // ゴールアイテムに付けるタグ。ItemGetSystemがこれを見てゲームクリア判定を行う。
 struct GoalItemTag {};

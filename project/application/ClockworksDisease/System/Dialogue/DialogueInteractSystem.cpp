@@ -48,6 +48,7 @@ void DialogueInteractSystem::Update(No::Registry& registry, float deltaTime) {
 		for (auto e : registry.View<DialogueComponent, No::TransformComponent>()) {
 			auto* dialogue = registry.GetComponent<DialogueComponent>(e);
 			if (!dialogue->enabled || !dialogue->interactable || dialogue->lines.empty()) continue;
+			if (HasCompletedFirstDialogue(registry, e)) continue;
 
 			float dist = (registry.GetComponent<No::TransformComponent>(e)->GetWorldPosition(registry) - playerPos).Length();
 			if (dist <= dialogue->interactDistance && dist < best) {

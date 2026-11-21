@@ -1,179 +1,260 @@
+#include "stdafx.h"
 #include "MainStageProgress.h"
-
+#include "../../Component/Camera/CameraIntroComponent.h"
+#include "../../Component/Camera/FollowCameraComponent.h"
+#include "../../Component/Game/GameProgressComponent.h"
+#include "../../Component/Game/StageTransitionComponent.h"
+#include "../../Component/Item/ItemComponent.h"
+#include "../../Component/Player/PlayerComponent.h"
+#include "../../Component/Player/SkillProgressComponent.h"
+#include "../../Component/UI/UserInterfaceComponent.h"
+#include "../../Progress/ProgressSession.h"
+#include "../../Progress/SaveRepository.h"
+#include "../Camera/FollowCameraSystem.h"
+#include "../Player/PlayerLevelUpSystem.h"
 #include "engine/Editor/DataDriven/SceneSerializer.h"
-#include "application/ClockworksDisease/Component/Camera/FollowCameraComponent.h"
-#include "application/ClockworksDisease/Component/Camera/CameraIntroComponent.h"
-#include "application/ClockworksDisease/Component/Player/PlayerComponent.h"
-#include "application/ClockworksDisease/Component/Player/SkillProgressComponent.h"
-#include "application/ClockworksDisease/Component/Game/StageTransitionComponent.h"
-#include "application/ClockworksDisease/Component/UI/UserInterfaceComponent.h"
 
 namespace MainStageProgress {
 namespace {
-nlohmann::json sMainStageSnapshot;
-std::unordered_map<std::string, nlohmann::json> sStageSnapshots;
-std::unordered_map<std::string, std::unordered_set<std::string>> sCollectedItemNames;
-bool sCaptureQueued = false;
-std::unordered_set<std::string> sReachedStages;
-float sPlayerStamina = 0.0f;
-float sPlayerCurrentStamina = 0.0f;
-LevelComponent sPlayerLevel{};
-SkillProgressComponent sPlayerSkills{};
-bool sHasSharedProgress = false;
-REGISTER_PLAY_MODE_STATIC(sMainStageSnapshot);
-REGISTER_PLAY_MODE_STATIC(sStageSnapshots);
-REGISTER_PLAY_MODE_STATIC(sCollectedItemNames);
-REGISTER_PLAY_MODE_STATIC(sCaptureQueued);
-REGISTER_PLAY_MODE_STATIC(sReachedStages);
-REGISTER_PLAY_MODE_STATIC(sPlayerStamina);
-REGISTER_PLAY_MODE_STATIC(sPlayerCurrentStamina);
-REGISTER_PLAY_MODE_STATIC(sPlayerLevel);
-REGISTER_PLAY_MODE_STATIC(sPlayerSkills);
-REGISTER_PLAY_MODE_STATIC(sHasSharedProgress);
-}
+struct SceneSnapshot {
+	nlohmann::json entities;
+	std::optional<No::Vector3> returnPosition;
+	std::string warpName;
+	No::Vector3 warpPosition;
+};
 
-bool HasReachedStage(const std::string& sceneName) {
-	return sReachedStages.contains(sceneName);
-}
+struct CheckpointRequest {
+	No::Entity player;
+	No::Entity checkpoint;
+};
 
-void QueueCapture() {
-	sCaptureQueued = true;
-}
+std::unordered_map<std::string, SceneSnapshot> sSceneSnapshots;
+std::optional<CheckpointRequest> sCheckpointRequest;
+No::Entity sDepartingWarp = No::INVALID_ENTITY;
+std::optional<std::pair<float, float>> sStamina;
+REGISTER_PLAY_MODE_STATIC(sSceneSnapshots);
+REGISTER_PLAY_MODE_STATIC(sCheckpointRequest);
+REGISTER_PLAY_MODE_STATIC(sDepartingWarp);
+REGISTER_PLAY_MODE_STATIC(sStamina);
 
-void Reset() {
-	sMainStageSnapshot = nlohmann::json();
-	sStageSnapshots.clear();
-	sCollectedItemNames.clear();
-	sCaptureQueued = false;
-	sReachedStages.clear();
-	sPlayerLevel = {};
-	sPlayerSkills = {};
-	sPlayerStamina = 0.0f;
-	sPlayerCurrentStamina = 0.0f;
-	sHasSharedProgress = false;
-}
+bool CapturePlayer(No::Registry& registry, No::Entity entity) {
+	const auto* player = registry.GetComponent<PlayerComponent>(entity);
+	const auto* level = registry.GetComponent<LevelComponent>(entity);
+	if (!player || !level) return false;
 
-void CaptureIfQueued(No::Registry& registry) {
-	if (!sCaptureQueued) return;
-	const std::string sceneName = No::GetCurrentSceneName(registry);
-	if (sceneName.empty()) return;
-	sMainStageSnapshot = NoEngine::Editor::SaveScene(registry);
-	sStageSnapshots[sceneName] = sMainStageSnapshot;
-
-	// 現状のプレイヤーの状態を保持
-	for (auto e : registry.View<PlayerComponent, LevelComponent>()) {
-		const auto* skills = registry.GetComponent<SkillProgressComponent>(e);
-		sPlayerSkills = skills ? *skills : SkillProgressComponent{};
-		const auto* player = registry.GetComponent<PlayerComponent>(e);
-		sPlayerStamina = player->maxStamina;
-		sPlayerCurrentStamina = player->stamina;
-		sPlayerLevel = *registry.GetComponent<LevelComponent>(e);
-		sHasSharedProgress = true;
+	SavedPlayerProgress progress;
+	progress.level = level->nowLevel;
+	progress.experience = level->power;
+	if (const auto* skills = registry.GetComponent<SkillProgressComponent>(entity)) {
+		progress.skillPoints = skills->skillPoints;
+		progress.purchasedSkillIds = skills->purchasedSkillIds;
 	}
-	sCaptureQueued = false;
-
-}
-
-bool Restore(No::Registry& registry) {
-	return RestoreCurrentStage(registry);
-}
-
-bool RestoreCurrentStage(No::Registry& registry) {
-	const std::string sceneName = No::GetCurrentSceneName(registry);
-	const auto snapshot = sStageSnapshots.find(sceneName);
-	if (snapshot == sStageSnapshots.end()) return false;
-	NoEngine::Editor::LoadScene(registry, snapshot->second, true);
-
-	// 読み込み元のシーンファイルに存在する取得済みアイテムを再生成させない。
-	std::vector<No::Entity> collectedEntities;
-	for (auto entity : registry.View<No::EditTag>()) {
-		const auto* editTag = registry.GetComponent<No::EditTag>(entity);
-		const auto collected = sCollectedItemNames.find(sceneName);
-		if (editTag && collected != sCollectedItemNames.end() && collected->second.contains(editTag->name)) {
-			collectedEntities.push_back(entity);
-		}
-	}
-
-	// メインカメラのロックタグを外してプレイヤーが移動できるようにしておく
-	for (auto e : registry.View<No::TransformComponent, No::CameraComponent, FollowCameraComponent>()) {
-		if (registry.Has<CameraLockTag>(e)) {
-			registry.RemoveComponent<CameraLockTag>(e);
-		}
-	}
-
-
-	// レベルアップ時のUIが表示しっぱなしのときに非表示に戻す
-	for (auto e : registry.View<No::SpriteComponent, LevelUpTextComponent>()) {
-		registry.GetComponent<No::SpriteComponent>(e)->isVisible = false;
-	}
-
-	// ワープブロックを復活させる
-	No::Vector3 playerNewPosition = No::Vector3::ZERO;
-	for (auto e : registry.View<StageTransitionComponent, No::TransformComponent>()) {
-		registry.GetComponent<No::TransformComponent>(e)->scale = No::Vector3::UNIT_SCALE;
-		playerNewPosition = registry.GetComponent<StageTransitionComponent>(e)->returnPosition;
-		if (!registry.Has<No::SphereCollider>(e)) {
-			registry.AddComponent<No::SphereCollider>(e);
-		}
-	}
-
-	// プレイヤーを見えるようにし、ワープブロックが指定した位置へ移動
-	for (auto e : registry.View<No::MeshComponent, No::MaterialComponent, PlayerComponent>()) {
-		registry.GetComponent<No::MeshComponent>(e)->isVisible = true;
-		registry.GetComponent<No::MaterialComponent>(e)->castShadow = true;
-		registry.GetComponent<No::TransformComponent>(e)->SetWorldPosition(registry, playerNewPosition);
-	}
-
-	for (auto entity : collectedEntities) registry.DestroyEntity(entity);
+	ProgressSession::SetPlayer(std::move(progress));
+	sStamina = std::pair{player->maxStamina, player->stamina};
 	return true;
 }
 
-void RecordCollectedItem(No::Registry& registry, No::Entity item) {
-	const std::string sceneName = No::GetCurrentSceneName(registry);
-	const auto* editTag = registry.GetComponent<No::EditTag>(item);
-	if (editTag && !sceneName.empty()) sCollectedItemNames[sceneName].insert(editTag->name);
+void ApplyPlayer(No::Registry& registry, No::Entity entity) {
+	if (const auto& saved = ProgressSession::Player()) {
+		auto* skills = registry.GetComponent<SkillProgressComponent>(entity);
+		if (!skills) skills = registry.AddComponent<SkillProgressComponent>(entity);
+		skills->skillPoints = saved->skillPoints;
+		skills->purchasedSkillIds = saved->purchasedSkillIds;
+		PlayerSkills::ApplyPurchasedAbilities(registry, entity);
+
+		auto* level = registry.GetComponent<LevelComponent>(entity);
+		level->nowLevel = saved->level;
+		level->power = saved->experience;
+		level->nextLevelUp = GetLevelRequirement(*level, level->nowLevel);
+	}
+
+	if (sStamina) {
+		auto* player = registry.GetComponent<PlayerComponent>(entity);
+		player->maxStamina = sStamina->first;
+		player->stamina = std::min(sStamina->second, player->maxStamina);
+	}
+}
+
+void SkipCameraIntro(No::Registry& registry) {
+	for (auto camera : registry.View<FollowCameraComponent>()) {
+		if (registry.Has<CameraLockTag>(camera)) registry.RemoveComponent<CameraLockTag>(camera);
+		if (auto* intro = registry.GetComponent<CameraIntroComponent>(camera)) {
+			intro->phase = CameraIntroComponent::Phase::kDone;
+			if (auto* routine = registry.GetComponent<No::TransformRoutineComponent>(camera)) routine->playing = false;
+		}
+	}
+}
+
+void CaptureScene(No::Registry& registry, const std::string& sceneName, No::Entity warp) {
+	SceneSnapshot snapshot;
+	snapshot.entities = NoEngine::Editor::SaveScene(registry);
+	const auto* transition = registry.GetComponent<StageTransitionComponent>(warp);
+	const auto* tag = registry.GetComponent<No::EditTag>(warp);
+	if (transition && tag) {
+		snapshot.returnPosition = transition->returnPosition;
+		snapshot.warpName = tag->name;
+		snapshot.warpPosition = transition->collidePosition;
+	}
+	sSceneSnapshots[sceneName] = std::move(snapshot);
+	for (auto entity : registry.View<PlayerComponent, LevelComponent>()) {
+		CapturePlayer(registry, entity);
+		break;
+	}
+}
+
+std::optional<No::Vector3> RestoreScene(No::Registry& registry, const std::string& sceneName) {
+	const auto found = sSceneSnapshots.find(sceneName);
+	if (found == sSceneSnapshots.end()) return std::nullopt;
+
+	const auto& snapshot = found->second;
+	NoEngine::Editor::LoadScene(registry, snapshot.entities, true);
+	const auto warp = NoEngine::Editor::FindEntityByName(registry, snapshot.warpName);
+	if (auto* transform = registry.GetComponent<No::TransformComponent>(warp)) {
+		transform->scale = No::Vector3::UNIT_SCALE;
+		transform->SetWorldPosition(registry, snapshot.warpPosition);
+		if (!registry.Has<No::SphereCollider>(warp)) registry.AddComponent<No::SphereCollider>(warp);
+	}
+
+	for (auto entity : registry.View<No::SpriteComponent, LevelUpTextComponent>()) {
+		registry.GetComponent<No::SpriteComponent>(entity)->isVisible = false;
+	}
+	return snapshot.returnPosition;
+}
+
+std::optional<No::Vector3> FindCheckpoint(No::Registry& registry, const SaveResumePoint& resume) {
+	for (auto entity : registry.View<SavePointComponent, No::TransformComponent>()) {
+		auto* checkpoint = registry.GetComponent<SavePointComponent>(entity);
+		if (PlacementId(registry, entity, resume.sceneName, checkpoint->persistentId) != resume.checkpointId) continue;
+		checkpoint->touching = true;
+		return registry.GetComponent<No::TransformComponent>(entity)->GetWorldPosition(registry);
+	}
+	return std::nullopt;
+}
+
+void SaveAtCheckpoint(No::Registry& registry, const std::string& sceneName, const CheckpointRequest& request) {
+	auto* checkpoint = registry.GetComponent<SavePointComponent>(request.checkpoint);
+	const auto* stage = StageCatalog::FindByScene(sceneName);
+	if (!checkpoint || !stage || !CapturePlayer(registry, request.player)) return;
+
+	bool saved = false;
+	try {
+		const auto id = PlacementId(registry, request.checkpoint, sceneName, checkpoint->persistentId);
+		if (id.empty()) throw std::runtime_error("Checkpoint has no persistent ID");
+		SaveRepository::Write(SaveRepository::SlotPath(), ProgressSession::CaptureForSave({stage->id, sceneName, id}));
+		saved = true;
+	} catch (const std::exception& error) {
+		LogWarning(std::string("Save failed: ") + error.what());
+	}
+	checkpoint->rotateTimer = checkpoint->rotateTime;
+	if (auto* animator = registry.GetComponent<No::AnimatorComponent>(request.checkpoint)) {
+		animator->animationSpeedMagnification = 20.0f;
+	}
+	if (auto* material = registry.GetComponent<No::MaterialComponent>(request.checkpoint)) {
+		material->color = (saved ? No::Color::YELLOW : No::Color::RED) * checkpoint->colorMagnification;
+	}
 }
 }
 
-void MainStageProgressResetSystem::Update(No::Registry& registry, float deltaTime) {
-	static_cast<void>(registry);
-	static_cast<void>(deltaTime);
-	if (reset_) return;
-	MainStageProgress::Reset();
-	reset_ = true;
+std::string PlacementId(No::Registry& registry, No::Entity entity, const std::string& sceneName, const std::string& configuredId) {
+	const auto* name = registry.GetComponent<No::EditTag>(entity);
+	return StageCatalog::PlacementId(sceneName, name ? name->name : std::string{}, configuredId);
 }
 
-REGISTER_SYSTEM(::MainStageProgressResetSystem, "MainStageProgressResetSystem", "Gameplay")
+bool HasReachedStage(const std::string& id) {
+	const auto* stage = StageCatalog::FindById(id);
+	if (!stage) stage = StageCatalog::FindByScene(id);
+	return stage && ProgressSession::HasReached(*stage);
+}
+
+void Reset() {
+	sSceneSnapshots.clear();
+	sCheckpointRequest.reset();
+	sDepartingWarp = No::INVALID_ENTITY;
+	sStamina.reset();
+	ProgressSession::Reset();
+}
+
+std::optional<SaveData> ReadSave() {
+	try {
+		auto saved = SaveRepository::Load(SaveRepository::SlotPath());
+		if (!saved) return std::nullopt;
+		auto& resume = saved->resume.value();
+		const auto* stage = StageCatalog::FindById(resume.stageId);
+		if (!stage) throw std::runtime_error("Saved stage is unavailable");
+		const auto checkpoints = stage->checkpointIdsByScene.find(resume.sceneName);
+		if (checkpoints == stage->checkpointIdsByScene.end() || !checkpoints->second.contains(resume.checkpointId)) {
+			resume.sceneName = stage->scenes.front();
+			resume.checkpointId.clear();
+		}
+		return saved;
+	} catch (const std::exception& error) {
+		LogWarning(std::string("Load failed: ") + error.what());
+		return std::nullopt;
+	}
+}
+
+std::string StartFromSave(SaveData data) {
+	const std::string sceneName = data.resume.value().sceneName;
+	Reset();
+	ProgressSession::StartFromSave(std::move(data));
+	return sceneName;
+}
+
+void QueueCapture(No::Entity warp) { sDepartingWarp = warp; }
+
+void QueueSave(No::Entity player, No::Entity checkpoint) {
+	if (!sCheckpointRequest) sCheckpointRequest = CheckpointRequest{player, checkpoint};
+}
+
+void CaptureIfQueued(No::Registry& registry) {
+	const auto request = std::exchange(sCheckpointRequest, std::nullopt);
+	const auto warp = std::exchange(sDepartingWarp, No::INVALID_ENTITY);
+	if (!request && warp == No::INVALID_ENTITY) return;
+	const auto sceneName = No::GetCurrentSceneName(registry);
+	if (request) SaveAtCheckpoint(registry, sceneName, *request);
+	if (warp != No::INVALID_ENTITY && !sceneName.empty()) CaptureScene(registry, sceneName, warp);
+}
+
+void RestoreCurrentScene(No::Registry& registry) {
+	const auto sceneName = No::GetCurrentSceneName(registry);
+	const auto* stage = StageCatalog::FindByScene(sceneName);
+	const auto positionAfterWarp = RestoreScene(registry, sceneName);
+	const auto resume = ProgressSession::TakeResumePoint(sceneName);
+	const auto positionAfterLoad = resume && !resume->checkpointId.empty() ? FindCheckpoint(registry, *resume) : std::nullopt;
+	if (stage) {
+		ProgressSession::Reach(*stage);
+		for (auto entity : registry.View<CollectibleItemTag>()) {
+			const auto* tag = registry.GetComponent<CollectibleItemTag>(entity);
+			if (ProgressSession::HasCollected(*stage, PlacementId(registry, entity, sceneName, tag->persistentId))) {
+				registry.DestroyEntity(entity);
+			}
+		}
+		registry.FlushDestroy();
+	}
+
+	if (resume || positionAfterWarp) SkipCameraIntro(registry);
+	for (auto entity : registry.View<PlayerComponent, LevelComponent, No::TransformComponent>()) {
+		ApplyPlayer(registry, entity);
+		auto* transform = registry.GetComponent<No::TransformComponent>(entity);
+		if (resume) {
+			const auto position = positionAfterLoad.value_or(transform->GetWorldPosition(registry));
+			transform->SetWorldPosition(registry, position);
+			registry.GetComponent<PlayerComponent>(entity)->respawnPoint = position;
+			SnapFollowCamera(registry, position);
+		} else if (positionAfterWarp) {
+			transform->SetWorldPosition(registry, *positionAfterWarp);
+			if (auto* mesh = registry.GetComponent<No::MeshComponent>(entity)) mesh->isVisible = true;
+			if (auto* material = registry.GetComponent<No::MaterialComponent>(entity)) material->castShadow = true;
+		}
+	}
+}
+}
 
 void MainStageProgressRestoreSystem::Update(No::Registry& registry, float deltaTime) {
 	static_cast<void>(deltaTime);
-	if (isFirstFrame_) {
-		isFirstFrame_ = false;
-	} else {
-		return;
-	}
-	
 	if (restored_) return;
-
-	const auto sceneName = No::GetCurrentSceneName(registry);
-	if (!sceneName.empty()) MainStageProgress::sReachedStages.insert(sceneName);
-	restored_ = MainStageProgress::RestoreCurrentStage(registry);
-	if (MainStageProgress::sHasSharedProgress) {
-		// ステージ固有の保存状態を復元した後、全ステージ共通の育成状況を適用する。
-		for (auto e : registry.View<PlayerComponent, LevelComponent>()) {
-			auto* skills = registry.GetComponent<SkillProgressComponent>(e);
-			if (!skills) skills = registry.AddComponent<SkillProgressComponent>(e);
-			*skills = MainStageProgress::sPlayerSkills;
-			PlayerSkills::ApplyPurchasedAbilities(registry, e);
-			auto* player = registry.GetComponent<PlayerComponent>(e);
-			player->maxStamina = MainStageProgress::sPlayerStamina;
-			player->stamina = std::min(MainStageProgress::sPlayerCurrentStamina, player->maxStamina);
-			auto* level = registry.GetComponent<LevelComponent>(e);
-			level->power = MainStageProgress::sPlayerLevel.power;
-			level->nowLevel = MainStageProgress::sPlayerLevel.nowLevel;
-			level->nextLevelUp = MainStageProgress::sPlayerLevel.nextLevelUp;
-		}
-	}
+	MainStageProgress::RestoreCurrentScene(registry);
+	restored_ = true;
 }
 
 void MainStageProgressCaptureSystem::Update(No::Registry& registry, float deltaTime) {

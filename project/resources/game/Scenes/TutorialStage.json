@@ -5000,6 +5000,7 @@
                     "type": "Through"
                 },
                 "DialogueComponent": {
+                    "firstDialogueId": "TutorialStage/eventPoint",
                     "defaultProfileId": "",
                     "enabled": true,
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
@@ -5077,6 +5078,7 @@
                     "type": "Through"
                 },
                 "DialogueComponent": {
+                    "firstDialogueId": "TutorialStage/eventPoint1",
                     "defaultProfileId": "",
                     "enabled": true,
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
@@ -5146,6 +5148,7 @@
                     "type": "Through"
                 },
                 "DialogueComponent": {
+                    "firstDialogueId": "TutorialStage/eventPoint2",
                     "defaultProfileId": "",
                     "enabled": true,
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
@@ -5219,6 +5222,7 @@
                     "type": "Through"
                 },
                 "DialogueComponent": {
+                    "firstDialogueId": "TutorialStage/eventPoint3",
                     "defaultProfileId": "",
                     "enabled": true,
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
@@ -5296,6 +5300,7 @@
                     "type": "Through"
                 },
                 "DialogueComponent": {
+                    "firstDialogueId": "TutorialStage/eventPoint4",
                     "defaultProfileId": "",
                     "enabled": true,
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
@@ -5878,6 +5883,7 @@
                     "meshName": "savePoint"
                 },
                 "SavePointComponent": {
+                    "persistentId": "TutorialStage/savePoint",
                     "colorMagnification": 5.0,
                     "rotateTime": 1.0
                 },
@@ -6891,7 +6897,6 @@
         "CollisionEventSystem",
         "PlayerPushBackSystem",
         "ItemGetSystem",
-        "MainStageProgressCaptureSystem",
         "SmallPowerItemSystem",
         "BigPowerItemSystem",
         "SavePointSystem",
@@ -6929,6 +6934,7 @@
         "DrawWaypointRouteSystem",
         "DrawWaypointRouteSystem2D",
         "DebugCameraSystem",
-        "CameraSystem"
+        "CameraSystem",
+        "MainStageProgressCaptureSystem"
     ]
 }

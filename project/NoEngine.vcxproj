@@ -228,6 +228,9 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClCompile Include="application\ClockworksDisease\System\Game\CollisionEventSystem.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Game\CollisionLayer.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Game\GameProgressInitSystem.cpp" />
+    <ClCompile Include="application\ClockworksDisease\Progress\StageCatalog.cpp" />
+    <ClCompile Include="application\ClockworksDisease\Progress\ProgressSession.cpp" />
+    <ClCompile Include="application\ClockworksDisease\Progress\SaveRepository.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Game\MainStageProgress.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Game\GameResult.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Game\GameTimerSystem.cpp" />
@@ -582,6 +585,10 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClInclude Include="application\ClockworksDisease\System\Dialogue\DialogueAutoTriggerSystem.h" />
     <ClInclude Include="application\ClockworksDisease\System\Dialogue\DialogueInteractSystem.h" />
     <ClInclude Include="application\ClockworksDisease\System\Dialogue\DialogueSystem.h" />
+    <ClInclude Include="application\ClockworksDisease\Progress\StageCatalog.h" />
+    <ClInclude Include="application\ClockworksDisease\Progress\ProgressSession.h" />
+    <ClInclude Include="application\ClockworksDisease\Progress\SaveData.h" />
+    <ClInclude Include="application\ClockworksDisease\Progress\SaveRepository.h" />
     <ClInclude Include="application\ClockworksDisease\System\Game\MainStageProgress.h" />
     <ClInclude Include="application\ClockworksDisease\Component\Game\GameQuitEvent.h" />
     <ClInclude Include="application\ClockworksDisease\Component\Game\GoalDirectionComponent.h" />

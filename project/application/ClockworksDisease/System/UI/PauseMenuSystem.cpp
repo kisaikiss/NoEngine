@@ -5,6 +5,7 @@
 #include "application/ClockworksDisease/Component/Player/PlayerMoveTags.h"
 #include "application/ClockworksDisease/Component/Player/PlayerComponent.h"
 #include "application/ClockworksDisease/Component/Game/GameQuitEvent.h"
+#include "../../Progress/ProgressSession.h"
 #include "engine/Assets/Font/FontManager.h"
 #include "engine/Runtime/GraphicsCore.h"
 
@@ -16,7 +17,7 @@ constexpr float kMoveSpeedMax = 10.0f;
 const No::Color kNormalColor = No::Color(1.0f, 1.0f, 1.0f, 1.0f);
 const No::Color kSelectedColor = No::Color(1.0f, 0.85f, 0.2f, 1.0f);
 
-const char* kMainItemLabels[PauseMenuSystem::kMainItemCount] = { "Resume", "Option", "Controls", "Title", "Quit" };
+const char* kMainItemLabels[PauseMenuSystem::kMainItemCount] = { "Resume", "Option", "Controls", "Total", "Title", "Quit" };
 }
 
 void PauseMenuSystem::Update(No::Registry& registry, float deltaTime) {
@@ -44,6 +45,9 @@ void PauseMenuSystem::Update(No::Registry& registry, float deltaTime) {
 		break;
 	case PauseMenuState::kControls:
 		UpdateControlsMenu(registry);
+		break;
+	case PauseMenuState::kTotals:
+		UpdateTotalsMenu(registry);
 		break;
 	}
 
@@ -105,7 +109,7 @@ void PauseMenuSystem::CreateMenuEntities(No::Registry& registry) {
 	// メイン画面
 	mainTitleEntity_ = createText("PAUSE", -180.f, 2.0f);
 	for (int i = 0; i < kMainItemCount; ++i) {
-		mainItemEntities_[i] = createText(kMainItemLabels[i], -60.f + static_cast<float>(i) * 60.f, 1.2f);
+		mainItemEntities_[i] = createText(kMainItemLabels[i], -80.f + static_cast<float>(i) * 48.f, 1.2f);
 		registry.AddComponent<PauseMenuItemTag>(mainItemEntities_[i])->index = i;
 	}
 
@@ -119,6 +123,11 @@ void PauseMenuSystem::CreateMenuEntities(No::Registry& registry) {
 		controlLineEntities_[i] = createText("", -80.f + static_cast<float>(i) * 40.f, 1.0f);
 	}
 	controlsHintEntity_ = createText("B Button : Back", 190.f, 0.8f);
+	totalsEntities_ = {
+		createText("Total", -180.f, 2.0f), createText("", -105.f, 1.3f),
+		createText("", -30.f, 1.1f), createText("", 20.f, 1.1f), createText("", 70.f, 1.1f),
+		createText("← / →  ステージ切替     B / Backspace  戻る", 155.f, 0.8f)
+	};
 }
 
 void PauseMenuSystem::OpenMenu(No::Registry& registry) {
@@ -149,6 +158,7 @@ void PauseMenuSystem::CloseMenu(No::Registry& registry) {
 	if (auto* t = registry.GetComponent<No::TextComponent>(controlsTitleEntity_)) t->isVisible = false;
 	for (auto e : controlLineEntities_) if (auto* t = registry.GetComponent<No::TextComponent>(e)) t->isVisible = false;
 	if (auto* t = registry.GetComponent<No::TextComponent>(controlsHintEntity_)) t->isVisible = false;
+	for (auto entity : totalsEntities_) registry.GetComponent<No::TextComponent>(entity)->isVisible = false;
 }
 
 void PauseMenuSystem::UpdateMainMenu(No::Registry& registry) {
@@ -181,14 +191,22 @@ void PauseMenuSystem::UpdateMainMenu(No::Registry& registry) {
 			menu->state = PauseMenuState::kControls;
 			RefreshControlsMenuVisuals(registry);
 			return;
-		case 3: { // タイトルへ戻る
+		case 3: {
+			menu->state = PauseMenuState::kTotals;
+			const auto& stages = StageCatalog::All();
+			const auto* current = StageCatalog::FindByScene(No::GetCurrentSceneName(registry));
+			totalsStageIndex_ = current ? static_cast<size_t>(current - stages.data()) : 0;
+			RefreshTotalsMenuVisuals(registry);
+			return;
+		}
+		case 4: { // タイトルへ戻る
 			No::SceneChangeEvent sceneChangeEvent;
 			sceneChangeEvent.nextScene = "TitleScene";
 			registry.EmitEvent(sceneChangeEvent);
 			CloseMenu(registry);
 			return;
 		}
-		case 4: // ゲームをやめる
+		case 5: // ゲームをやめる
 			registry.EmitEvent(GameQuitEvent{});
 			return;
 		default:
@@ -205,6 +223,26 @@ void PauseMenuSystem::UpdateControlsMenu(No::Registry& registry) {
 		menu->state = PauseMenuState::kMain;
 		RefreshMainMenuVisuals(registry);
 	}
+}
+
+void PauseMenuSystem::UpdateTotalsMenu(No::Registry& registry) {
+	if (No::InputIsTrigger("Cancel") || No::InputIsTrigger("Pause")) {
+		registry.GetComponent<PauseMenuComponent>(menuEntity_)->state = PauseMenuState::kMain;
+		RefreshMainMenuVisuals(registry);
+		return;
+	}
+	const auto count = StageCatalog::All().size();
+	if (count < 2) return;
+	const float horizontal = No::GetInputAxisValue("MenuHorizontal");
+	const float previous = No::GetInputPreAxisValue("MenuHorizontal");
+	if (No::InputIsTrigger("Right") || (horizontal > 0.f && previous <= 0.f)) {
+		totalsStageIndex_ = (totalsStageIndex_ + 1) % count;
+	} else if (No::InputIsTrigger("Left") || (horizontal < 0.f && previous >= 0.f)) {
+		totalsStageIndex_ = (totalsStageIndex_ + count - 1) % count;
+	} else {
+		return;
+	}
+	RefreshTotalsMenuVisuals(registry);
 }
 
 void PauseMenuSystem::UpdateOptionMenu(No::Registry& registry) {
@@ -253,6 +291,27 @@ void PauseMenuSystem::RefreshMainMenuVisuals(No::Registry& registry) {
 	if (auto* t = registry.GetComponent<No::TextComponent>(controlsTitleEntity_)) t->isVisible = false;
 	for (auto e : controlLineEntities_) if (auto* t = registry.GetComponent<No::TextComponent>(e)) t->isVisible = false;
 	if (auto* t = registry.GetComponent<No::TextComponent>(controlsHintEntity_)) t->isVisible = false;
+	for (auto entity : totalsEntities_) registry.GetComponent<No::TextComponent>(entity)->isVisible = false;
+}
+
+void PauseMenuSystem::RefreshTotalsMenuVisuals(No::Registry& registry) {
+	registry.GetComponent<No::TextComponent>(mainTitleEntity_)->isVisible = false;
+	for (auto entity : mainItemEntities_) registry.GetComponent<No::TextComponent>(entity)->isVisible = false;
+	for (auto entity : totalsEntities_) registry.GetComponent<No::TextComponent>(entity)->isVisible = true;
+
+	const auto& stages = StageCatalog::All();
+	auto* stageLabel = registry.GetComponent<No::TextComponent>(totalsEntities_[1]);
+	if (stages.empty()) {
+		stageLabel->text = "ステージ情報を読み込めませんでした";
+		return;
+	}
+	const auto& stage = stages[totalsStageIndex_];
+	const auto total = ProgressSession::GetTotal(stage);
+	const auto seconds = static_cast<uint64_t>(total.playSeconds);
+	stageLabel->text = std::format("{}  ({}/{})", stage.displayName, totalsStageIndex_ + 1, stages.size());
+	registry.GetComponent<No::TextComponent>(totalsEntities_[2])->text = std::format("収集アイテム  {} / {}", total.collected, total.total);
+	registry.GetComponent<No::TextComponent>(totalsEntities_[3])->text = std::format("プレイ時間  {:02}:{:02}:{:02}", seconds / 3600, seconds / 60 % 60, seconds % 60);
+	registry.GetComponent<No::TextComponent>(totalsEntities_[4])->text = std::format("死亡数  {}", total.deaths);
 }
 
 void PauseMenuSystem::RefreshControlsMenuVisuals(No::Registry& registry) {

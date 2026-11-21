@@ -21,8 +21,7 @@ void WarpBlockSystem::Update(No::Registry& registry, float deltaTime) {
 
 			if (easingTime >= 1.0f) {
 				if (warpBlock->destinationScene != No::GetCurrentSceneName(registry)) {
-					MainStageProgress::QueueCapture();
-					MainStageProgress::CaptureIfQueued(registry);
+					MainStageProgress::QueueCapture(e);
 				}
 				No::SceneChangeEvent sceneChangeEvent;
 				sceneChangeEvent.nextScene = warpBlock->destinationScene;

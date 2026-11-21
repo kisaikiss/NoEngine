@@ -311,6 +311,9 @@
     <ClCompile Include="application\ClockworksDisease\Component\Game\GameProgressComponent.cpp" />
     <ClCompile Include="application\ClockworksDisease\Component\Game\LevelDoorComponent.cpp" />
     <ClCompile Include="application\ClockworksDisease\Component\Game\StageTransitionComponent.cpp" />
+    <ClCompile Include="application\ClockworksDisease\Progress\StageCatalog.cpp" />
+    <ClCompile Include="application\ClockworksDisease\Progress\ProgressSession.cpp" />
+    <ClCompile Include="application\ClockworksDisease\Progress\SaveRepository.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Game\MainStageProgress.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Game\GameResult.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Game\GameProgressInitSystem.cpp" />
@@ -686,6 +689,10 @@
     <ClInclude Include="application\ClockworksDisease\Component\Game\GameProgressComponent.h" />
     <ClInclude Include="application\ClockworksDisease\Component\Game\LevelDoorComponent.h" />
     <ClInclude Include="application\ClockworksDisease\Component\Game\StageTransitionComponent.h" />
+    <ClInclude Include="application\ClockworksDisease\Progress\StageCatalog.h" />
+    <ClInclude Include="application\ClockworksDisease\Progress\ProgressSession.h" />
+    <ClInclude Include="application\ClockworksDisease\Progress\SaveData.h" />
+    <ClInclude Include="application\ClockworksDisease\Progress\SaveRepository.h" />
     <ClInclude Include="application\ClockworksDisease\System\Game\MainStageProgress.h" />
     <ClInclude Include="application\ClockworksDisease\System\Game\GameResult.h" />
     <ClInclude Include="application\ClockworksDisease\System\Game\GameProgressInitSystem.h" />

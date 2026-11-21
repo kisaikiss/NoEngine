@@ -24,7 +24,9 @@ struct BigPowerItemComponent {
 struct BigPowerGetTag{};
 
 struct SavePointComponent{
+	std::string persistentId;
 	float rotateTime = 3.0f;
 	float rotateTimer = 0.0f;
 	float colorMagnification = 5.0f;
+	bool touching = false;
 };

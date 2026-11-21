@@ -1,4 +1,6 @@
 #include "DialogueComponent.h"
+#include "../../Progress/ProgressSession.h"
+#include "../../System/Game/MainStageProgress.h"
 #include "engine/Editor/Reflection/ComponentHooks.h"
 #ifdef USE_IMGUI
 #include "engine/Editor/Components/ComponentUI.h"
@@ -8,6 +10,28 @@
 #endif
 
 #include "engine/Functions/ECS/Gameplay/GameplayCatalog.h"
+
+namespace {
+std::string FirstDialogueId(No::Registry& registry, No::Entity speaker) {
+	const auto* dialogue = registry.GetComponent<DialogueComponent>(speaker);
+	if (dialogue && !dialogue->firstDialogueId.empty()) return dialogue->firstDialogueId;
+	const auto* trigger = registry.GetComponent<DialogueAutoTriggerComponent>(speaker);
+	if (!trigger || !trigger->once) return {};
+	return MainStageProgress::PlacementId(registry, speaker, No::GetCurrentSceneName(registry), {});
+}
+}
+
+bool HasCompletedFirstDialogue(No::Registry& registry, No::Entity speaker) {
+	const auto* trigger = registry.GetComponent<DialogueAutoTriggerComponent>(speaker);
+	return (trigger && trigger->once && trigger->triggered) || ProgressSession::HasCompletedDialogue(FirstDialogueId(registry, speaker));
+}
+
+void RecordFirstDialogueCompletion(No::Registry& registry, No::Entity speaker) {
+	if (auto* trigger = registry.GetComponent<DialogueAutoTriggerComponent>(speaker); trigger && trigger->once) {
+		trigger->triggered = true;
+	}
+	ProgressSession::CompleteDialogue(FirstDialogueId(registry, speaker));
+}
 
 void RegisterDialogueGameplay() {
 	using namespace NoEngine::Gameplay;
@@ -20,6 +44,11 @@ void RegisterDialogueGameplay() {
 			auto* dialogue = registry.GetComponent<DialogueComponent>(target);
 			if (!dialogue || !dialogue->enabled || dialogue->lines.empty()) {
 				LogWarning("Play Dialogue: target has no enabled dialogue with lines");
+				return;
+			}
+			if (HasCompletedFirstDialogue(registry, target)) {
+				// 会話済みでも、グラフがカメラや操作ロックを解除できるように進める。
+				EmitGameplayEvent(registry, target, DialogueGameplayId::Finished);
 				return;
 			}
 			registry.EmitEvent(DialogueStartEvent{ target });
@@ -99,7 +128,8 @@ REFLECT_ASSET_PATH_ARRAY_FIELD(voiceFiles, Audio),
 REFLECT_FIELD(voiceVolume),
 REFLECT_FIELD(interactDistance),
 REFLECT_FIELD(interactable),
-REFLECT_FIELD(enabled)
+REFLECT_FIELD(enabled),
+REFLECT_FIELD(firstDialogueId)
 REFLECT_STRUCT_END(DialogueComponent)
 
 REFLECT_STRUCT_BEGIN(DialogueInteractPromptSettings, "Application")

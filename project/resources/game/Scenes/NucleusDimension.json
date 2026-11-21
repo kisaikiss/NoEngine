@@ -1271,6 +1271,7 @@
         "StartDialogue": {
             "components": {
                 "DialogueComponent": {
+                    "firstDialogueId": "NucleusDimension/StartDialogue",
                     "defaultProfileId": "",
                     "enabled": true,
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
@@ -1335,6 +1336,7 @@
         "StartDialogue_2": {
             "components": {
                 "DialogueComponent": {
+                    "firstDialogueId": "NucleusDimension/StartDialogue_2",
                     "defaultProfileId": "",
                     "enabled": true,
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
@@ -1395,6 +1397,7 @@
         "StartDialogue_3": {
             "components": {
                 "DialogueComponent": {
+                    "firstDialogueId": "NucleusDimension/StartDialogue_3",
                     "defaultProfileId": "",
                     "enabled": true,
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
@@ -4669,7 +4672,6 @@
         "CollisionEventSystem",
         "PlayerPushBackSystem",
         "ItemGetSystem",
-        "MainStageProgressCaptureSystem",
         "SmallPowerItemSystem",
         "BigPowerItemSystem",
         "SavePointSystem",
@@ -4707,6 +4709,7 @@
         "DrawWaypointRouteSystem",
         "DrawWaypointRouteSystem2D",
         "DebugCameraSystem",
-        "CameraSystem"
+        "CameraSystem",
+        "MainStageProgressCaptureSystem"
     ]
 }

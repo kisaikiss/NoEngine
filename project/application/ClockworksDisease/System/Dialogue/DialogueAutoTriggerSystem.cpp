@@ -12,12 +12,11 @@ void DialogueAutoTriggerSystem::Update(No::Registry& registry, float deltaTime) 
 		for (auto e : registry.View<DialogueAutoTriggerComponent, DialogueComponent, No::TransformComponent>()) {
 			const auto* dialogue = registry.GetComponent<DialogueComponent>(e);
 			if (!dialogue->enabled || dialogue->lines.empty()) continue;
-			auto* trigger = registry.GetComponent<DialogueAutoTriggerComponent>(e);
-			if (trigger->once && trigger->triggered) continue;
+			const auto* trigger = registry.GetComponent<DialogueAutoTriggerComponent>(e);
+			if (HasCompletedFirstDialogue(registry, e)) continue;
 
 			float dist = (registry.GetComponent<No::TransformComponent>(e)->GetWorldPosition(registry) - playerPos).Length();
 			if (dist <= trigger->radius) {
-				trigger->triggered = true;
 				registry.EmitEvent(DialogueStartEvent{ e });
 				return; // 1フレームに1会話だけ
 			}

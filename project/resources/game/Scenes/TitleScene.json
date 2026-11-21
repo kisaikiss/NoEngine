@@ -1,5 +1,47 @@
 {
     "entities": {
+        "Continue": {
+            "components": {
+                "EditTag": {
+                    "name": "Continue",
+                    "parent": "selector"
+                },
+                "TextComponent": {
+                    "anchor": [
+                        0.5,
+                        0.5
+                    ],
+                    "color": [
+                        0.05,
+                        0.05,
+                        0.05,
+                        1.0
+                    ],
+                    "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
+                    "hAlign": "kCenter",
+                    "isVisible": true,
+                    "layer": 5,
+                    "letterSpacing": 0.0,
+                    "orderInLayer": 0,
+                    "scale": 1.0,
+                    "space": "Screen",
+                    "text": "つづきから",
+                    "vAlign": "kMiddle"
+                },
+                "Transform2DComponent": {
+                    "parent": "selector",
+                    "rotation": 0.0,
+                    "scale": [
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        184.0,
+                        -98.0
+                    ]
+                }
+            }
+        },
         "DebugCamera": {
             "components": {
                 "CameraComponent": {
@@ -73,55 +115,86 @@
                 }
             }
         },
-        "Select": {
+        "NewGame": {
             "components": {
                 "EditTag": {
-                    "name": "Select",
+                    "name": "NewGame",
                     "parent": "selector"
                 },
-                "SpriteComponent": {
+                "TextComponent": {
                     "anchor": [
                         0.5,
                         0.5
                     ],
                     "color": [
-                        0.0,
-                        0.0,
-                        0.0,
+                        0.05,
+                        0.05,
+                        0.05,
                         1.0
                     ],
-                    "fill": 0.0,
-                    "flipX": false,
-                    "flipY": false,
+                    "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
+                    "hAlign": "kCenter",
                     "isVisible": true,
                     "layer": 5,
-                    "maskTextureName": "",
-                    "nonRenderAngle": 0.0,
+                    "letterSpacing": 0.0,
                     "orderInLayer": 0,
-                    "pivot": [
-                        0.5,
-                        0.5
-                    ],
+                    "scale": 1.0,
                     "space": "Screen",
-                    "textureName": "titleSelect",
-                    "useMask": false,
-                    "uv": [
-                        0.0,
-                        0.0,
-                        1.0,
-                        1.0
-                    ]
+                    "text": "はじめから",
+                    "vAlign": "kMiddle"
                 },
                 "Transform2DComponent": {
                     "parent": "selector",
                     "rotation": 0.0,
                     "scale": [
-                        288.75,
-                        182.0
+                        1.0,
+                        1.0
                     ],
                     "translate": [
-                        168.9600372314453,
-                        -107.52008056640625
+                        184.0,
+                        -154.0
+                    ]
+                }
+            }
+        },
+        "Quit": {
+            "components": {
+                "EditTag": {
+                    "name": "Quit",
+                    "parent": "selector"
+                },
+                "TextComponent": {
+                    "anchor": [
+                        0.5,
+                        0.5
+                    ],
+                    "color": [
+                        0.05,
+                        0.05,
+                        0.05,
+                        1.0
+                    ],
+                    "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
+                    "hAlign": "kCenter",
+                    "isVisible": true,
+                    "layer": 5,
+                    "letterSpacing": 0.0,
+                    "orderInLayer": 0,
+                    "scale": 1.0,
+                    "space": "Screen",
+                    "text": "おわる",
+                    "vAlign": "kMiddle"
+                },
+                "Transform2DComponent": {
+                    "parent": "selector",
+                    "rotation": 0.0,
+                    "scale": [
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        184.0,
+                        -42.0
                     ]
                 }
             }
@@ -170,11 +243,11 @@
                     "rotation": 0.0,
                     "scale": [
                         341.95001220703125,
-                        182.0
+                        200.0
                     ],
                     "translate": [
-                        184.32009887695313,
-                        -110.93341064453125
+                        184.32009887695312,
+                        -97.0
                     ]
                 }
             }
@@ -305,7 +378,8 @@
                     ]
                 },
                 "TitleCursorComponent": {
-                    "positionDuration": 100.0
+                    "positionDuration": 56.0,
+                    "continueLabel": "Continue"
                 },
                 "Transform2DComponent": {
                     "parent": "cursorParent",
@@ -369,7 +443,7 @@
                     ],
                     "translate": [
                         320.85333251953125,
-                        -155.3067626953125
+                        -154.0
                     ]
                 }
             }
@@ -784,7 +858,6 @@
     ],
     "systems": [
         "EditSystem",
-        "MainStageProgressResetSystem",
         "ModelLoadSystem",
         "SpriteLoadSystem",
         "LevelDoorSystem",

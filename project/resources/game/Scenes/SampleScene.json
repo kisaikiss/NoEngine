@@ -5,7 +5,7 @@
                 "BigPowerItemComponent": {
                     "grantPower": 5
                 },
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/BigPowerItem"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -397,7 +397,7 @@
                 "BigPowerItemComponent": {
                     "grantPower": 5
                 },
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/BigPowerItem_10"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -798,7 +798,7 @@
                 "BigPowerItemComponent": {
                     "grantPower": 5
                 },
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/BigPowerItem_11"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -1199,7 +1199,7 @@
                 "BigPowerItemComponent": {
                     "grantPower": 5
                 },
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/BigPowerItem_12"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -1591,7 +1591,7 @@
                 "BigPowerItemComponent": {
                     "grantPower": 5
                 },
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/BigPowerItem_2"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -1992,7 +1992,7 @@
                 "BigPowerItemComponent": {
                     "grantPower": 5
                 },
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/BigPowerItem_3"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -2393,7 +2393,7 @@
                 "BigPowerItemComponent": {
                     "grantPower": 5
                 },
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/BigPowerItem_4"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -2794,7 +2794,7 @@
                 "BigPowerItemComponent": {
                     "grantPower": 5
                 },
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/BigPowerItem_5"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -3195,7 +3195,7 @@
                 "BigPowerItemComponent": {
                     "grantPower": 5
                 },
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/BigPowerItem_6"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -3596,7 +3596,7 @@
                 "BigPowerItemComponent": {
                     "grantPower": 5
                 },
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/BigPowerItem_7"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -3997,7 +3997,7 @@
                 "BigPowerItemComponent": {
                     "grantPower": 5
                 },
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/BigPowerItem_8"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -4398,7 +4398,7 @@
                 "BigPowerItemComponent": {
                     "grantPower": 5
                 },
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/BigPowerItem_9"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -5009,7 +5009,7 @@
         },
         "GoalItem": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/GoalItem"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -6162,7 +6162,7 @@
         },
         "PowerItem": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -6446,7 +6446,7 @@
         },
         "PowerItem_10": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_10"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -6730,7 +6730,7 @@
         },
         "PowerItem_100": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_100"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -7014,7 +7014,7 @@
         },
         "PowerItem_101": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_101"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -7298,7 +7298,7 @@
         },
         "PowerItem_102": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_102"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -7582,7 +7582,7 @@
         },
         "PowerItem_103": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_103"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -7866,7 +7866,7 @@
         },
         "PowerItem_104": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_104"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -8150,7 +8150,7 @@
         },
         "PowerItem_105": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_105"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -8434,7 +8434,7 @@
         },
         "PowerItem_106": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_106"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -8718,7 +8718,7 @@
         },
         "PowerItem_107": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_107"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -9002,7 +9002,7 @@
         },
         "PowerItem_108": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_108"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -9286,7 +9286,7 @@
         },
         "PowerItem_109": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_109"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -9570,7 +9570,7 @@
         },
         "PowerItem_11": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_11"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -9854,7 +9854,7 @@
         },
         "PowerItem_110": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_110"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -10138,7 +10138,7 @@
         },
         "PowerItem_111": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_111"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -10422,7 +10422,7 @@
         },
         "PowerItem_112": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_112"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -10706,7 +10706,7 @@
         },
         "PowerItem_113": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_113"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -10990,7 +10990,7 @@
         },
         "PowerItem_114": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_114"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -11274,7 +11274,7 @@
         },
         "PowerItem_115": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_115"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -11558,7 +11558,7 @@
         },
         "PowerItem_116": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_116"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -11842,7 +11842,7 @@
         },
         "PowerItem_117": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_117"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -12126,7 +12126,7 @@
         },
         "PowerItem_118": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_118"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -12410,7 +12410,7 @@
         },
         "PowerItem_119": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_119"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -12694,7 +12694,7 @@
         },
         "PowerItem_12": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_12"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -12978,7 +12978,7 @@
         },
         "PowerItem_120": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_120"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -13262,7 +13262,7 @@
         },
         "PowerItem_121": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_121"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -13546,7 +13546,7 @@
         },
         "PowerItem_122": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_122"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -13830,7 +13830,7 @@
         },
         "PowerItem_123": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_123"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -14114,7 +14114,7 @@
         },
         "PowerItem_124": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_124"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -14398,7 +14398,7 @@
         },
         "PowerItem_125": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_125"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -14682,7 +14682,7 @@
         },
         "PowerItem_126": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_126"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -14966,7 +14966,7 @@
         },
         "PowerItem_127": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_127"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -15250,7 +15250,7 @@
         },
         "PowerItem_128": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_128"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -15534,7 +15534,7 @@
         },
         "PowerItem_129": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_129"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -15818,7 +15818,7 @@
         },
         "PowerItem_13": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_13"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -16102,7 +16102,7 @@
         },
         "PowerItem_130": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_130"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -16386,7 +16386,7 @@
         },
         "PowerItem_131": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_131"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -16670,7 +16670,7 @@
         },
         "PowerItem_132": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_132"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -16954,7 +16954,7 @@
         },
         "PowerItem_133": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_133"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -17238,7 +17238,7 @@
         },
         "PowerItem_134": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_134"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -17522,7 +17522,7 @@
         },
         "PowerItem_135": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_135"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -17806,7 +17806,7 @@
         },
         "PowerItem_136": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_136"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -18090,7 +18090,7 @@
         },
         "PowerItem_137": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_137"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -18374,7 +18374,7 @@
         },
         "PowerItem_138": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_138"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -18658,7 +18658,7 @@
         },
         "PowerItem_139": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_139"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -18942,7 +18942,7 @@
         },
         "PowerItem_14": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_14"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -19226,7 +19226,7 @@
         },
         "PowerItem_140": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_140"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -19510,7 +19510,7 @@
         },
         "PowerItem_141": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_141"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -19794,7 +19794,7 @@
         },
         "PowerItem_142": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_142"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -20078,7 +20078,7 @@
         },
         "PowerItem_143": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_143"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -20362,7 +20362,7 @@
         },
         "PowerItem_144": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_144"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -20646,7 +20646,7 @@
         },
         "PowerItem_145": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_145"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -20930,7 +20930,7 @@
         },
         "PowerItem_146": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_146"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -21214,7 +21214,7 @@
         },
         "PowerItem_147": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_147"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -21498,7 +21498,7 @@
         },
         "PowerItem_148": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_148"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -21782,7 +21782,7 @@
         },
         "PowerItem_149": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_149"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -22066,7 +22066,7 @@
         },
         "PowerItem_14_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_14_2"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -22350,7 +22350,7 @@
         },
         "PowerItem_15": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_15"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -22634,7 +22634,7 @@
         },
         "PowerItem_150": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_150"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -22918,7 +22918,7 @@
         },
         "PowerItem_151": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_151"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -23202,7 +23202,7 @@
         },
         "PowerItem_152": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_152"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -23486,7 +23486,7 @@
         },
         "PowerItem_153": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_153"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -23770,7 +23770,7 @@
         },
         "PowerItem_154": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_154"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -24054,7 +24054,7 @@
         },
         "PowerItem_155": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_155"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -24338,7 +24338,7 @@
         },
         "PowerItem_156": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_156"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -24622,7 +24622,7 @@
         },
         "PowerItem_157": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_157"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -24906,7 +24906,7 @@
         },
         "PowerItem_158": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_158"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -25190,7 +25190,7 @@
         },
         "PowerItem_159": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_159"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -25474,7 +25474,7 @@
         },
         "PowerItem_16": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_16"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -25758,7 +25758,7 @@
         },
         "PowerItem_160": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_160"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -26042,7 +26042,7 @@
         },
         "PowerItem_161": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_161"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -26326,7 +26326,7 @@
         },
         "PowerItem_162": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_162"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -26610,7 +26610,7 @@
         },
         "PowerItem_163": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_163"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -26894,7 +26894,7 @@
         },
         "PowerItem_164": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_164"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -27178,7 +27178,7 @@
         },
         "PowerItem_165": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_165"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -27462,7 +27462,7 @@
         },
         "PowerItem_166": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_166"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -27746,7 +27746,7 @@
         },
         "PowerItem_167": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_167"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -28030,7 +28030,7 @@
         },
         "PowerItem_168": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_168"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -28314,7 +28314,7 @@
         },
         "PowerItem_169": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_169"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -28598,7 +28598,7 @@
         },
         "PowerItem_17": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_17"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -28882,7 +28882,7 @@
         },
         "PowerItem_170": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_170"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -29166,7 +29166,7 @@
         },
         "PowerItem_171": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_171"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -29450,7 +29450,7 @@
         },
         "PowerItem_172": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_172"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -29734,7 +29734,7 @@
         },
         "PowerItem_173": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_173"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -30018,7 +30018,7 @@
         },
         "PowerItem_174": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_174"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -30302,7 +30302,7 @@
         },
         "PowerItem_175": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_175"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -30586,7 +30586,7 @@
         },
         "PowerItem_176": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_176"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -30870,7 +30870,7 @@
         },
         "PowerItem_177": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_177"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -31154,7 +31154,7 @@
         },
         "PowerItem_178": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_178"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -31438,7 +31438,7 @@
         },
         "PowerItem_179": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_179"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -31722,7 +31722,7 @@
         },
         "PowerItem_18": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_18"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -32006,7 +32006,7 @@
         },
         "PowerItem_180": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_180"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -32290,7 +32290,7 @@
         },
         "PowerItem_181": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_181"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -32574,7 +32574,7 @@
         },
         "PowerItem_182": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_182"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -32858,7 +32858,7 @@
         },
         "PowerItem_183": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_183"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -33142,7 +33142,7 @@
         },
         "PowerItem_19": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_19"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -33426,7 +33426,7 @@
         },
         "PowerItem_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_2"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -33710,7 +33710,7 @@
         },
         "PowerItem_20": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_20"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -33994,7 +33994,7 @@
         },
         "PowerItem_21": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_21"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -34278,7 +34278,7 @@
         },
         "PowerItem_22": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_22"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -34562,7 +34562,7 @@
         },
         "PowerItem_23": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_23"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -34846,7 +34846,7 @@
         },
         "PowerItem_24": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_24"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -35130,7 +35130,7 @@
         },
         "PowerItem_25": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_25"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -35414,7 +35414,7 @@
         },
         "PowerItem_26": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_26"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -35698,7 +35698,7 @@
         },
         "PowerItem_27": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_27"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -35982,7 +35982,7 @@
         },
         "PowerItem_28": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_28"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -36266,7 +36266,7 @@
         },
         "PowerItem_29": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_29"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -36550,7 +36550,7 @@
         },
         "PowerItem_3": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_3"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -36834,7 +36834,7 @@
         },
         "PowerItem_30": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_30"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -37118,7 +37118,7 @@
         },
         "PowerItem_31": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_31"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -37402,7 +37402,7 @@
         },
         "PowerItem_32": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_32"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -37686,7 +37686,7 @@
         },
         "PowerItem_33": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_33"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -37970,7 +37970,7 @@
         },
         "PowerItem_34": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_34"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -38254,7 +38254,7 @@
         },
         "PowerItem_35": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_35"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -38538,7 +38538,7 @@
         },
         "PowerItem_36": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_36"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -38822,7 +38822,7 @@
         },
         "PowerItem_37": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_37"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -39106,7 +39106,7 @@
         },
         "PowerItem_38": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_38"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -39390,7 +39390,7 @@
         },
         "PowerItem_39": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_39"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -39674,7 +39674,7 @@
         },
         "PowerItem_4": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_4"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -39958,7 +39958,7 @@
         },
         "PowerItem_40": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_40"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -40242,7 +40242,7 @@
         },
         "PowerItem_41": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_41"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -40526,7 +40526,7 @@
         },
         "PowerItem_42": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_42"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -40810,7 +40810,7 @@
         },
         "PowerItem_43": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_43"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -41094,7 +41094,7 @@
         },
         "PowerItem_44": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_44"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -41378,7 +41378,7 @@
         },
         "PowerItem_45": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_45"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -41662,7 +41662,7 @@
         },
         "PowerItem_46": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_46"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -41946,7 +41946,7 @@
         },
         "PowerItem_47": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_47"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -42230,7 +42230,7 @@
         },
         "PowerItem_48": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_48"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -42514,7 +42514,7 @@
         },
         "PowerItem_49": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_49"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -42798,7 +42798,7 @@
         },
         "PowerItem_5": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_5"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -43082,7 +43082,7 @@
         },
         "PowerItem_50": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_50"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -43366,7 +43366,7 @@
         },
         "PowerItem_51": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_51"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -43650,7 +43650,7 @@
         },
         "PowerItem_52": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_52"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -43934,7 +43934,7 @@
         },
         "PowerItem_53": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_53"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -44218,7 +44218,7 @@
         },
         "PowerItem_54": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_54"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -44502,7 +44502,7 @@
         },
         "PowerItem_55": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_55"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -44786,7 +44786,7 @@
         },
         "PowerItem_56": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_56"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -45070,7 +45070,7 @@
         },
         "PowerItem_57": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_57"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -45354,7 +45354,7 @@
         },
         "PowerItem_58": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_58"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -45638,7 +45638,7 @@
         },
         "PowerItem_59": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_59"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -45922,7 +45922,7 @@
         },
         "PowerItem_6": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_6"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -46206,7 +46206,7 @@
         },
         "PowerItem_60": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_60"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -46490,7 +46490,7 @@
         },
         "PowerItem_61": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_61"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -46774,7 +46774,7 @@
         },
         "PowerItem_62": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_62"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -47058,7 +47058,7 @@
         },
         "PowerItem_63": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_63"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -47342,7 +47342,7 @@
         },
         "PowerItem_64": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_64"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -47626,7 +47626,7 @@
         },
         "PowerItem_65": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_65"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -47910,7 +47910,7 @@
         },
         "PowerItem_66": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_66"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -48194,7 +48194,7 @@
         },
         "PowerItem_67": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_67"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -48478,7 +48478,7 @@
         },
         "PowerItem_68": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_68"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -48762,7 +48762,7 @@
         },
         "PowerItem_69": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_69"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -49046,7 +49046,7 @@
         },
         "PowerItem_7": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_7"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -49330,7 +49330,7 @@
         },
         "PowerItem_70": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_70"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -49614,7 +49614,7 @@
         },
         "PowerItem_71": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_71"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -49898,7 +49898,7 @@
         },
         "PowerItem_72": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_72"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -50182,7 +50182,7 @@
         },
         "PowerItem_73": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_73"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -50466,7 +50466,7 @@
         },
         "PowerItem_74": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_74"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -50750,7 +50750,7 @@
         },
         "PowerItem_75": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_75"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -51034,7 +51034,7 @@
         },
         "PowerItem_76": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_76"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -51318,7 +51318,7 @@
         },
         "PowerItem_77": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_77"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -51602,7 +51602,7 @@
         },
         "PowerItem_78": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_78"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -51886,7 +51886,7 @@
         },
         "PowerItem_79": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_79"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -52170,7 +52170,7 @@
         },
         "PowerItem_8": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_8"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -52454,7 +52454,7 @@
         },
         "PowerItem_80": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_80"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -52738,7 +52738,7 @@
         },
         "PowerItem_81": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_81"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -53022,7 +53022,7 @@
         },
         "PowerItem_82": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_82"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -53306,7 +53306,7 @@
         },
         "PowerItem_83": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_83"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -53590,7 +53590,7 @@
         },
         "PowerItem_84": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_84"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -53874,7 +53874,7 @@
         },
         "PowerItem_85": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_85"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -54158,7 +54158,7 @@
         },
         "PowerItem_86": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_86"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -54442,7 +54442,7 @@
         },
         "PowerItem_87": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_87"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -54726,7 +54726,7 @@
         },
         "PowerItem_88": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_88"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -55010,7 +55010,7 @@
         },
         "PowerItem_89": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_89"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -55294,7 +55294,7 @@
         },
         "PowerItem_9": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_9"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -55578,7 +55578,7 @@
         },
         "PowerItem_90": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_90"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -55862,7 +55862,7 @@
         },
         "PowerItem_91": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_91"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -56146,7 +56146,7 @@
         },
         "PowerItem_92": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_92"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -56430,7 +56430,7 @@
         },
         "PowerItem_93": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_93"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -56714,7 +56714,7 @@
         },
         "PowerItem_94": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_94"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -56998,7 +56998,7 @@
         },
         "PowerItem_95": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_95"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -57282,7 +57282,7 @@
         },
         "PowerItem_96": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_96"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -57566,7 +57566,7 @@
         },
         "PowerItem_97": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_97"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -57850,7 +57850,7 @@
         },
         "PowerItem_98": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_98"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -58134,7 +58134,7 @@
         },
         "PowerItem_99": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "SampleScene/PowerItem_99"},
                 "CollisionLayerComponent": {
                     "layer": "Item"
                 },
@@ -62397,7 +62397,6 @@
         "CollisionEventSystem",
         "PlayerPushBackSystem",
         "ItemGetSystem",
-        "MainStageProgressCaptureSystem",
         "SmallPowerItemSystem",
         "BigPowerItemSystem",
         "SavePointSystem",
@@ -62429,6 +62428,7 @@
         "DrawWaypointRouteSystem",
         "DrawWaypointRouteSystem2D",
         "DebugCameraSystem",
-        "CameraSystem"
+        "CameraSystem",
+        "MainStageProgressCaptureSystem"
     ]
 }

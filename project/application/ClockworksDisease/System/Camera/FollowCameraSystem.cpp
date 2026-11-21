@@ -33,6 +33,34 @@ void AdvanceAvoidanceYaw(float& theta, float& velocity, float target, float maxS
 	}
 }
 }
+// プレイヤーを再配置した地点へカメラを寄せる。
+void SnapFollowCamera(No::Registry& registry, const No::Vector3& playerPos) {
+	for (auto e : registry.View<FollowCameraComponent, No::TransformComponent>()) {
+		auto* camera = registry.GetComponent<FollowCameraComponent>(e);
+		auto* transform = registry.GetComponent<No::TransformComponent>(e);
+		// リスポーン前の高さ追従状態を引き継ぐと、FollowCameraSystemが
+		// 古い高さを目標にしてカメラを地面の下へ戻してしまう。
+		camera->followHeight = playerPos.y;
+		camera->followHeightInitialized = true;
+		camera->followHeightAirborneCatchUp = false;
+		camera->followHeightCatchUpInProgress = false;
+		camera->collisionAnchorInitialized = false;
+		camera->cameraMoveVelocity = No::Vector3::ZERO;
+		camera->nominalMoveVelocity = No::Vector3::ZERO;
+		camera->collisionMotionActive = false;
+		camera->terrainAvoidanceActive = false;
+		camera->terrainAvoidanceHoldTimer = 0.0f;
+		camera->terrainYawRecovering = false;
+		camera->avoidanceAngularVelocity = 0.0f;
+		camera->movementReferenceLocked = false;
+		camera->phi = 1.0f;
+		camera->currentDistance = 0.1f;
+		transform->translate.x = playerPos.x + camera->currentDistance * std::sin(camera->phi) * std::cos(camera->theta);
+		transform->translate.y = playerPos.y + camera->currentDistance * std::cos(camera->phi);
+		transform->translate.z = playerPos.z + camera->currentDistance * std::sin(camera->phi) * std::sin(camera->theta);
+	}
+}
+
 void FollowCameraSystem::Update(No::Registry& registry, float deltaTime) {
 	No::Vector3 playerPos{};
 	No::Vector3 playerVelocity{};

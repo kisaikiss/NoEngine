@@ -448,6 +448,7 @@ project/externals/DirectXTex/Bin/
 /generated/tests/
 project/resources/engine/cache
 /project/NodeEditor.json
+/project/resources/game/ClockworksDisease/save.json
 /tests/*
 !/tests/SystemListPanelTests.cpp
 !/tests/RunSystemListPanelTests.cmd
