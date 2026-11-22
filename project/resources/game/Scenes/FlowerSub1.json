@@ -3,7 +3,7 @@
         "BGM": {
             "components": {
                 "BgmComponent": {
-                    "filePath": "resources/game/ClockworksDisease/Sounds/BGM/flowerDimension.mp3",
+                    "filePath": "resources/game/ClockworksDisease/Sounds/BGM/flowerSub.mp3",
                     "loop": true,
                     "volume": 0.5
                 },
@@ -1438,7 +1438,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -1692,7 +1692,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -1925,7 +1925,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -2158,7 +2158,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_2_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -2391,7 +2391,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_2_2_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -2624,7 +2624,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_2_2_2_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -2857,7 +2857,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_2_2_2_2_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -3090,7 +3090,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_2_2_2_3",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -3323,7 +3323,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_2_2_3",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -3556,7 +3556,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_2_2_3_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -3789,7 +3789,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_2_2_3_2_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "MaterialComponent": {
                     "blendMode": "kNormal",
@@ -4192,7 +4192,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_2_2_3_2_2_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "MaterialComponent": {
                     "blendMode": "kNormal",
@@ -4595,7 +4595,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_2_2_3_2_2_2_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "MaterialComponent": {
                     "blendMode": "kNormal",
@@ -4918,7 +4918,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_2_2_4",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -5151,7 +5151,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_2_3",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -5384,7 +5384,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_2_3_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -5617,7 +5617,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_2_4",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -5850,7 +5850,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_3",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -6083,7 +6083,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_3_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -6316,7 +6316,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_3_2_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -6549,7 +6549,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_3_3",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -6782,7 +6782,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_4",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -7015,7 +7015,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_4_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -7248,7 +7248,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_1_5",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -7481,7 +7481,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -7735,7 +7735,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_2_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -7989,7 +7989,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_2_2_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "MaterialComponent": {
                     "blendMode": "kNormal",
@@ -8233,7 +8233,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_2_2_2_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "MaterialComponent": {
                     "blendMode": "kNormal",
@@ -8477,7 +8477,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_2_2_2_2_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "MaterialComponent": {
                     "blendMode": "kNormal",
@@ -8721,7 +8721,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_2_2_2_3",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "MaterialComponent": {
                     "blendMode": "kNormal",
@@ -8965,7 +8965,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_2_3",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -9219,7 +9219,7 @@
                 },
                 "EditTag": {
                     "name": "FlowerBox_2_3_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "FloatingComponent": {
                     "amplitude": [
@@ -10216,6 +10216,14 @@
                 }
             }
         },
+        "Stage": {
+            "components": {
+                "EditTag": {
+                    "name": "Stage",
+                    "parent": null
+                }
+            }
+        },
         "StagePreset": {
             "components": {
                 "CollisionLayerComponent": {
@@ -10223,7 +10231,7 @@
                 },
                 "EditTag": {
                     "name": "StagePreset",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "MaterialComponent": {
                     "blendMode": "kNormal",
@@ -10397,7 +10405,7 @@
                 },
                 "EditTag": {
                     "name": "StagePreset_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "MaterialComponent": {
                     "blendMode": "kNormal",
@@ -10571,7 +10579,7 @@
                 },
                 "EditTag": {
                     "name": "StagePreset_2_2",
-                    "parent": null
+                    "parent": "Stage"
                 },
                 "MaterialComponent": {
                     "blendMode": "kNormal",
