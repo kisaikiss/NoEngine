@@ -1,0 +1,48 @@
+{
+    "components": {
+        "EditTag": {
+            "name": "stageName",
+            "parent": null
+        },
+        "StageIntroDisplayComponent": {
+            "fadeInDuration": 0.800000011920929,
+            "fadeOutDuration": 0.699999988079071,
+            "holdDuration": 11.199999809265137,
+            "startDelay": 1.0
+        },
+        "TextComponent": {
+            "anchor": [
+                0.5,
+                0.5
+            ],
+            "color": [
+                1.0,
+                1.0,
+                1.0,
+                0.0
+            ],
+            "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
+            "hAlign": "kCenter",
+            "isVisible": true,
+            "layer": 0,
+            "letterSpacing": 0.0,
+            "orderInLayer": 0,
+            "scale": 3.0,
+            "space": "Screen",
+            "text": "Nucleus\nDimension",
+            "vAlign": "kMiddle"
+        },
+        "Transform2DComponent": {
+            "parent": null,
+            "rotation": 0.0,
+            "scale": [
+                1.0,
+                1.0
+            ],
+            "translate": [
+                0.0,
+                0.0
+            ]
+        }
+    }
+}

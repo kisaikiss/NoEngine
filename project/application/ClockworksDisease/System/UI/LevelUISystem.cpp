@@ -20,6 +20,20 @@ REFLECT_STRUCT_END(SkillPointNumberTag)
 namespace {
 struct SkillPointDigitTag {};
 
+No::Entity FindFirstSkillPointDigit(No::Registry& registry, No::Entity owner, No::Entity configuredDigit) {
+	if (registry.HasAll<No::SpriteComponent, No::Transform2DComponent>(configuredDigit)) return configuredDigit;
+
+	// 数字の参照がないシーンでは、ゲージ直下に配置された数字スプライトを使う。
+	for (auto digit : registry.View<No::Transform2DComponent, No::SpriteComponent>()) {
+		const auto* transform = registry.GetComponent<No::Transform2DComponent>(digit);
+		const auto* sprite = registry.GetComponent<No::SpriteComponent>(digit);
+		if (transform->parent == owner && sprite->textureName == "levelNumbers" && !registry.Has<SkillPointDigitTag>(digit)) {
+			return digit;
+		}
+	}
+	return No::INVALID_ENTITY;
+}
+
 void UpdateSkillPointDigits(No::Registry& registry, std::string_view value) {
 	for (auto digit : registry.View<SkillPointDigitTag, No::Transform2DComponent, No::SpriteComponent>()) {
 		const auto parent = registry.GetComponent<No::Transform2DComponent>(digit)->parent;
@@ -31,8 +45,9 @@ void UpdateSkillPointDigits(No::Registry& registry, std::string_view value) {
 
 	for (auto owner : registry.View<SkillPointNumberTag, No::Transform2DComponent>()) {
 		auto& display = *registry.GetComponent<SkillPointNumberTag>(owner);
-		const auto firstDigit = display.firstDigit;
-		if (!registry.HasAll<No::SpriteComponent, No::Transform2DComponent>(firstDigit)) continue;
+		const auto firstDigit = FindFirstSkillPointDigit(registry, owner, display.firstDigit);
+		if (firstDigit == No::INVALID_ENTITY) continue;
+		display.firstDigit = firstDigit;
 
 		// シーンに配置済みの1桁目を使い、複数桁になったときにスプライトを追加する。
 		const size_t extraCount = value.size() - 1;
