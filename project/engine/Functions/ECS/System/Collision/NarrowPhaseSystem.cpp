@@ -76,12 +76,21 @@ void NarrowPhaseSystem::Update(Registry& registry, float deltaTime) {
 	for (auto capsuleE : capsuleView) {
 		auto* capsuleTransform = registry.GetComponent<Component::TransformComponent>(capsuleE);
 		auto* capsuleCollider = registry.GetComponent<Math::CapsuleCollider>(capsuleE);
+		const auto* capsuleBody = registry.GetComponent<Component::CollisionBody>(capsuleE);
+		const auto boxContactTolerance = [&](Entity boxE) {
+			const auto* boxBody = registry.GetComponent<Component::CollisionBody>(boxE);
+			const bool swept = capsuleBody && capsuleBody->type == Component::BodyType::Dynamic &&
+				(!boxBody || boxBody->type == Component::BodyType::Static);
+			return swept ? kCapsuleBoxContactTolerance : 0.0f;
+		};
 		for (auto boxE : aabbView) {
+			if (boxE == capsuleE) continue;
 			auto* boxTransform = registry.GetComponent<Component::TransformComponent>(boxE);
 			auto* boxCollider = registry.GetComponent<Math::AABBCollider>(boxE);
 
 			// 衝突判定を行う
-			auto collide = Math::TestCapsuleAABB(capsuleTransform, capsuleCollider, boxTransform, boxCollider, registry);
+			auto collide = Math::TestCapsuleAABB(capsuleTransform, capsuleCollider, boxTransform, boxCollider, registry,
+				boxContactTolerance(boxE));
 
 			if (!collide.hit) continue;
 
@@ -97,11 +106,13 @@ void NarrowPhaseSystem::Update(Registry& registry, float deltaTime) {
 		}
 
 		for (auto boxE : obbView) {
+			if (boxE == capsuleE) continue;
 			auto* boxTransform = registry.GetComponent<Component::TransformComponent>(boxE);
 			auto* boxCollider = registry.GetComponent<Math::OBBCollider>(boxE);
 
 			// 衝突判定を行う
-			auto collide = Math::TestCapsuleOBB(capsuleTransform, capsuleCollider, boxTransform, boxCollider, registry);
+			auto collide = Math::TestCapsuleOBB(capsuleTransform, capsuleCollider, boxTransform, boxCollider, registry,
+				boxContactTolerance(boxE));
 
 			if (!collide.hit) continue;
 

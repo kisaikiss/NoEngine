@@ -51,16 +51,30 @@ struct CapsuleSweepHit {
 	bool hit = false;
 	float fraction = 1.0f;
 	Vector3 normal = Vector3::ZERO;
+	ECS::Entity entity = ECS::INVALID_ENTITY;
 };
+
+struct CapsuleMoveResult {
+	Vector3 displacement = Vector3::ZERO;
+	CapsuleSweepHit support;
+};
+
+inline constexpr float kCapsuleBoxContactTolerance = 0.001f;
 
 // 並進のみの、両面連続衝突判定（球体の場合、p0 == p1 となる）。
 CapsuleSweepHit SweepCapsuleTriangle(const CapsuleWorld& capsule, const Vector3& displacement,
 	const TriangleCollider& triangle);
 CapsuleSweepHit SweepCapsuleTerrain(ECS::Registry& registry, const CapsuleWorld& capsule,
 	const Vector3& displacement);
+CapsuleSweepHit SweepCapsuleBox(const CapsuleWorld& capsule, const Vector3& displacement,
+	const OBBWorld& box);
 // 初期の重なりを解消し、続いてスイープおよびスライドを行う。許容されるワールド空間での変位を返す。
 // 追従距離が正なら、移動後に歩行可能な地面へ下向きに追従する。空中移動では0を指定する。
 Vector3 MoveCapsuleTerrain(ECS::Registry& registry, CapsuleWorld capsule,
+	const Vector3& displacement, Vector3* velocity = nullptr,
+	float groundSnapDistance = 0.f, float minGroundNormalY = 0.75f);
+// 動的カプセルの移動経路を、地形メッシュと固定・移動足場の箱に対して判定する。
+CapsuleMoveResult MoveCapsule(ECS::Registry& registry, ECS::Entity mover, CapsuleWorld capsule,
 	const Vector3& displacement, Vector3* velocity = nullptr,
 	float groundSnapDistance = 0.f, float minGroundNormalY = 0.75f);
 
@@ -98,8 +112,12 @@ RayTriangleHit IntersectRayBox(const Vector3& origin, const Vector3& direction,
 	const Quaternion& rotation = Quaternion::IDENTITY);
 
 Math::Vector3 ClosestPointOnTriangle(const Math::Vector3& p, const Math::Vector3& a, const Math::Vector3& b, const Math::Vector3& c);
-CapsuleAABBCollision TestCapsuleAABB(const Transform* capsuleTransform, const Math::CapsuleCollider* capsule, const Transform* aabbTransform, const Math::AABBCollider* aabb, ECS::Registry& registry);
-CapsuleOBBCollision TestCapsuleOBB(const Transform* capsuleTransform, const Math::CapsuleCollider* capsule, const Transform* obbTransform, const Math::OBBCollider* obb, ECS::Registry& registry);
+CapsuleAABBCollision TestCapsuleAABB(const Transform* capsuleTransform, const Math::CapsuleCollider* capsule,
+	const Transform* aabbTransform, const Math::AABBCollider* aabb, ECS::Registry& registry,
+	float contactTolerance = 0.0f);
+CapsuleOBBCollision TestCapsuleOBB(const Transform* capsuleTransform, const Math::CapsuleCollider* capsule,
+	const Transform* obbTransform, const Math::OBBCollider* obb, ECS::Registry& registry,
+	float contactTolerance = 0.0f);
 
 // カメラのレイキャストや弾丸判定など、CapsuleColliderコンポーネントを持たない用途向け。
 CapsuleTriangleCollision TestSegmentTriangle(

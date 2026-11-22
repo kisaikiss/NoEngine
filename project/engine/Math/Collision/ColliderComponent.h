@@ -118,6 +118,9 @@ struct GroundStateComponent {
 	// 移動前に指定する、このフレームだけの地面追従距離。0なら追従しない。
 	float snapDistance = 0.f;
 	float snapMinNormalY = 0.75f;
+	// 移動後にカプセルを支えている足場。このフレームの着地処理で使う。
+	ECS::Entity movementGroundEntity = ECS::INVALID_ENTITY;
+	Math::Vector3 movementGroundNormal = Math::Vector3::ZERO;
 };
 
 /// <summary>

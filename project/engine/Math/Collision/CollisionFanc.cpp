@@ -163,119 +163,151 @@ RayTriangleHit IntersectRayBox(const Vector3& origin, const Vector3& direction,
 	return result;
 }
 
-CapsuleAABBCollision TestCapsuleAABB(const Transform* capsuleTransform, const Math::CapsuleCollider* capsule,
-	const Transform* aabbTransform, const Math::AABBCollider* aabb, ECS::Registry& registry) {
+namespace {
+constexpr float kBoxSweepSkin = 0.0001f;
+constexpr std::array kBoxAxes{ &Vector3::x, &Vector3::y, &Vector3::z };
+
+bool OverlapsBoxBounds(const CapsuleWorld& capsule, const Vector3& displacement,
+	const AABBWorld& box, float padding) {
+	if (!std::isfinite(capsule.radius) || capsule.radius < 0.0f) return false;
+	for (auto axis : kBoxAxes) {
+		const float low = std::min(capsule.p0.*axis, capsule.p1.*axis);
+		const float high = std::max(capsule.p0.*axis, capsule.p1.*axis);
+		if (box.min.*axis > box.max.*axis ||
+			low + std::min(0.0f, displacement.*axis) - padding > box.max.*axis ||
+			high + std::max(0.0f, displacement.*axis) + padding < box.min.*axis) return false;
+	}
+	return true;
+}
+
+float ClosestSegmentBoxFraction(const Vector3& start, const Vector3& delta, const AABBWorld& box) {
+	// 箱の面を横切る点で線分を区切る。区間内では箱までの距離の二乗が二次式になる。
+	std::array<float, 8> divisions{ 0.0f, 1.0f };
+	size_t count = 2;
+	for (auto axis : kBoxAxes) {
+		if (delta.*axis == 0.0f) continue;
+		for (float face : { box.min.*axis, box.max.*axis }) {
+			const float fraction = (face - start.*axis) / (delta.*axis);
+			if (fraction > 0.0f && fraction < 1.0f) divisions[count++] = fraction;
+		}
+	}
+	std::sort(divisions.begin(), divisions.begin() + count);
+	for (size_t i = 1; i < count; ++i) {
+		const float begin = divisions[i - 1];
+		const float end = divisions[i];
+		if (begin == end) continue;
+		const Vector3 midpoint = start + delta * ((begin + end) * 0.5f);
+		const Vector3 closest = Clamp(midpoint, box.min, box.max);
+		float slope = 0.0f;
+		float offset = 0.0f;
+		for (auto axis : kBoxAxes) {
+			if (midpoint.*axis == closest.*axis) continue;
+			slope += (delta.*axis) * (delta.*axis);
+			offset += (start.*axis - closest.*axis) * (delta.*axis);
+		}
+		if (slope == 0.0f) return begin;
+		const float minimum = -offset / slope;
+		if (minimum <= end) return std::max(begin, minimum);
+	}
+	return 1.0f;
+}
+
+CapsuleAABBCollision EvaluateCapsuleBox(const CapsuleWorld& capsule, const AABBWorld& box, float& distance) {
+	const Vector3 segment = capsule.p1 - capsule.p0;
 	CapsuleAABBCollision result;
-
-	// ワールド座標でのそれぞれのコライダーを取得
-	CapsuleWorld cap = GetWorldCapsule(capsuleTransform, capsule, registry);
-	AABBWorld box = GetWorldAABB(aabbTransform, aabb, registry);
-
-	// カプセルの中心軸を表すベクトル
-	Vector3 segment = cap.p1 - cap.p0;
-	// AABBの中心
-	Vector3 boxCenter = 0.5f * (box.max + box.min);
-
-	// AABBの中心からカプセル下端へのベクトル
-	Vector3 p0ToCenter = boxCenter - cap.p0;
-
-	float segmentLengthSquared = segment.LengthSquared();
-
-	// 線分への射影でtを求める
-	float t = 0.0f;
-	if (segmentLengthSquared > 0.0f) {
-		t = p0ToCenter.Dot(segment) / segmentLengthSquared;
-	}
-	// 線分範囲へclamp
-	t = std::clamp(t, 0.0f, 1.0f);
-
-	// 線分上の最近接点を求める
-	Vector3 pointOnSegment = cap.p0 + segment * t;
-	// AABBにclampして最近接点を求める
-	Vector3 closestOnBox = Clamp(pointOnSegment, box.min, box.max);
-
-	// 差分ベクトル最近接点間の距離。
-	Vector3 diff = pointOnSegment - closestOnBox;
-
-	// 0除算を避けるために1e-8fでclamp
-	float dist = std::max(diff.Length(), 1e-8f);
-	float r = cap.radius;
-
-	// 衝突判定(最近接点間の距離が半径より小さいか)
-	if (dist <= r) {
-		// 衝突している
-		result.hit = true;
-		// 貫通量
-		result.penetration = r - dist;
-		// 法線ベクトル
-		result.normal = diff / dist;
-
-		result.closestOnBox = closestOnBox;
-		result.closestOnCapsule = pointOnSegment;
+	result.closestOnCapsule = capsule.p0 + segment * ClosestSegmentBoxFraction(capsule.p0, segment, box);
+	result.closestOnBox = Clamp(result.closestOnCapsule, box.min, box.max);
+	const Vector3 separation = result.closestOnCapsule - result.closestOnBox;
+	distance = separation.Length();
+	if (distance > 0.0f) {
+		result.normal = separation / distance;
+		result.penetration = std::max(0.0f, capsule.radius - distance);
+		return result;
 	}
 
+	// 中心軸が箱に入った場合は、カプセル全体が面の外に出る最短の面方向を選ぶ。
+	float depth = FLT_MAX;
+	for (auto axis : kBoxAxes) {
+		const Vector3& low = segment.*axis >= 0.0f ? capsule.p0 : capsule.p1;
+		const Vector3& high = segment.*axis >= 0.0f ? capsule.p1 : capsule.p0;
+		const float positiveDepth = box.max.*axis - low.*axis;
+		const float negativeDepth = high.*axis - box.min.*axis;
+		const bool positive = positiveDepth < negativeDepth;
+		const float faceDepth = positive ? positiveDepth : negativeDepth;
+		if (faceDepth >= depth) continue;
+		depth = faceDepth;
+		result.normal = Vector3::ZERO;
+		result.normal.*axis = positive ? 1.0f : -1.0f;
+		result.closestOnCapsule = positive ? low : high;
+		result.closestOnBox = Clamp(result.closestOnCapsule, box.min, box.max);
+		result.closestOnBox.*axis = positive ? box.max.*axis : box.min.*axis;
+	}
+	result.penetration = capsule.radius + depth;
 	return result;
 }
 
-CapsuleOBBCollision TestCapsuleOBB(const Transform* capsuleTransform, const Math::CapsuleCollider* capsule, const Transform* obbTransform, const Math::OBBCollider* obb, ECS::Registry& registry) {
-	CapsuleOBBCollision result;
-
-	// ワールド座標でのカプセルとOBBを取得
-	// ※ OBBWorld は center / rotation(Quaternion) / halfExtents を持つ想定
-	CapsuleWorld cap = GetWorldCapsule(capsuleTransform, capsule, registry);
-	OBBWorld box = GetWorldOBB(obbTransform, obb, registry);
-
-	// OBBのローカル空間へ変換すれば、AABB版と同じアルゴリズムがそのまま使える
-	Quaternion invRot = box.rotation;
-	invRot.Inverse();
-	Vector3 localP0 = invRot.RotateVector(cap.p0 - box.center);
-	Vector3 localP1 = invRot.RotateVector(cap.p1 - box.center);
-	
-	// カプセルの中心軸を表すベクトル（ローカル空間）
-	Vector3 segment = localP1 - localP0;
-	// ローカル空間ではOBBの中心は原点
-	Vector3 boxCenter = Vector3::ZERO;
-
-	// 原点からカプセル下端へのベクトル
-	Vector3 p0ToCenter = boxCenter - localP0;
-
-	float segmentLengthSquared = segment.LengthSquared();
-
-	// 線分への射影でtを求める
-	float t = 0.0f;
-	if (segmentLengthSquared > 0.0f) {
-		t = p0ToCenter.Dot(segment) / segmentLengthSquared;
-	}
-	// 線分範囲へclamp
-	t = std::clamp(t, 0.0f, 1.0f);
-
-	// 線分上の最近接点（ローカル空間）
-	Vector3 pointOnSegmentLocal = localP0 + segment * t;
-	// ローカル空間のハーフエクステントにclampして最近接点を求める
-	Vector3 closestOnBoxLocal = Clamp(pointOnSegmentLocal, -box.halfExtents, box.halfExtents);
-
-	// 差分ベクトル（ローカル空間）
-	Vector3 diffLocal = pointOnSegmentLocal - closestOnBoxLocal;
-
-	// 0除算を避けるために1e-8fでclamp
-	float dist = std::max(diffLocal.Length(), 1e-8f);
-	float r = cap.radius;
-
-	// 衝突判定(最近接点間の距離が半径より小さいか)
-	if (dist <= r) {
-		// 衝突している
-		result.hit = true;
-		// 貫通量
-		result.penetration = r - dist;
-
-		// 法線・最近接点をワールド空間へ戻す
-		Vector3 normalLocal = diffLocal / dist;
-		result.normal = box.rotation.RotateVector(normalLocal);
-		result.closestOnBox = box.center + box.rotation.RotateVector(closestOnBoxLocal);
-		result.closestOnCapsule = box.center + box.rotation.RotateVector(pointOnSegmentLocal);
-	}
-
+CapsuleAABBCollision TestCapsuleBoxOverlap(const CapsuleWorld& capsule, const AABBWorld& box, float tolerance) {
+	const float reach = capsule.radius + tolerance;
+	if (!OverlapsBoxBounds(capsule, Vector3::ZERO, box, reach)) return {};
+	float distance;
+	auto result = EvaluateCapsuleBox(capsule, box, distance);
+	result.hit = distance <= reach;
 	return result;
+}
+}
+
+CapsuleAABBCollision TestCapsuleAABB(const Transform* capsuleTransform, const Math::CapsuleCollider* capsule,
+	const Transform* aabbTransform, const Math::AABBCollider* aabb, ECS::Registry& registry, float contactTolerance) {
+	return TestCapsuleBoxOverlap(GetWorldCapsule(capsuleTransform, capsule, registry),
+		GetWorldAABB(aabbTransform, aabb, registry), contactTolerance);
+}
+
+CapsuleOBBCollision TestCapsuleOBB(const Transform* capsuleTransform, const Math::CapsuleCollider* capsule,
+	const Transform* obbTransform, const Math::OBBCollider* obb, ECS::Registry& registry, float contactTolerance) {
+	const auto cap = GetWorldCapsule(capsuleTransform, capsule, registry);
+	const auto box = GetWorldOBB(obbTransform, obb, registry);
+	Quaternion inverse = box.rotation;
+	inverse.Inverse();
+	const CapsuleWorld local{ inverse.RotateVector(cap.p0 - box.center),
+		inverse.RotateVector(cap.p1 - box.center), cap.radius };
+	const auto contact = TestCapsuleBoxOverlap(local, { -box.halfExtents, box.halfExtents }, contactTolerance);
+	if (!contact.hit) return {};
+	return { true, box.center + box.rotation.RotateVector(contact.closestOnCapsule),
+		box.center + box.rotation.RotateVector(contact.closestOnBox), box.rotation.RotateVector(contact.normal),
+		contact.penetration };
+}
+
+CapsuleSweepHit SweepCapsuleBox(const CapsuleWorld& capsule, const Vector3& displacement, const OBBWorld& box) {
+	const bool aligned = box.rotation == Quaternion::IDENTITY;
+	Quaternion inverse = box.rotation;
+	if (!aligned) inverse.Inverse();
+	const auto toLocal = [&](const Vector3& direction) {
+		return aligned ? direction : inverse.RotateVector(direction);
+	};
+	const CapsuleWorld local{ toLocal(capsule.p0 - box.center), toLocal(capsule.p1 - box.center), capsule.radius };
+	const Vector3 motion = toLocal(displacement);
+	const AABBWorld bounds{ -box.halfExtents, box.halfExtents };
+	if (!OverlapsBoxBounds(local, motion, bounds, local.radius + kBoxSweepSkin)) return {};
+
+	const float tangentTolerance = std::min(motion.Length() * 1e-6f, kBoxSweepSkin * 0.5f);
+	float fraction = 0.0f;
+	Vector3 normal = Vector3::ZERO;
+	// 最近接点の分離平面まで進むことで、移動の途中にある薄い箱も検出する。
+	for (int iteration = 0; iteration < 64; ++iteration) {
+		const Vector3 offset = motion * fraction;
+		float distance;
+		const auto contact = EvaluateCapsuleBox({ local.p0 + offset, local.p1 + offset, local.radius }, bounds, distance);
+		normal = contact.normal;
+		const float closing = -motion.Dot(normal);
+		if (closing <= tangentTolerance) return {};
+		const float gap = distance - local.radius;
+		if (gap <= kBoxSweepSkin) break;
+		const float next = fraction + (gap - kBoxSweepSkin * 0.5f) / closing;
+		if (next > 1.0f) return {};
+		if (next == fraction) break;
+		fraction = next;
+	}
+	return { true, fraction, aligned ? normal : box.rotation.RotateVector(normal) };
 }
 
 CapsuleTriangleCollision TestCapsuleTriangle(
