@@ -13,6 +13,9 @@ void ApplyGroundContact(No::Registry& registry, No::Entity entity, No::Entity pl
     ground.groundHeight = position.y;
     ground.groundEntity = platform;
     player.groundNormal = normal;
+    if (auto* move = registry.GetComponent<PlayerMoveTransientComponent>(entity)) {
+        move->platformAirVelocity = No::Vector3::ZERO;
+    }
 
     if (!ground.preIsGrounded && player.yVelocity < -3.5f) {
         registry.PlayEffect(entity, position);

@@ -464,9 +464,11 @@ CapsuleMoveResult MoveCapsule(ECS::Registry& registry, ECS::Entity mover, Capsul
 		const auto* body = registry.GetComponent<Component::CollisionBody>(box);
 		return box != mover && (!body || body->type == Component::BodyType::Static);
 	};
-	const auto carriesMover = [&](ECS::Entity box) {
-		return ground && ground->isGrounded && ground->groundEntity == box &&
-			registry.Has<Component::PlatformDeltaComponent>(box);
+	const auto getCarryingPlatform = [&](ECS::Entity box) -> const Component::PlatformDeltaComponent* {
+		if (ground && ground->isGrounded && ground->groundEntity == box) {
+			return registry.GetComponent<Component::PlatformDeltaComponent>(box);
+		}
+		return nullptr;
 	};
 	std::vector<MovementBox> boxes;
 	for (auto entity : registry.View<AABBCollider, Component::TransformComponent>()) {
@@ -474,13 +476,19 @@ CapsuleMoveResult MoveCapsule(ECS::Registry& registry, ECS::Entity mover, Capsul
 		const auto box = GetWorldAABB(registry.GetComponent<Component::TransformComponent>(entity),
 			registry.GetComponent<AABBCollider>(entity), registry);
 		boxes.push_back({ { (box.min + box.max) * 0.5f, Quaternion::IDENTITY, (box.max - box.min) * 0.5f },
-			entity, carriesMover(entity) });
+			entity, getCarryingPlatform(entity) != nullptr });
 	}
 	for (auto entity : registry.View<OBBCollider, Component::TransformComponent>()) {
 		if (!blocksMovement(entity)) continue;
-		const auto box = GetWorldOBB(registry.GetComponent<Component::TransformComponent>(entity),
+		auto box = GetWorldOBB(registry.GetComponent<Component::TransformComponent>(entity),
 			registry.GetComponent<OBBCollider>(entity), registry);
-		boxes.push_back({ box, entity, carriesMover(entity) });
+		const auto* platform = getCarryingPlatform(entity);
+		if (platform && platform->hasPreviousTransform) {
+			// 乗っている間は回転前の姿勢で歩行を解決し、その後に足場の回転を適用する。
+			box.center = platform->previousTranslate;
+			box.rotation = platform->previousRotation;
+		}
+		boxes.push_back({ box, entity, platform != nullptr });
 	}
 	const bool checkSupport = ground && !ground->isGrounded && displacement.y <= 0.0f;
 	return MoveCapsuleAgainstTerrainAndBoxes(registry, capsule, displacement, velocity, groundSnapDistance,

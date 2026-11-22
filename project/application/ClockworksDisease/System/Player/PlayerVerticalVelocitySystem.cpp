@@ -23,6 +23,20 @@ void PlayerVerticalVelocitySystem::Update(No::Registry& registry, float deltaTim
 		const bool justJumped = transientState->justJumped;
 
 		const bool isAirDashing = playerAction->activeAction == PlayerActionType::kAirDash;
+		if (!isGrounded || justJumped) {
+			// 踏み切りや踏み外しの最初の空中フレームだけ、足場の速度を加える。
+			const auto inherited = transientState->platformVelocity;
+			transientState->platformVelocity = No::Vector3::ZERO;
+			if (!isAirDashing) {
+				velocity->linear.x += inherited.x;
+				velocity->linear.z += inherited.z;
+				playerVariables->yVelocity += inherited.y;
+				if (inherited.x != 0.f || inherited.z != 0.f) {
+					transientState->platformAirVelocity = { inherited.x, 0.f, inherited.z };
+					transientState->lastAirHorizontalVelocity = { velocity->linear.x, 0.f, velocity->linear.z };
+				}
+			}
+		}
 		// 接地した歩行だけ追従を予約する。段差や崖への吸着は短い距離に制限する。
 		groundState->snapDistance = 0.f;
 		groundState->snapMinNormalY = playerVariables->minGroundNormalY;

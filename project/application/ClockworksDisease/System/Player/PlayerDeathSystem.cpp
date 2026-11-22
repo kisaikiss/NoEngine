@@ -114,6 +114,13 @@ void PlayerDeathSystem::Update(No::Registry& registry, float deltaTime) {
 			if (t >= 1.0f) {
 				// 完全に暗転したのでここでリスポーンさせる
 				transform->SetWorldPosition(registry, player->respawnPoint);
+				if (auto* ground = registry.GetComponent<No::GroundStateComponent>(e)) {
+					*ground = No::GroundStateComponent{};
+				}
+				if (auto* move = registry.GetComponent<PlayerMoveTransientComponent>(e)) {
+					move->platformVelocity = No::Vector3::ZERO;
+					move->platformAirVelocity = No::Vector3::ZERO;
+				}
 				SetPlayerVisible(registry, e, true);
 				SnapFollowCamera(registry, transform->GetWorldPosition(registry));
 				seq->timer = 0.0f;

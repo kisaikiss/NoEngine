@@ -128,6 +128,9 @@ struct PlayerMoveTransientComponent {
 	float slopeY = 0.f;        // 斜面投影による水平移動のy寄与分（PlayerHorizontalMoveSystemが算出）
 	float jumpBufferTimer = 0.f; // 未消費の通常ジャンプ入力の残り保持時間
 	bool bufferedJumpReleased = false; // 着地前に離した入力でも小ジャンプにする
+	No::Vector3 platformVelocity = No::Vector3::ZERO; // 足場を離れるときに引き継ぐ速度
+	No::Vector3 platformAirVelocity = No::Vector3::ZERO; // 空中で徐々に減衰する足場由来の水平速度
+	No::Vector3 lastAirHorizontalVelocity = No::Vector3::ZERO; // 衝突前に設定した合計水平速度
 };
 
 

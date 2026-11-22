@@ -134,6 +134,7 @@ struct PlatformDeltaComponent {
 	Math::Quaternion previousRotation = Math::Quaternion::IDENTITY; // ワールド回転
 	Math::Vector3 currentTranslate = Math::Vector3::ZERO;
 	Math::Quaternion currentRotation = Math::Quaternion::IDENTITY;
+	bool hasPreviousTransform = false;
 };
 
 /// <summary>

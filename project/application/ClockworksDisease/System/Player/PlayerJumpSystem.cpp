@@ -251,6 +251,8 @@ void PlayerJumpSystem::Update(No::Registry& registry, float deltaTime) {
 			&& deathSequence->phase != PlayerDeathSequenceComponent::Phase::kFadeIn;
 		if (isSkip || deathLocked || registry.Has<GoalDirectionLockTag>(entity) || registry.Has<DialogueLockTag>(entity) || registry.Has<PlayerControlLockTag>(entity)) {
 			clearJumpBuffer();
+			transientState->platformVelocity = No::Vector3::ZERO;
+			transientState->platformAirVelocity = No::Vector3::ZERO;
 			ResetCrouchAndBackflip(*transientState, animator);
 			continue;
 		}

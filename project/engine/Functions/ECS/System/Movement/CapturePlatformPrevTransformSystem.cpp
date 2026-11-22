@@ -13,6 +13,7 @@ void CapturePlatformPrevTransformSystem::Update(Registry& registry, float deltaT
 		auto* transform = registry.GetComponent<Component::TransformComponent>(entity); 
 		delta->previousTranslate = transform->GetWorldPosition(registry);
 		delta->previousRotation = transform->GetWorldRotation(registry);
+		delta->hasPreviousTransform = true;
 	}
 }
 }

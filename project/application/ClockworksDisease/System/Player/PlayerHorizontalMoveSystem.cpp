@@ -9,6 +9,9 @@
 
 namespace {
 
+constexpr float kPlatformInertiaHalfLife = 0.35f;
+constexpr float kMinPlatformAirSpeed = 0.05f;
+
 void FacePlayerTowardsMoveDirection(No::TransformComponent* transform, const No::Vector3& worldDir, float deltaTime) {
 	const No::Vector3 lookDir = { worldDir.x, 0.f, worldDir.z };
 	if (lookDir.Length() <= 1e-6f) {
@@ -81,6 +84,7 @@ void PlayerHorizontalMoveSystem::Update(No::Registry& registry, float deltaTime)
 		if (registry.Has<GoalDirectionLockTag>(entity) || registry.Has<DialogueLockTag>(entity) || registry.Has<PlayerControlLockTag>(entity)) {
 			velocity->linear = No::Vector3::ZERO;
 			transientState->slopeY = 0.f;
+			transientState->platformAirVelocity = No::Vector3::ZERO;
 			if (particleEmitterSphere) particleEmitterSphere->active = false;
 			if (particleEmitter) particleEmitter->active = false;
 			continue;
@@ -90,6 +94,11 @@ void PlayerHorizontalMoveSystem::Update(No::Registry& registry, float deltaTime)
 		// 保持するため、ここでは現在の水平速度だけを退避しておく。
 		const No::Vector3 currentHorizontalVelocity = { velocity->linear.x, 0.f, velocity->linear.z };
 		velocity->linear = No::Vector3::ZERO;
+		auto& platformAirVelocity = transientState->platformAirVelocity;
+		// 衝突などで速度が変わったら、補正後の速度をそのまま使う。
+		if (groundState->isGrounded || currentHorizontalVelocity != transientState->lastAirHorizontalVelocity) {
+			platformAirVelocity = No::Vector3::ZERO;
+		}
 
 		const auto backflipPhase = transientState->backflipPhase;
 		const bool isBackflipping = backflipPhase != PlayerBackflipPhase::kNone;
@@ -104,12 +113,14 @@ void PlayerHorizontalMoveSystem::Update(No::Registry& registry, float deltaTime)
 		if (aiming || transientState->crouching
 			|| backflipPhase == PlayerBackflipPhase::kWindup
 			|| backflipPhase == PlayerBackflipPhase::kLanding) {
+			platformAirVelocity = No::Vector3::ZERO;
 			if (particleEmitterSphere) particleEmitterSphere->active = false;
 			if (particleEmitter) particleEmitter->active = false;
 			continue;
 		}
 
 		if (playerAction->activeAction == PlayerActionType::kAirDash) {
+			platformAirVelocity = No::Vector3::ZERO;
 			if (deltaTime > 0.f) {
 				// 最終フレームは残り時間ぶんだけ進み、フレーム時間による射程の超過を防ぐ。
 				const float remainingTime = playerVariables->airDashDuration - playerAction->elapsedTime;
@@ -169,7 +180,8 @@ void PlayerHorizontalMoveSystem::Update(No::Registry& registry, float deltaTime)
 		// 空中では入力を目標速度として扱い、加速量を制限して現在の速度から
 		// 徐々に近づける。接地中は accelerationTime で最高速までの時間を調整する。
 		// 入力を離した場合も同じく徐々に減速する。
-		const No::Vector3 velocityDelta = targetVelocity - currentHorizontalVelocity;
+		const No::Vector3 steeringVelocity = currentHorizontalVelocity - platformAirVelocity;
+		const No::Vector3 velocityDelta = targetVelocity - steeringVelocity;
 		const float deltaLength = velocityDelta.Length();
 		const float maxSpeedChange = groundState->isGrounded
 			? (playerVariables->accelerationTime > 0.f
@@ -177,11 +189,18 @@ void PlayerHorizontalMoveSystem::Update(No::Registry& registry, float deltaTime)
 				: deltaLength)
 			: playerVariables->airAcceleration * deltaTime;
 		if (deltaLength > maxSpeedChange && deltaLength > 1e-6f) {
-			finalVelocity = currentHorizontalVelocity + velocityDelta * (maxSpeedChange / deltaLength);
+			finalVelocity = steeringVelocity + velocityDelta * (maxSpeedChange / deltaLength);
 		}
 
-		velocity->linear.x = finalVelocity.x;
-		velocity->linear.z = finalVelocity.z;
+		if (platformAirVelocity.LengthSquared() > 0.f) {
+			// 足場由来の速度は入力の加減速とは別に減衰させる。
+			platformAirVelocity *= std::exp2(-deltaTime / kPlatformInertiaHalfLife);
+			if (platformAirVelocity.LengthSquared() < kMinPlatformAirSpeed * kMinPlatformAirSpeed) {
+				platformAirVelocity = No::Vector3::ZERO;
+			}
+		}
+		velocity->linear = finalVelocity + platformAirVelocity;
+		transientState->lastAirHorizontalVelocity = velocity->linear;
 
 		// 加速中・減速中・方向転換中も、実際の移動速度を地面の接平面に合わせる。
 		transientState->slopeY = followsGround && groundNormal.y > 1e-6f
