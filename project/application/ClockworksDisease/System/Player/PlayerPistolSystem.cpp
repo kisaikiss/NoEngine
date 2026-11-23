@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "application/ClockworksDisease/GameSoundEffects.h"
 #include "application/ClockworksDisease/Component/Player/PlayerComponent.h"
 #include "application/ClockworksDisease/Component/Player/PlayerMoveTags.h"
 #include "application/ClockworksDisease/System/Game/CollisionEvents.h"
@@ -201,6 +202,7 @@ public:
 			// 構えと発砲が同じフレームなら、PistolIdleの開始ポーズに合わせた銃口位置を使う。
 			const auto localMuzzle = pose ? pose->Transform(kMuzzleOffset) : No::Vector3{0.056f, 1.04f, 0.52f};
 			const auto muzzle = playerWorld.Transform(localMuzzle);
+			GameSoundEffects::Play(GameSoundEffects::Effect::kShoot);
 			PlayMuzzleFlash(registry, muzzle);
 			SpawnProjectile(registry, player, muzzle, direction, playerWorld.GetTranslate());
 		}

@@ -1,5 +1,6 @@
 #include "PlayerPushBackSystem.h"
 #include "PlayerStateMachine.h"
+#include "application/ClockworksDisease/GameSoundEffects.h"
 #include "../Game/CollisionEvents.h"
 #include "../Game/CollisionLayer.h"
 #include "../Object/MagicScaffoldSystem.h"
@@ -9,6 +10,7 @@ void ApplyGroundContact(No::Registry& registry, No::Entity entity, No::Entity pl
     const No::Vector3& normal, PlayerComponent& player, No::GroundStateComponent& ground) {
     const auto* transform = registry.GetComponent<No::TransformComponent>(entity);
     const auto position = transform->GetWorldPosition(registry);
+    const bool landed = !ground.isGrounded && !ground.preIsGrounded;
     ground.isGrounded = true;
     ground.groundHeight = position.y;
     ground.groundEntity = platform;
@@ -17,7 +19,12 @@ void ApplyGroundContact(No::Registry& registry, No::Entity entity, No::Entity pl
         move->platformAirVelocity = No::Vector3::ZERO;
     }
 
-    if (!ground.preIsGrounded && player.yVelocity < -3.5f) {
+    const bool hardLanding = player.yVelocity < -3.5f;
+    if (landed && (hardLanding || player.state == PlayerState::kJump || player.state == PlayerState::kFall
+        || player.state == PlayerState::kAirDash)) {
+        GameSoundEffects::Play(GameSoundEffects::Effect::kLanding);
+    }
+    if (!ground.preIsGrounded && hardLanding) {
         registry.PlayEffect(entity, position);
     }
     player.yVelocity = 0.f;

@@ -197,6 +197,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClCompile Include="application\ClockworksDisease\Component\UI\NumberDisplayComponent.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\UI\GameClearInputSystem.cpp" />
     <ClCompile Include="application\ClockworksDisease\ClockworksDisease.cpp" />
+    <ClCompile Include="application\ClockworksDisease\GameSoundEffects.cpp" />
     <ClCompile Include="application\ClockworksDisease\Component\Background\ShaderBackgroundComponent.cpp" />
     <ClCompile Include="application\ClockworksDisease\Component\Camera\CameraIntroComponent.cpp" />
     <ClCompile Include="application\ClockworksDisease\Component\Camera\FollowCameraComponent.cpp" />
@@ -570,6 +571,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
   <ItemGroup>
     <ClInclude Include="application\ClockworksDisease\System\UI\GameClearInputSystem.h" />
     <ClInclude Include="application\ClockworksDisease\ClockworksDisease.h" />
+    <ClInclude Include="application\ClockworksDisease\GameSoundEffects.h" />
     <ClInclude Include="application\ClockworksDisease\Component\Background\ShaderBackgroundComponent.h" />
     <ClInclude Include="application\ClockworksDisease\Component\Camera\CameraIntroComponent.h" />
     <ClInclude Include="application\ClockworksDisease\Component\Camera\FollowCameraComponent.h" />

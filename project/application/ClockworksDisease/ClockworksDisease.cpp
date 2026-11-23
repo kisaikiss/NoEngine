@@ -1,5 +1,6 @@
 #include "ClockworksDisease.h"
 
+#include "GameSoundEffects.h"
 #include "Render/ShaderBackgroundPass.h"
 
 #include "Component/Game/GameQuitEvent.h"
@@ -9,6 +10,7 @@
 void ClockworksDisease::Startup(void) {
 	RegisterDialogueGameplay();
 	RegisterPlayerGameplay();
+	GameSoundEffects::Load();
 	ChangeScene("TitleScene");
 
 	// ポーズメニュー

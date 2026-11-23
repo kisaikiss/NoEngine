@@ -1,5 +1,6 @@
 #include "PlayerActionSystem.h"
 #include "PlayerStateMachine.h"
+#include "application/ClockworksDisease/GameSoundEffects.h"
 #include "application/ClockworksDisease/Component/Player/PlayerComponent.h"
 #include "application/ClockworksDisease/Component/Player/PlayerMoveTags.h"
 #include "application/ClockworksDisease/Component/Camera/FollowCameraComponent.h"
@@ -96,6 +97,7 @@ void PlayerActionSystem::Update(No::Registry& registry, float deltaTime) {
 				attackSensor->enabled = true;
 				action->activeAction = PlayerActionType::kSpinAttack;
 				action->elapsedTime = 0.0f;
+				GameSoundEffects::Play(GameSoundEffects::Effect::kAttack);
 				continue;
 			}
 			animator->animationSpeedMagnification = previousSpeed;

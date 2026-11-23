@@ -2,6 +2,7 @@
 
 namespace NoEngine {
 void AudioInitialize();
+void AudioUpdate();
 void AudioShutdown();
 
 namespace Asset {

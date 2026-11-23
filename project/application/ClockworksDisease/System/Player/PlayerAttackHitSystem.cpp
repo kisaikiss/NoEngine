@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "application/ClockworksDisease/GameSoundEffects.h"
 #include "application/ClockworksDisease/Component/Player/PlayerComponent.h"
 #include "application/ClockworksDisease/Component/Player/PlayerDeathComponent.h"
 #include "application/ClockworksDisease/Component/Dialogue/DialogueComponent.h"
@@ -143,6 +144,7 @@ void DefeatEnemy(No::Registry& registry, No::Entity enemy, No::Entity player, No
 	layer->layer = CollisionLayerComponent::None;
 	registry.RemoveComponent<No::CapsuleCollider>(enemy);
 	registry.RemoveComponent<No::VelocityComponent>(enemy);
+	GameSoundEffects::Play(GameSoundEffects::Effect::kEnemyDamage);
 }
 
 class PlayerAttackHitSystem : public No::ISystem {

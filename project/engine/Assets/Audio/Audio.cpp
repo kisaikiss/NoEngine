@@ -24,7 +24,9 @@ struct SoundData {
 	std::wstring filePath;
 	std::unique_ptr<WAVEFORMATEX, decltype(&CoTaskMemFree)> waveFormat{ nullptr, CoTaskMemFree };
 	std::vector<BYTE> mediaData;
+	// 再生ボイスは参照先の音声データより先に破棄する。
 	std::unique_ptr<IXAudio2SourceVoice, SourceVoiceDeleter> sourceVoice;
+	std::vector<std::unique_ptr<IXAudio2SourceVoice, SourceVoiceDeleter>> effectVoices;
 };
 
 Microsoft::WRL::ComPtr<IXAudio2> xAudio2;
@@ -123,13 +125,21 @@ void AudioInitialize() {
 	assert(SUCCEEDED(hr));
 }
 
-void AudioShutdown() {
+void AudioUpdate() {
 	for (auto& [key, sound] : soundData) {
-		sound.sourceVoice.reset();
+		std::erase_if(sound.effectVoices, [](const auto& voice) {
+			XAUDIO2_VOICE_STATE state{};
+			voice->GetState(&state, XAUDIO2_VOICE_NOSAMPLESPLAYED);
+			return state.BuffersQueued == 0;
+		});
 	}
-	xAudio2.Reset();
-	masterVoice = nullptr;
+}
+
+void AudioShutdown() {
 	soundData.clear();
+	if (masterVoice) masterVoice->DestroyVoice();
+	masterVoice = nullptr;
+	xAudio2.Reset();
 	MFShutdown();
 	LogInfo("Audio Finalized\n");
 }
@@ -174,7 +184,10 @@ void SoundEffectPlay(std::string name, float volume) {
 	IXAudio2SourceVoice* voice = nullptr;
 	if (!CheckAudioResult(xAudio2->CreateSourceVoice(&voice, sound->waveFormat.get()),
 		"CreateSourceVoice", name)) return;
-	if (!StartSound(*voice, *sound, name, volume, false)) voice->DestroyVoice();
+	std::unique_ptr<IXAudio2SourceVoice, SourceVoiceDeleter> effectVoice(voice);
+	if (StartSound(*voice, *sound, name, volume, false)) {
+		sound->effectVoices.push_back(std::move(effectVoice));
+	}
 }
 
 bool SoundStop(const std::string& name) {
@@ -194,7 +207,8 @@ void SoundCompleteStop(std::string name) {
 }
 
 void SoundAllCompleteStop() {
-	for (const auto& [name, sound] : soundData) {
+	for (auto& [name, sound] : soundData) {
+		sound.effectVoices.clear();
 		if (CheckAudioResult(sound.sourceVoice->Stop(), "Stop", name)) {
 			CheckAudioResult(sound.sourceVoice->FlushSourceBuffers(), "FlushSourceBuffers", name);
 		}

@@ -89,6 +89,7 @@ int RunApplication(std::unique_ptr<IGameApp> game) {
 
 		float deltaTime = CalculateDeltaTime();
 		sElapsedTime += deltaTime;
+		AudioUpdate();
 		game->Update(ctx, deltaTime);
 		
 		ctx.Finish(true);

@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "ItemGetSystem.h"
+#include "application/ClockworksDisease/GameSoundEffects.h"
 #include "../Game/CollisionEvents.h"
 #include "../../Component/Item/ItemComponent.h"
 #include "../../Component/Player/PlayerComponent.h"
@@ -99,6 +100,7 @@ void ItemGetSystem::Update(No::Registry& registry, float deltaTime) {
 			registry.RemoveComponent<No::SphereCollider>(event.item);
 			constexpr uint32_t kPower = 1;
 			registry.GetComponent<LevelComponent>(event.player)->power += kPower;
+			GameSoundEffects::Play(GameSoundEffects::Effect::kGetItem);
 			continue;
 		}
 
@@ -109,6 +111,7 @@ void ItemGetSystem::Update(No::Registry& registry, float deltaTime) {
 			registry.RemoveComponent<No::SphereCollider>(event.item);
 
 			registry.GetComponent<LevelComponent>(event.player)->power += registry.GetComponent<BigPowerItemComponent>(event.item)->grantPower;
+			GameSoundEffects::Play(GameSoundEffects::Effect::kGetBigItem);
 		}
 
 		if (const auto* savePoint = registry.GetComponent<SavePointComponent>(event.item)) {

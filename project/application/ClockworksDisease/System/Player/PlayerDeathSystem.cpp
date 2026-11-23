@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "PlayerDeathSystem.h"
+#include "application/ClockworksDisease/GameSoundEffects.h"
 #include "../../Progress/ProgressSession.h"
 #include "application/ClockworksDisease/Component/Player/PlayerComponent.h"
 #include "application/ClockworksDisease/Component/Player/PlayerDeathComponent.h"
@@ -87,6 +88,7 @@ void PlayerDeathSystem::Update(No::Registry& registry, float deltaTime) {
 			seq->deathPosition = transform->GetWorldPosition(registry);
 			SetPlayerVisible(registry, e, false);
 			EmitDeathEffect(registry, seq->deathPosition);
+			GameSoundEffects::Play(GameSoundEffects::Effect::kDeath);
 		}
 
 		// リスポーン位置へ移動するまでは速度を止める。kBlackOut以降は操作を許可する。
