@@ -4,6 +4,7 @@
 void RegisterPlayerGameplay() {
 	using namespace NoEngine::Gameplay;
 	auto& catalog = GameplayCatalog::Get();
+	catalog.RegisterEvent({ PlayerGameplayId::PistolHit, "Pistol Hit", "Player" });
 	catalog.RegisterAction({ PlayerGameplayId::Lock, "Lock Player", "Player",
 		[](No::Registry& registry, const NoEngine::Event::GameplayEvent&, No::Entity target, const nlohmann::json&) {
 			if (!registry.Has<PlayerComponent>(target)) {

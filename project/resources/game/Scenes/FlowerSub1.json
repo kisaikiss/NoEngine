@@ -9669,14 +9669,6 @@
                 "CameraComponent": {
                     "fov": 0.44999998807907104
                 },
-                "CameraIntroComponent": {
-                    "blackOutDuration": 0.5,
-                    "fadeInDuration": 0.5,
-                    "fadeOutDuration": 0.5,
-                    "phase": "kPlayingRoutine",
-                    "playInEditor": false
-                },
-                "CameraLockTag": null,
                 "EditTag": {
                     "name": "MainCamera",
                     "parent": null
@@ -9710,9 +9702,6 @@
                     "terrainAvoidanceStartRatio": 0.8500000238418579,
                     "theta": 0.5
                 },
-                "GimmickGraphComponent": {
-                    "graphPath": "resources/game/ClockworksDisease/GimmickGraph/NucleusDimension/StartEvent.json"
-                },
                 "TransformComponent": {
                     "parent": null,
                     "rotation": [
@@ -9730,143 +9719,6 @@
                         18.138240814208984,
                         13.644933700561523,
                         76.79139709472656
-                    ]
-                },
-                "TransformRoutineComponent": {
-                    "defaultRoutineId": "default",
-                    "playbackSpeed": 1.0,
-                    "playing": true,
-                    "routines": [
-                        {
-                            "globalDuration": 7.0,
-                            "globalEasing": "EaseOutQuad",
-                            "id": "default",
-                            "interpolation": "CatmullRom",
-                            "keyframes": [
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.05000672861933708,
-                                        0.9484323263168335,
-                                        -0.19164486229419708,
-                                        0.2474827617406845
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        -29.397855758666992,
-                                        43.73508071899414,
-                                        35.574302673339844
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.04765251278877258,
-                                        0.9019617438316345,
-                                        -0.10773418098688126,
-                                        0.4154365360736847
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        -26.602489471435547,
-                                        25.992252349853516,
-                                        18.331472396850586
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.07949148118495941,
-                                        0.6379328370094299,
-                                        -0.09731972962617874,
-                                        0.7597708106040955
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        -6.624558448791504,
-                                        15.957145690917969,
-                                        12.35506820678711
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.056180816143751144,
-                                        0.45552772283554077,
-                                        -0.11239948123693466,
-                                        0.8813084363937378
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        13.204156875610352,
-                                        16.159259796142578,
-                                        25.59170913696289
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.039443254470825195,
-                                        0.5774452686309814,
-                                        -0.11930689960718155,
-                                        0.8067013621330261
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        24.09217071533203,
-                                        19.790142059326172,
-                                        26.45665740966797
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        -0.017901597544550896,
-                                        0.8765972852706909,
-                                        -0.12437844276428223,
-                                        0.46452853083610535
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        38.876060485839844,
-                                        19.790143966674805,
-                                        23.2345027923584
-                                    ]
-                                }
-                            ],
-                            "loop": false,
-                            "useGlobalTiming": true
-                        }
                     ]
                 }
             }

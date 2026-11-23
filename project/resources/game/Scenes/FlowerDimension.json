@@ -13,6 +13,619 @@
                 }
             }
         },
+        "BigPowerItem": {
+            "components": {
+                "BigPowerItemComponent": {
+                    "grantPower": 30
+                },
+                "CollectibleItemTag": {
+                    "persistentId": ""
+                },
+                "CollisionBody": {
+                    "type": "Through"
+                },
+                "CollisionLayerComponent": {
+                    "layer": "Item"
+                },
+                "EditTag": {
+                    "name": "BigPowerItem",
+                    "parent": null
+                },
+                "EffectEmitterComponent": {
+                    "burstCount": 1,
+                    "burstInterval": 0.10000000149011612,
+                    "color": [
+                        1.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ],
+                    "count": 200,
+                    "emitRange": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "maxLifeTime": 2.0,
+                    "maxRotate": 3.1415927410125732,
+                    "maxScale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "maxSpeed": [
+                        4.0,
+                        2.0,
+                        0.5
+                    ],
+                    "minLifeTime": 1.0,
+                    "minRotate": 0.0,
+                    "minScale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "minSpeed": [
+                        4.0,
+                        0.0,
+                        -0.5
+                    ],
+                    "shape": "kPlane",
+                    "spawnOffset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "spawnRadius": 1.0,
+                    "spawnShape": "kBox",
+                    "startDelay": 0.0,
+                    "textureName": "getBigItem",
+                    "velocityDistribution": "kSphere"
+                },
+                "MaterialComponent": {
+                    "blendMode": "kAdd",
+                    "castShadow": true,
+                    "color": [
+                        2.0999999046325684,
+                        2.0,
+                        2.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        0.5,
+                        0.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                    "receiveShadow": true,
+                    "renderMode": "kEmissive",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "power"
+                },
+                "MoverComponent": {
+                    "active": false,
+                    "initialized": false,
+                    "startOnAwake": false
+                },
+                "ParticleEmitterComponent": {
+                    "active": false,
+                    "color": [
+                        1.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ],
+                    "count": 10,
+                    "emitRange": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "frequency": 0.10000000149011612,
+                    "localPosition": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "maxCount": 100,
+                    "maxLifeTime": 1.899999976158142,
+                    "maxScale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "maxSpeed": [
+                        1.0,
+                        -1.0,
+                        1.0
+                    ],
+                    "minLifeTime": 0.699999988079071,
+                    "minScale": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "minSpeed": [
+                        -1.0,
+                        -2.0,
+                        -1.0
+                    ],
+                    "textureName": "getEffect"
+                },
+                "PointLightComponent": {
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "decay": 1.5,
+                    "intensity": 1.0,
+                    "radius": 5.199999809265137,
+                    "shadowRadius": 0.10000000149011612,
+                    "shadowSamples": "kOneRay"
+                },
+                "SphereCollider": {
+                    "localCenter": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "radius": 0.699999988079071
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        2.0,
+                        2.0,
+                        2.0
+                    ],
+                    "translate": [
+                        -73.8350601196289,
+                        15.601400375366211,
+                        -52.34242248535156
+                    ]
+                },
+                "TransformRoutineComponent": {
+                    "defaultRoutineId": "default",
+                    "playbackSpeed": 1.0,
+                    "playing": false,
+                    "routines": [
+                        {
+                            "globalDuration": 1.0,
+                            "globalEasing": "Linear",
+                            "id": "default",
+                            "interpolation": "Linear",
+                            "keyframes": [
+                                {
+                                    "duration": 1.0,
+                                    "easing": "EaseOutBack",
+                                    "rotation": [
+                                        0.0,
+                                        0.0,
+                                        0.0,
+                                        1.0
+                                    ],
+                                    "scale": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "translate": [
+                                        -73.8350601196289,
+                                        15.543174743652344,
+                                        -52.34242248535156
+                                    ]
+                                },
+                                {
+                                    "duration": 1.0,
+                                    "easing": "EaseOutBack",
+                                    "rotation": [
+                                        8.983673751572496e-07,
+                                        0.9999198317527771,
+                                        -8.983673751572496e-07,
+                                        -0.012662776745855808
+                                    ],
+                                    "scale": [
+                                        2.0,
+                                        2.0,
+                                        2.0
+                                    ],
+                                    "translate": [
+                                        -73.8350601196289,
+                                        18.395565032958984,
+                                        -52.34242248535156
+                                    ]
+                                }
+                            ],
+                            "loop": false,
+                            "useGlobalTiming": false
+                        }
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "BigPowerItemComponent": {
+                        "grantPower": 30
+                    },
+                    "CollectibleItemTag": null,
+                    "CollisionBody": {
+                        "type": "Through"
+                    },
+                    "CollisionLayerComponent": {
+                        "layer": "Item"
+                    },
+                    "EffectEmitterComponent": {
+                        "burstCount": 1,
+                        "burstInterval": 0.10000000149011612,
+                        "color": [
+                            1.0,
+                            0.0,
+                            1.0,
+                            1.0
+                        ],
+                        "count": 200,
+                        "emitRange": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "maxLifeTime": 2.0,
+                        "maxRotate": 3.1415927410125732,
+                        "maxScale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "maxSpeed": [
+                            4.0,
+                            2.0,
+                            0.5
+                        ],
+                        "minLifeTime": 1.0,
+                        "minRotate": 0.0,
+                        "minScale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "minSpeed": [
+                            4.0,
+                            0.0,
+                            -0.5
+                        ],
+                        "shape": "kPlane",
+                        "spawnOffset": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "spawnRadius": 1.0,
+                        "spawnShape": "kBox",
+                        "startDelay": 0.0,
+                        "textureName": "getBigItem",
+                        "velocityDistribution": "kSphere"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kAdd",
+                        "castShadow": true,
+                        "color": [
+                            2.0999999046325684,
+                            2.0,
+                            2.0,
+                            1.0
+                        ],
+                        "drawOutline": false,
+                        "edgeColor": [
+                            0.5,
+                            0.0,
+                            1.0,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                        "receiveShadow": true,
+                        "renderMode": "kEmissive",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "power"
+                    },
+                    "ParticleEmitterComponent": {
+                        "active": false,
+                        "color": [
+                            1.0,
+                            0.0,
+                            1.0,
+                            1.0
+                        ],
+                        "count": 10,
+                        "emitRange": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "frequency": 0.10000000149011612,
+                        "localPosition": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "maxCount": 100,
+                        "maxLifeTime": 1.899999976158142,
+                        "maxScale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "maxSpeed": [
+                            1.0,
+                            -1.0,
+                            1.0
+                        ],
+                        "minLifeTime": 0.699999988079071,
+                        "minScale": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "minSpeed": [
+                            -1.0,
+                            -2.0,
+                            -1.0
+                        ],
+                        "textureName": "getEffect"
+                    },
+                    "PointLightComponent": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "decay": 1.5,
+                        "intensity": 1.0,
+                        "radius": 5.199999809265137,
+                        "shadowRadius": 0.10000000149011612,
+                        "shadowSamples": "kOneRay"
+                    },
+                    "SphereCollider": {
+                        "localCenter": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "radius": 0.699999988079071
+                    },
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            2.0,
+                            2.0,
+                            2.0
+                        ],
+                        "translate": [
+                            0.028732657432556152,
+                            8.399985313415527,
+                            0.110810786485672
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\BigPowerItem.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/CollectibleItemTag",
+                    "value": {
+                        "persistentId": ""
+                    }
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        -73.8350601196289,
+                        15.601400375366211,
+                        -52.34242248535156
+                    ]
+                },
+                {
+                    "op": "add",
+                    "path": "/components/MoverComponent",
+                    "value": {
+                        "active": false,
+                        "initialized": false,
+                        "startOnAwake": false
+                    }
+                },
+                {
+                    "op": "add",
+                    "path": "/components/TransformRoutineComponent",
+                    "value": {
+                        "defaultRoutineId": "default",
+                        "playbackSpeed": 1.0,
+                        "playing": false,
+                        "routines": [
+                            {
+                                "globalDuration": 1.0,
+                                "globalEasing": "Linear",
+                                "id": "default",
+                                "interpolation": "Linear",
+                                "keyframes": [
+                                    {
+                                        "duration": 1.0,
+                                        "easing": "EaseOutBack",
+                                        "rotation": [
+                                            0.0,
+                                            0.0,
+                                            0.0,
+                                            1.0
+                                        ],
+                                        "scale": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "translate": [
+                                            -73.8350601196289,
+                                            15.543174743652344,
+                                            -52.34242248535156
+                                        ]
+                                    },
+                                    {
+                                        "duration": 1.0,
+                                        "easing": "EaseOutBack",
+                                        "rotation": [
+                                            8.983673751572496e-07,
+                                            0.9999198317527771,
+                                            -8.983673751572496e-07,
+                                            -0.012662776745855808
+                                        ],
+                                        "scale": [
+                                            2.0,
+                                            2.0,
+                                            2.0
+                                        ],
+                                        "translate": [
+                                            -73.8350601196289,
+                                            18.395565032958984,
+                                            -52.34242248535156
+                                        ]
+                                    }
+                                ],
+                                "loop": false,
+                                "useGlobalTiming": false
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "Camera": {
+            "components": {
+                "CameraComponent": {
+                    "fov": 0.44999998807907104
+                },
+                "EditTag": {
+                    "name": "Camera",
+                    "parent": null
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        -0.10822907090187073,
+                        0.8880566358566284,
+                        -0.2699468731880188,
+                        -0.356048583984375
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        -56.41559600830078,
+                        30.119707107543945,
+                        -35.77189254760742
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CameraComponent": {
+                        "fov": 0.44999998807907104
+                    },
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\Camera.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/rotation",
+                    "value": [
+                        -0.10822907090187073,
+                        0.8880566358566284,
+                        -0.2699468731880188,
+                        -0.356048583984375
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        -56.41559600830078,
+                        30.119707107543945,
+                        -35.77189254760742
+                    ]
+                }
+            ]
+        },
         "DeathEffect": {
             "components": {
                 "EditTag": {
@@ -175,9 +788,9 @@
                 },
                 "DebugCameraComponent": {
                     "center": [
-                        -8.691638946533203,
-                        10.692501068115234,
-                        -45.50550079345703
+                        -81.18153381347656,
+                        18.980297088623047,
+                        -58.230804443359375
                     ],
                     "distance": 24.76100730895996,
                     "drawCenter": false,
@@ -192,10 +805,10 @@
                 "TransformComponent": {
                     "parent": null,
                     "rotation": [
-                        0.10366090387105942,
-                        -0.13988670706748962,
-                        0.014727343805134296,
-                        0.9846163392066956
+                        0.004929301328957081,
+                        -0.9370741248130798,
+                        0.013241201639175415,
+                        0.3488445281982422
                     ],
                     "scale": [
                         1.0,
@@ -203,9 +816,9 @@
                         1.0
                     ],
                     "translate": [
-                        -1.9463410377502441,
-                        15.849048614501953,
-                        -68.76530456542969
+                        -64.99635314941406,
+                        19.679922103881836,
+                        -39.50493621826172
                     ]
                 }
             }
@@ -440,6 +1053,171 @@
                 "TutorialMoverTag": null
             }
         },
+        "LevelUpEffect": {
+            "components": {
+                "EditTag": {
+                    "name": "LevelUpEffect",
+                    "parent": null
+                },
+                "EffectEmitterComponent": {
+                    "burstCount": 1,
+                    "burstInterval": 0.10000000149011612,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "count": 30,
+                    "emitRange": [
+                        2.0,
+                        0.0,
+                        2.0
+                    ],
+                    "maxLifeTime": 2.0,
+                    "maxRotate": 0.0,
+                    "maxScale": [
+                        0.5,
+                        3.0,
+                        0.5
+                    ],
+                    "maxSpeed": [
+                        0.0,
+                        5.400000095367432,
+                        0.0
+                    ],
+                    "minLifeTime": 1.0,
+                    "minRotate": 0.0,
+                    "minScale": [
+                        0.5,
+                        1.0,
+                        0.5
+                    ],
+                    "minSpeed": [
+                        0.0,
+                        1.899999976158142,
+                        0.0
+                    ],
+                    "shape": "kPlane",
+                    "spawnOffset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "spawnRadius": 1.0,
+                    "spawnShape": "kBox",
+                    "startDelay": 0.0,
+                    "textureName": "LevelUpParticle",
+                    "velocityDistribution": "kBox"
+                },
+                "LevelUpEffectTag": null,
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        -3.4309144020080566,
+                        4.126298427581787,
+                        -1.249786376953125
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "EffectEmitterComponent": {
+                        "burstCount": 1,
+                        "burstInterval": 0.10000000149011612,
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "count": 30,
+                        "emitRange": [
+                            2.0,
+                            0.0,
+                            2.0
+                        ],
+                        "maxLifeTime": 2.0,
+                        "maxRotate": 0.0,
+                        "maxScale": [
+                            0.5,
+                            3.0,
+                            0.5
+                        ],
+                        "maxSpeed": [
+                            0.0,
+                            5.400000095367432,
+                            0.0
+                        ],
+                        "minLifeTime": 1.0,
+                        "minRotate": 0.0,
+                        "minScale": [
+                            0.5,
+                            1.0,
+                            0.5
+                        ],
+                        "minSpeed": [
+                            0.0,
+                            1.899999976158142,
+                            0.0
+                        ],
+                        "shape": "kPlane",
+                        "spawnOffset": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "spawnRadius": 1.0,
+                        "spawnShape": "kBox",
+                        "startDelay": 0.0,
+                        "textureName": "LevelUpParticle",
+                        "velocityDistribution": "kBox"
+                    },
+                    "LevelUpEffectTag": null,
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\LevelUpEffect.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        -3.4309144020080566,
+                        4.126298427581787,
+                        -1.249786376953125
+                    ]
+                }
+            ]
+        },
         "MainCamera": {
             "components": {
                 "ActiveCameraTag": null,
@@ -486,9 +1264,6 @@
                     "terrainAvoidanceAngularSpeed": 2.5,
                     "terrainAvoidanceStartRatio": 0.8500000238418579,
                     "theta": 0.5
-                },
-                "GimmickGraphComponent": {
-                    "graphPath": "resources/game/ClockworksDisease/GimmickGraph/NucleusDimension/StartEvent.json"
                 },
                 "TransformComponent": {
                     "parent": null,
@@ -11301,7 +12076,7 @@
                 },
                 "EditTag": {
                     "name": "PowerItem_28_2",
-                    "parent": null
+                    "parent": "Items"
                 },
                 "EffectEmitterComponent": {
                     "burstCount": 1,
@@ -11885,7 +12660,7 @@
                 },
                 "EditTag": {
                     "name": "PowerItem_29_2",
-                    "parent": null
+                    "parent": "Items"
                 },
                 "EffectEmitterComponent": {
                     "burstCount": 1,
@@ -13053,7 +13828,7 @@
                 },
                 "EditTag": {
                     "name": "PowerItem_30_2",
-                    "parent": null
+                    "parent": "Items"
                 },
                 "EffectEmitterComponent": {
                     "burstCount": 1,
@@ -13637,7 +14412,7 @@
                 },
                 "EditTag": {
                     "name": "PowerItem_31_2",
-                    "parent": null
+                    "parent": "Items"
                 },
                 "EffectEmitterComponent": {
                     "burstCount": 1,
@@ -20632,6 +21407,2342 @@
                 }
             ]
         },
+        "PowerItem_52": {
+            "components": {
+                "CollectibleItemTag": {
+                    "persistentId": ""
+                },
+                "CollisionBody": {
+                    "type": "Through"
+                },
+                "CollisionLayerComponent": {
+                    "layer": "Item"
+                },
+                "EditTag": {
+                    "name": "PowerItem_52",
+                    "parent": null
+                },
+                "EffectEmitterComponent": {
+                    "burstCount": 1,
+                    "burstInterval": 0.10000000149011612,
+                    "color": [
+                        0.4000000059604645,
+                        0.4000000059604645,
+                        1.0,
+                        1.0
+                    ],
+                    "count": 20,
+                    "emitRange": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "maxLifeTime": 2.0,
+                    "maxRotate": 3.1415927410125732,
+                    "maxScale": [
+                        0.30000001192092896,
+                        0.30000001192092896,
+                        0.30000001192092896
+                    ],
+                    "maxSpeed": [
+                        3.0,
+                        2.0,
+                        0.5
+                    ],
+                    "minLifeTime": 1.0,
+                    "minRotate": 0.0,
+                    "minScale": [
+                        0.30000001192092896,
+                        0.30000001192092896,
+                        0.30000001192092896
+                    ],
+                    "minSpeed": [
+                        3.0,
+                        0.0,
+                        -0.5
+                    ],
+                    "shape": "kPlane",
+                    "spawnOffset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "spawnRadius": 1.0,
+                    "spawnShape": "kBox",
+                    "startDelay": 0.0,
+                    "textureName": "getBigItem",
+                    "velocityDistribution": "kSphere"
+                },
+                "MaterialComponent": {
+                    "blendMode": "kAdd",
+                    "castShadow": true,
+                    "color": [
+                        2.0,
+                        2.0,
+                        3.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        0.0,
+                        0.10000000149011612,
+                        0.6000000238418579,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                    "receiveShadow": true,
+                    "renderMode": "kEmissive",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "power"
+                },
+                "PowerItemComponent": {
+                    "attractTime": 0.25,
+                    "riseSpeed": 5.0,
+                    "riseTime": 0.25
+                },
+                "SphereCollider": {
+                    "localCenter": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "radius": 0.4000000059604645
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        -52.7406120300293,
+                        10.906991004943848,
+                        -52.24687957763672
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CollectibleItemTag": null,
+                    "CollisionBody": {
+                        "type": "Through"
+                    },
+                    "CollisionLayerComponent": {
+                        "layer": "Item"
+                    },
+                    "EffectEmitterComponent": {
+                        "burstCount": 1,
+                        "burstInterval": 0.10000000149011612,
+                        "color": [
+                            0.4000000059604645,
+                            0.4000000059604645,
+                            1.0,
+                            1.0
+                        ],
+                        "count": 20,
+                        "emitRange": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "maxLifeTime": 2.0,
+                        "maxRotate": 3.1415927410125732,
+                        "maxScale": [
+                            0.30000001192092896,
+                            0.30000001192092896,
+                            0.30000001192092896
+                        ],
+                        "maxSpeed": [
+                            3.0,
+                            2.0,
+                            0.5
+                        ],
+                        "minLifeTime": 1.0,
+                        "minRotate": 0.0,
+                        "minScale": [
+                            0.30000001192092896,
+                            0.30000001192092896,
+                            0.30000001192092896
+                        ],
+                        "minSpeed": [
+                            3.0,
+                            0.0,
+                            -0.5
+                        ],
+                        "shape": "kPlane",
+                        "spawnOffset": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "spawnRadius": 1.0,
+                        "spawnShape": "kBox",
+                        "startDelay": 0.0,
+                        "textureName": "getBigItem",
+                        "velocityDistribution": "kSphere"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kAdd",
+                        "castShadow": true,
+                        "color": [
+                            2.0,
+                            2.0,
+                            3.0,
+                            1.0
+                        ],
+                        "drawOutline": false,
+                        "edgeColor": [
+                            0.0,
+                            0.10000000149011612,
+                            0.6000000238418579,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                        "receiveShadow": true,
+                        "renderMode": "kEmissive",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "power"
+                    },
+                    "PowerItemComponent": {
+                        "attractTime": 0.25,
+                        "riseSpeed": 5.0,
+                        "riseTime": 0.25
+                    },
+                    "SphereCollider": {
+                        "localCenter": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "radius": 0.4000000059604645
+                    },
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            17.07514762878418,
+                            4.725268363952637,
+                            0.1931905746459961
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\PowerItem.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/CollectibleItemTag",
+                    "value": {
+                        "persistentId": ""
+                    }
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        -52.7406120300293,
+                        10.906991004943848,
+                        -52.24687957763672
+                    ]
+                }
+            ]
+        },
+        "PowerItem_53": {
+            "components": {
+                "CollectibleItemTag": {
+                    "persistentId": ""
+                },
+                "CollisionBody": {
+                    "type": "Through"
+                },
+                "CollisionLayerComponent": {
+                    "layer": "Item"
+                },
+                "EditTag": {
+                    "name": "PowerItem_53",
+                    "parent": null
+                },
+                "EffectEmitterComponent": {
+                    "burstCount": 1,
+                    "burstInterval": 0.10000000149011612,
+                    "color": [
+                        0.4000000059604645,
+                        0.4000000059604645,
+                        1.0,
+                        1.0
+                    ],
+                    "count": 20,
+                    "emitRange": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "maxLifeTime": 2.0,
+                    "maxRotate": 3.1415927410125732,
+                    "maxScale": [
+                        0.30000001192092896,
+                        0.30000001192092896,
+                        0.30000001192092896
+                    ],
+                    "maxSpeed": [
+                        3.0,
+                        2.0,
+                        0.5
+                    ],
+                    "minLifeTime": 1.0,
+                    "minRotate": 0.0,
+                    "minScale": [
+                        0.30000001192092896,
+                        0.30000001192092896,
+                        0.30000001192092896
+                    ],
+                    "minSpeed": [
+                        3.0,
+                        0.0,
+                        -0.5
+                    ],
+                    "shape": "kPlane",
+                    "spawnOffset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "spawnRadius": 1.0,
+                    "spawnShape": "kBox",
+                    "startDelay": 0.0,
+                    "textureName": "getBigItem",
+                    "velocityDistribution": "kSphere"
+                },
+                "MaterialComponent": {
+                    "blendMode": "kAdd",
+                    "castShadow": true,
+                    "color": [
+                        2.0,
+                        2.0,
+                        3.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        0.0,
+                        0.10000000149011612,
+                        0.6000000238418579,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                    "receiveShadow": true,
+                    "renderMode": "kEmissive",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "power"
+                },
+                "PowerItemComponent": {
+                    "attractTime": 0.25,
+                    "riseSpeed": 5.0,
+                    "riseTime": 0.25
+                },
+                "SphereCollider": {
+                    "localCenter": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "radius": 0.4000000059604645
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        -50.520206451416016,
+                        10.90699577331543,
+                        -51.537254333496094
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CollectibleItemTag": null,
+                    "CollisionBody": {
+                        "type": "Through"
+                    },
+                    "CollisionLayerComponent": {
+                        "layer": "Item"
+                    },
+                    "EffectEmitterComponent": {
+                        "burstCount": 1,
+                        "burstInterval": 0.10000000149011612,
+                        "color": [
+                            0.4000000059604645,
+                            0.4000000059604645,
+                            1.0,
+                            1.0
+                        ],
+                        "count": 20,
+                        "emitRange": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "maxLifeTime": 2.0,
+                        "maxRotate": 3.1415927410125732,
+                        "maxScale": [
+                            0.30000001192092896,
+                            0.30000001192092896,
+                            0.30000001192092896
+                        ],
+                        "maxSpeed": [
+                            3.0,
+                            2.0,
+                            0.5
+                        ],
+                        "minLifeTime": 1.0,
+                        "minRotate": 0.0,
+                        "minScale": [
+                            0.30000001192092896,
+                            0.30000001192092896,
+                            0.30000001192092896
+                        ],
+                        "minSpeed": [
+                            3.0,
+                            0.0,
+                            -0.5
+                        ],
+                        "shape": "kPlane",
+                        "spawnOffset": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "spawnRadius": 1.0,
+                        "spawnShape": "kBox",
+                        "startDelay": 0.0,
+                        "textureName": "getBigItem",
+                        "velocityDistribution": "kSphere"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kAdd",
+                        "castShadow": true,
+                        "color": [
+                            2.0,
+                            2.0,
+                            3.0,
+                            1.0
+                        ],
+                        "drawOutline": false,
+                        "edgeColor": [
+                            0.0,
+                            0.10000000149011612,
+                            0.6000000238418579,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                        "receiveShadow": true,
+                        "renderMode": "kEmissive",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "power"
+                    },
+                    "PowerItemComponent": {
+                        "attractTime": 0.25,
+                        "riseSpeed": 5.0,
+                        "riseTime": 0.25
+                    },
+                    "SphereCollider": {
+                        "localCenter": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "radius": 0.4000000059604645
+                    },
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            17.07514762878418,
+                            4.725268363952637,
+                            0.1931905746459961
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\PowerItem.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/CollectibleItemTag",
+                    "value": {
+                        "persistentId": ""
+                    }
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        -50.520206451416016,
+                        10.90699577331543,
+                        -51.537254333496094
+                    ]
+                }
+            ]
+        },
+        "PowerItem_54": {
+            "components": {
+                "CollectibleItemTag": {
+                    "persistentId": ""
+                },
+                "CollisionBody": {
+                    "type": "Through"
+                },
+                "CollisionLayerComponent": {
+                    "layer": "Item"
+                },
+                "EditTag": {
+                    "name": "PowerItem_54",
+                    "parent": null
+                },
+                "EffectEmitterComponent": {
+                    "burstCount": 1,
+                    "burstInterval": 0.10000000149011612,
+                    "color": [
+                        0.4000000059604645,
+                        0.4000000059604645,
+                        1.0,
+                        1.0
+                    ],
+                    "count": 20,
+                    "emitRange": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "maxLifeTime": 2.0,
+                    "maxRotate": 3.1415927410125732,
+                    "maxScale": [
+                        0.30000001192092896,
+                        0.30000001192092896,
+                        0.30000001192092896
+                    ],
+                    "maxSpeed": [
+                        3.0,
+                        2.0,
+                        0.5
+                    ],
+                    "minLifeTime": 1.0,
+                    "minRotate": 0.0,
+                    "minScale": [
+                        0.30000001192092896,
+                        0.30000001192092896,
+                        0.30000001192092896
+                    ],
+                    "minSpeed": [
+                        3.0,
+                        0.0,
+                        -0.5
+                    ],
+                    "shape": "kPlane",
+                    "spawnOffset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "spawnRadius": 1.0,
+                    "spawnShape": "kBox",
+                    "startDelay": 0.0,
+                    "textureName": "getBigItem",
+                    "velocityDistribution": "kSphere"
+                },
+                "MaterialComponent": {
+                    "blendMode": "kAdd",
+                    "castShadow": true,
+                    "color": [
+                        2.0,
+                        2.0,
+                        3.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        0.0,
+                        0.10000000149011612,
+                        0.6000000238418579,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                    "receiveShadow": true,
+                    "renderMode": "kEmissive",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "power"
+                },
+                "PowerItemComponent": {
+                    "attractTime": 0.25,
+                    "riseSpeed": 5.0,
+                    "riseTime": 0.25
+                },
+                "SphereCollider": {
+                    "localCenter": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "radius": 0.4000000059604645
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        -55.142189025878906,
+                        10.906991958618164,
+                        -51.45643615722656
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CollectibleItemTag": null,
+                    "CollisionBody": {
+                        "type": "Through"
+                    },
+                    "CollisionLayerComponent": {
+                        "layer": "Item"
+                    },
+                    "EffectEmitterComponent": {
+                        "burstCount": 1,
+                        "burstInterval": 0.10000000149011612,
+                        "color": [
+                            0.4000000059604645,
+                            0.4000000059604645,
+                            1.0,
+                            1.0
+                        ],
+                        "count": 20,
+                        "emitRange": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "maxLifeTime": 2.0,
+                        "maxRotate": 3.1415927410125732,
+                        "maxScale": [
+                            0.30000001192092896,
+                            0.30000001192092896,
+                            0.30000001192092896
+                        ],
+                        "maxSpeed": [
+                            3.0,
+                            2.0,
+                            0.5
+                        ],
+                        "minLifeTime": 1.0,
+                        "minRotate": 0.0,
+                        "minScale": [
+                            0.30000001192092896,
+                            0.30000001192092896,
+                            0.30000001192092896
+                        ],
+                        "minSpeed": [
+                            3.0,
+                            0.0,
+                            -0.5
+                        ],
+                        "shape": "kPlane",
+                        "spawnOffset": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "spawnRadius": 1.0,
+                        "spawnShape": "kBox",
+                        "startDelay": 0.0,
+                        "textureName": "getBigItem",
+                        "velocityDistribution": "kSphere"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kAdd",
+                        "castShadow": true,
+                        "color": [
+                            2.0,
+                            2.0,
+                            3.0,
+                            1.0
+                        ],
+                        "drawOutline": false,
+                        "edgeColor": [
+                            0.0,
+                            0.10000000149011612,
+                            0.6000000238418579,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                        "receiveShadow": true,
+                        "renderMode": "kEmissive",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "power"
+                    },
+                    "PowerItemComponent": {
+                        "attractTime": 0.25,
+                        "riseSpeed": 5.0,
+                        "riseTime": 0.25
+                    },
+                    "SphereCollider": {
+                        "localCenter": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "radius": 0.4000000059604645
+                    },
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            17.07514762878418,
+                            4.725268363952637,
+                            0.1931905746459961
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\PowerItem.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/CollectibleItemTag",
+                    "value": {
+                        "persistentId": ""
+                    }
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        -55.142189025878906,
+                        10.906991958618164,
+                        -51.45643615722656
+                    ]
+                }
+            ]
+        },
+        "PowerItem_55": {
+            "components": {
+                "CollectibleItemTag": {
+                    "persistentId": ""
+                },
+                "CollisionBody": {
+                    "type": "Through"
+                },
+                "CollisionLayerComponent": {
+                    "layer": "Item"
+                },
+                "EditTag": {
+                    "name": "PowerItem_55",
+                    "parent": null
+                },
+                "EffectEmitterComponent": {
+                    "burstCount": 1,
+                    "burstInterval": 0.10000000149011612,
+                    "color": [
+                        0.4000000059604645,
+                        0.4000000059604645,
+                        1.0,
+                        1.0
+                    ],
+                    "count": 20,
+                    "emitRange": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "maxLifeTime": 2.0,
+                    "maxRotate": 3.1415927410125732,
+                    "maxScale": [
+                        0.30000001192092896,
+                        0.30000001192092896,
+                        0.30000001192092896
+                    ],
+                    "maxSpeed": [
+                        3.0,
+                        2.0,
+                        0.5
+                    ],
+                    "minLifeTime": 1.0,
+                    "minRotate": 0.0,
+                    "minScale": [
+                        0.30000001192092896,
+                        0.30000001192092896,
+                        0.30000001192092896
+                    ],
+                    "minSpeed": [
+                        3.0,
+                        0.0,
+                        -0.5
+                    ],
+                    "shape": "kPlane",
+                    "spawnOffset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "spawnRadius": 1.0,
+                    "spawnShape": "kBox",
+                    "startDelay": 0.0,
+                    "textureName": "getBigItem",
+                    "velocityDistribution": "kSphere"
+                },
+                "MaterialComponent": {
+                    "blendMode": "kAdd",
+                    "castShadow": true,
+                    "color": [
+                        2.0,
+                        2.0,
+                        3.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        0.0,
+                        0.10000000149011612,
+                        0.6000000238418579,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                    "receiveShadow": true,
+                    "renderMode": "kEmissive",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "power"
+                },
+                "PowerItemComponent": {
+                    "attractTime": 0.25,
+                    "riseSpeed": 5.0,
+                    "riseTime": 0.25
+                },
+                "SphereCollider": {
+                    "localCenter": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "radius": 0.4000000059604645
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        -55.6524543762207,
+                        10.906988143920898,
+                        -48.78187561035156
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CollectibleItemTag": null,
+                    "CollisionBody": {
+                        "type": "Through"
+                    },
+                    "CollisionLayerComponent": {
+                        "layer": "Item"
+                    },
+                    "EffectEmitterComponent": {
+                        "burstCount": 1,
+                        "burstInterval": 0.10000000149011612,
+                        "color": [
+                            0.4000000059604645,
+                            0.4000000059604645,
+                            1.0,
+                            1.0
+                        ],
+                        "count": 20,
+                        "emitRange": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "maxLifeTime": 2.0,
+                        "maxRotate": 3.1415927410125732,
+                        "maxScale": [
+                            0.30000001192092896,
+                            0.30000001192092896,
+                            0.30000001192092896
+                        ],
+                        "maxSpeed": [
+                            3.0,
+                            2.0,
+                            0.5
+                        ],
+                        "minLifeTime": 1.0,
+                        "minRotate": 0.0,
+                        "minScale": [
+                            0.30000001192092896,
+                            0.30000001192092896,
+                            0.30000001192092896
+                        ],
+                        "minSpeed": [
+                            3.0,
+                            0.0,
+                            -0.5
+                        ],
+                        "shape": "kPlane",
+                        "spawnOffset": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "spawnRadius": 1.0,
+                        "spawnShape": "kBox",
+                        "startDelay": 0.0,
+                        "textureName": "getBigItem",
+                        "velocityDistribution": "kSphere"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kAdd",
+                        "castShadow": true,
+                        "color": [
+                            2.0,
+                            2.0,
+                            3.0,
+                            1.0
+                        ],
+                        "drawOutline": false,
+                        "edgeColor": [
+                            0.0,
+                            0.10000000149011612,
+                            0.6000000238418579,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                        "receiveShadow": true,
+                        "renderMode": "kEmissive",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "power"
+                    },
+                    "PowerItemComponent": {
+                        "attractTime": 0.25,
+                        "riseSpeed": 5.0,
+                        "riseTime": 0.25
+                    },
+                    "SphereCollider": {
+                        "localCenter": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "radius": 0.4000000059604645
+                    },
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            17.07514762878418,
+                            4.725268363952637,
+                            0.1931905746459961
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\PowerItem.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/CollectibleItemTag",
+                    "value": {
+                        "persistentId": ""
+                    }
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        -55.6524543762207,
+                        10.906988143920898,
+                        -48.78187561035156
+                    ]
+                }
+            ]
+        },
+        "PowerItem_56": {
+            "components": {
+                "CollectibleItemTag": {
+                    "persistentId": ""
+                },
+                "CollisionBody": {
+                    "type": "Through"
+                },
+                "CollisionLayerComponent": {
+                    "layer": "Item"
+                },
+                "EditTag": {
+                    "name": "PowerItem_56",
+                    "parent": null
+                },
+                "EffectEmitterComponent": {
+                    "burstCount": 1,
+                    "burstInterval": 0.10000000149011612,
+                    "color": [
+                        0.4000000059604645,
+                        0.4000000059604645,
+                        1.0,
+                        1.0
+                    ],
+                    "count": 20,
+                    "emitRange": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "maxLifeTime": 2.0,
+                    "maxRotate": 3.1415927410125732,
+                    "maxScale": [
+                        0.30000001192092896,
+                        0.30000001192092896,
+                        0.30000001192092896
+                    ],
+                    "maxSpeed": [
+                        3.0,
+                        2.0,
+                        0.5
+                    ],
+                    "minLifeTime": 1.0,
+                    "minRotate": 0.0,
+                    "minScale": [
+                        0.30000001192092896,
+                        0.30000001192092896,
+                        0.30000001192092896
+                    ],
+                    "minSpeed": [
+                        3.0,
+                        0.0,
+                        -0.5
+                    ],
+                    "shape": "kPlane",
+                    "spawnOffset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "spawnRadius": 1.0,
+                    "spawnShape": "kBox",
+                    "startDelay": 0.0,
+                    "textureName": "getBigItem",
+                    "velocityDistribution": "kSphere"
+                },
+                "MaterialComponent": {
+                    "blendMode": "kAdd",
+                    "castShadow": true,
+                    "color": [
+                        2.0,
+                        2.0,
+                        3.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        0.0,
+                        0.10000000149011612,
+                        0.6000000238418579,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                    "receiveShadow": true,
+                    "renderMode": "kEmissive",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "power"
+                },
+                "PowerItemComponent": {
+                    "attractTime": 0.25,
+                    "riseSpeed": 5.0,
+                    "riseTime": 0.25
+                },
+                "SphereCollider": {
+                    "localCenter": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "radius": 0.4000000059604645
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        -54.64060974121094,
+                        10.906982421875,
+                        -46.33080291748047
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CollectibleItemTag": null,
+                    "CollisionBody": {
+                        "type": "Through"
+                    },
+                    "CollisionLayerComponent": {
+                        "layer": "Item"
+                    },
+                    "EffectEmitterComponent": {
+                        "burstCount": 1,
+                        "burstInterval": 0.10000000149011612,
+                        "color": [
+                            0.4000000059604645,
+                            0.4000000059604645,
+                            1.0,
+                            1.0
+                        ],
+                        "count": 20,
+                        "emitRange": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "maxLifeTime": 2.0,
+                        "maxRotate": 3.1415927410125732,
+                        "maxScale": [
+                            0.30000001192092896,
+                            0.30000001192092896,
+                            0.30000001192092896
+                        ],
+                        "maxSpeed": [
+                            3.0,
+                            2.0,
+                            0.5
+                        ],
+                        "minLifeTime": 1.0,
+                        "minRotate": 0.0,
+                        "minScale": [
+                            0.30000001192092896,
+                            0.30000001192092896,
+                            0.30000001192092896
+                        ],
+                        "minSpeed": [
+                            3.0,
+                            0.0,
+                            -0.5
+                        ],
+                        "shape": "kPlane",
+                        "spawnOffset": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "spawnRadius": 1.0,
+                        "spawnShape": "kBox",
+                        "startDelay": 0.0,
+                        "textureName": "getBigItem",
+                        "velocityDistribution": "kSphere"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kAdd",
+                        "castShadow": true,
+                        "color": [
+                            2.0,
+                            2.0,
+                            3.0,
+                            1.0
+                        ],
+                        "drawOutline": false,
+                        "edgeColor": [
+                            0.0,
+                            0.10000000149011612,
+                            0.6000000238418579,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                        "receiveShadow": true,
+                        "renderMode": "kEmissive",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "power"
+                    },
+                    "PowerItemComponent": {
+                        "attractTime": 0.25,
+                        "riseSpeed": 5.0,
+                        "riseTime": 0.25
+                    },
+                    "SphereCollider": {
+                        "localCenter": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "radius": 0.4000000059604645
+                    },
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            17.07514762878418,
+                            4.725268363952637,
+                            0.1931905746459961
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\PowerItem.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/CollectibleItemTag",
+                    "value": {
+                        "persistentId": ""
+                    }
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        -54.64060974121094,
+                        10.906982421875,
+                        -46.33080291748047
+                    ]
+                }
+            ]
+        },
+        "PowerItem_57": {
+            "components": {
+                "CollectibleItemTag": {
+                    "persistentId": ""
+                },
+                "CollisionBody": {
+                    "type": "Through"
+                },
+                "CollisionLayerComponent": {
+                    "layer": "Item"
+                },
+                "EditTag": {
+                    "name": "PowerItem_57",
+                    "parent": null
+                },
+                "EffectEmitterComponent": {
+                    "burstCount": 1,
+                    "burstInterval": 0.10000000149011612,
+                    "color": [
+                        0.4000000059604645,
+                        0.4000000059604645,
+                        1.0,
+                        1.0
+                    ],
+                    "count": 20,
+                    "emitRange": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "maxLifeTime": 2.0,
+                    "maxRotate": 3.1415927410125732,
+                    "maxScale": [
+                        0.30000001192092896,
+                        0.30000001192092896,
+                        0.30000001192092896
+                    ],
+                    "maxSpeed": [
+                        3.0,
+                        2.0,
+                        0.5
+                    ],
+                    "minLifeTime": 1.0,
+                    "minRotate": 0.0,
+                    "minScale": [
+                        0.30000001192092896,
+                        0.30000001192092896,
+                        0.30000001192092896
+                    ],
+                    "minSpeed": [
+                        3.0,
+                        0.0,
+                        -0.5
+                    ],
+                    "shape": "kPlane",
+                    "spawnOffset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "spawnRadius": 1.0,
+                    "spawnShape": "kBox",
+                    "startDelay": 0.0,
+                    "textureName": "getBigItem",
+                    "velocityDistribution": "kSphere"
+                },
+                "MaterialComponent": {
+                    "blendMode": "kAdd",
+                    "castShadow": true,
+                    "color": [
+                        2.0,
+                        2.0,
+                        3.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        0.0,
+                        0.10000000149011612,
+                        0.6000000238418579,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                    "receiveShadow": true,
+                    "renderMode": "kEmissive",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "power"
+                },
+                "PowerItemComponent": {
+                    "attractTime": 0.25,
+                    "riseSpeed": 5.0,
+                    "riseTime": 0.25
+                },
+                "SphereCollider": {
+                    "localCenter": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "radius": 0.4000000059604645
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        -49.43900680541992,
+                        10.906993865966797,
+                        -49.285125732421875
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CollectibleItemTag": null,
+                    "CollisionBody": {
+                        "type": "Through"
+                    },
+                    "CollisionLayerComponent": {
+                        "layer": "Item"
+                    },
+                    "EffectEmitterComponent": {
+                        "burstCount": 1,
+                        "burstInterval": 0.10000000149011612,
+                        "color": [
+                            0.4000000059604645,
+                            0.4000000059604645,
+                            1.0,
+                            1.0
+                        ],
+                        "count": 20,
+                        "emitRange": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "maxLifeTime": 2.0,
+                        "maxRotate": 3.1415927410125732,
+                        "maxScale": [
+                            0.30000001192092896,
+                            0.30000001192092896,
+                            0.30000001192092896
+                        ],
+                        "maxSpeed": [
+                            3.0,
+                            2.0,
+                            0.5
+                        ],
+                        "minLifeTime": 1.0,
+                        "minRotate": 0.0,
+                        "minScale": [
+                            0.30000001192092896,
+                            0.30000001192092896,
+                            0.30000001192092896
+                        ],
+                        "minSpeed": [
+                            3.0,
+                            0.0,
+                            -0.5
+                        ],
+                        "shape": "kPlane",
+                        "spawnOffset": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "spawnRadius": 1.0,
+                        "spawnShape": "kBox",
+                        "startDelay": 0.0,
+                        "textureName": "getBigItem",
+                        "velocityDistribution": "kSphere"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kAdd",
+                        "castShadow": true,
+                        "color": [
+                            2.0,
+                            2.0,
+                            3.0,
+                            1.0
+                        ],
+                        "drawOutline": false,
+                        "edgeColor": [
+                            0.0,
+                            0.10000000149011612,
+                            0.6000000238418579,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                        "receiveShadow": true,
+                        "renderMode": "kEmissive",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "power"
+                    },
+                    "PowerItemComponent": {
+                        "attractTime": 0.25,
+                        "riseSpeed": 5.0,
+                        "riseTime": 0.25
+                    },
+                    "SphereCollider": {
+                        "localCenter": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "radius": 0.4000000059604645
+                    },
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            17.07514762878418,
+                            4.725268363952637,
+                            0.1931905746459961
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\PowerItem.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/CollectibleItemTag",
+                    "value": {
+                        "persistentId": ""
+                    }
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        -49.43900680541992,
+                        10.906993865966797,
+                        -49.285125732421875
+                    ]
+                }
+            ]
+        },
+        "PowerItem_58": {
+            "components": {
+                "CollectibleItemTag": {
+                    "persistentId": ""
+                },
+                "CollisionBody": {
+                    "type": "Through"
+                },
+                "CollisionLayerComponent": {
+                    "layer": "Item"
+                },
+                "EditTag": {
+                    "name": "PowerItem_58",
+                    "parent": null
+                },
+                "EffectEmitterComponent": {
+                    "burstCount": 1,
+                    "burstInterval": 0.10000000149011612,
+                    "color": [
+                        0.4000000059604645,
+                        0.4000000059604645,
+                        1.0,
+                        1.0
+                    ],
+                    "count": 20,
+                    "emitRange": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "maxLifeTime": 2.0,
+                    "maxRotate": 3.1415927410125732,
+                    "maxScale": [
+                        0.30000001192092896,
+                        0.30000001192092896,
+                        0.30000001192092896
+                    ],
+                    "maxSpeed": [
+                        3.0,
+                        2.0,
+                        0.5
+                    ],
+                    "minLifeTime": 1.0,
+                    "minRotate": 0.0,
+                    "minScale": [
+                        0.30000001192092896,
+                        0.30000001192092896,
+                        0.30000001192092896
+                    ],
+                    "minSpeed": [
+                        3.0,
+                        0.0,
+                        -0.5
+                    ],
+                    "shape": "kPlane",
+                    "spawnOffset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "spawnRadius": 1.0,
+                    "spawnShape": "kBox",
+                    "startDelay": 0.0,
+                    "textureName": "getBigItem",
+                    "velocityDistribution": "kSphere"
+                },
+                "MaterialComponent": {
+                    "blendMode": "kAdd",
+                    "castShadow": true,
+                    "color": [
+                        2.0,
+                        2.0,
+                        3.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        0.0,
+                        0.10000000149011612,
+                        0.6000000238418579,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                    "receiveShadow": true,
+                    "renderMode": "kEmissive",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "power"
+                },
+                "PowerItemComponent": {
+                    "attractTime": 0.25,
+                    "riseSpeed": 5.0,
+                    "riseTime": 0.25
+                },
+                "SphereCollider": {
+                    "localCenter": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "radius": 0.4000000059604645
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        -50.0984001159668,
+                        10.906990051269531,
+                        -46.86793899536133
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CollectibleItemTag": null,
+                    "CollisionBody": {
+                        "type": "Through"
+                    },
+                    "CollisionLayerComponent": {
+                        "layer": "Item"
+                    },
+                    "EffectEmitterComponent": {
+                        "burstCount": 1,
+                        "burstInterval": 0.10000000149011612,
+                        "color": [
+                            0.4000000059604645,
+                            0.4000000059604645,
+                            1.0,
+                            1.0
+                        ],
+                        "count": 20,
+                        "emitRange": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "maxLifeTime": 2.0,
+                        "maxRotate": 3.1415927410125732,
+                        "maxScale": [
+                            0.30000001192092896,
+                            0.30000001192092896,
+                            0.30000001192092896
+                        ],
+                        "maxSpeed": [
+                            3.0,
+                            2.0,
+                            0.5
+                        ],
+                        "minLifeTime": 1.0,
+                        "minRotate": 0.0,
+                        "minScale": [
+                            0.30000001192092896,
+                            0.30000001192092896,
+                            0.30000001192092896
+                        ],
+                        "minSpeed": [
+                            3.0,
+                            0.0,
+                            -0.5
+                        ],
+                        "shape": "kPlane",
+                        "spawnOffset": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "spawnRadius": 1.0,
+                        "spawnShape": "kBox",
+                        "startDelay": 0.0,
+                        "textureName": "getBigItem",
+                        "velocityDistribution": "kSphere"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kAdd",
+                        "castShadow": true,
+                        "color": [
+                            2.0,
+                            2.0,
+                            3.0,
+                            1.0
+                        ],
+                        "drawOutline": false,
+                        "edgeColor": [
+                            0.0,
+                            0.10000000149011612,
+                            0.6000000238418579,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                        "receiveShadow": true,
+                        "renderMode": "kEmissive",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "power"
+                    },
+                    "PowerItemComponent": {
+                        "attractTime": 0.25,
+                        "riseSpeed": 5.0,
+                        "riseTime": 0.25
+                    },
+                    "SphereCollider": {
+                        "localCenter": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "radius": 0.4000000059604645
+                    },
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            17.07514762878418,
+                            4.725268363952637,
+                            0.1931905746459961
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\PowerItem.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/CollectibleItemTag",
+                    "value": {
+                        "persistentId": ""
+                    }
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        -50.0984001159668,
+                        10.906990051269531,
+                        -46.86793899536133
+                    ]
+                }
+            ]
+        },
+        "PowerItem_59": {
+            "components": {
+                "CollectibleItemTag": {
+                    "persistentId": ""
+                },
+                "CollisionBody": {
+                    "type": "Through"
+                },
+                "CollisionLayerComponent": {
+                    "layer": "Item"
+                },
+                "EditTag": {
+                    "name": "PowerItem_59",
+                    "parent": null
+                },
+                "EffectEmitterComponent": {
+                    "burstCount": 1,
+                    "burstInterval": 0.10000000149011612,
+                    "color": [
+                        0.4000000059604645,
+                        0.4000000059604645,
+                        1.0,
+                        1.0
+                    ],
+                    "count": 20,
+                    "emitRange": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "maxLifeTime": 2.0,
+                    "maxRotate": 3.1415927410125732,
+                    "maxScale": [
+                        0.30000001192092896,
+                        0.30000001192092896,
+                        0.30000001192092896
+                    ],
+                    "maxSpeed": [
+                        3.0,
+                        2.0,
+                        0.5
+                    ],
+                    "minLifeTime": 1.0,
+                    "minRotate": 0.0,
+                    "minScale": [
+                        0.30000001192092896,
+                        0.30000001192092896,
+                        0.30000001192092896
+                    ],
+                    "minSpeed": [
+                        3.0,
+                        0.0,
+                        -0.5
+                    ],
+                    "shape": "kPlane",
+                    "spawnOffset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "spawnRadius": 1.0,
+                    "spawnShape": "kBox",
+                    "startDelay": 0.0,
+                    "textureName": "getBigItem",
+                    "velocityDistribution": "kSphere"
+                },
+                "MaterialComponent": {
+                    "blendMode": "kAdd",
+                    "castShadow": true,
+                    "color": [
+                        2.0,
+                        2.0,
+                        3.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        0.0,
+                        0.10000000149011612,
+                        0.6000000238418579,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                    "receiveShadow": true,
+                    "renderMode": "kEmissive",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "power"
+                },
+                "PowerItemComponent": {
+                    "attractTime": 0.25,
+                    "riseSpeed": 5.0,
+                    "riseTime": 0.25
+                },
+                "SphereCollider": {
+                    "localCenter": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "radius": 0.4000000059604645
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        -52.38368225097656,
+                        10.906991958618164,
+                        -45.886932373046875
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CollectibleItemTag": null,
+                    "CollisionBody": {
+                        "type": "Through"
+                    },
+                    "CollisionLayerComponent": {
+                        "layer": "Item"
+                    },
+                    "EffectEmitterComponent": {
+                        "burstCount": 1,
+                        "burstInterval": 0.10000000149011612,
+                        "color": [
+                            0.4000000059604645,
+                            0.4000000059604645,
+                            1.0,
+                            1.0
+                        ],
+                        "count": 20,
+                        "emitRange": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "maxLifeTime": 2.0,
+                        "maxRotate": 3.1415927410125732,
+                        "maxScale": [
+                            0.30000001192092896,
+                            0.30000001192092896,
+                            0.30000001192092896
+                        ],
+                        "maxSpeed": [
+                            3.0,
+                            2.0,
+                            0.5
+                        ],
+                        "minLifeTime": 1.0,
+                        "minRotate": 0.0,
+                        "minScale": [
+                            0.30000001192092896,
+                            0.30000001192092896,
+                            0.30000001192092896
+                        ],
+                        "minSpeed": [
+                            3.0,
+                            0.0,
+                            -0.5
+                        ],
+                        "shape": "kPlane",
+                        "spawnOffset": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "spawnRadius": 1.0,
+                        "spawnShape": "kBox",
+                        "startDelay": 0.0,
+                        "textureName": "getBigItem",
+                        "velocityDistribution": "kSphere"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kAdd",
+                        "castShadow": true,
+                        "color": [
+                            2.0,
+                            2.0,
+                            3.0,
+                            1.0
+                        ],
+                        "drawOutline": false,
+                        "edgeColor": [
+                            0.0,
+                            0.10000000149011612,
+                            0.6000000238418579,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                        "receiveShadow": true,
+                        "renderMode": "kEmissive",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "power"
+                    },
+                    "PowerItemComponent": {
+                        "attractTime": 0.25,
+                        "riseSpeed": 5.0,
+                        "riseTime": 0.25
+                    },
+                    "SphereCollider": {
+                        "localCenter": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "radius": 0.4000000059604645
+                    },
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            17.07514762878418,
+                            4.725268363952637,
+                            0.1931905746459961
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\PowerItem.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/CollectibleItemTag",
+                    "value": {
+                        "persistentId": ""
+                    }
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        -52.38368225097656,
+                        10.906991958618164,
+                        -45.886932373046875
+                    ]
+                }
+            ]
+        },
         "PowerItem_6": {
             "components": {
                 "CollectibleItemTag": {
@@ -24256,7 +27367,7 @@
                 },
                 "EditTag": {
                     "name": "StagePreset_1_2_2_3_3",
-                    "parent": null
+                    "parent": "Stages"
                 },
                 "MaterialComponent": {
                     "blendMode": "kNormal",
@@ -24445,7 +27556,7 @@
                 },
                 "EditTag": {
                     "name": "StagePreset_1_2_2_4",
-                    "parent": null
+                    "parent": "Stages"
                 },
                 "MaterialComponent": {
                     "blendMode": "kNormal",
@@ -26155,6 +29266,364 @@
                     ]
                 }
             }
+        },
+        "StagePreset_5": {
+            "components": {
+                "CollisionLayerComponent": {
+                    "layer": "Terrain"
+                },
+                "EditTag": {
+                    "name": "StagePreset_5",
+                    "parent": "Stages"
+                },
+                "MaterialComponent": {
+                    "blendMode": "kNormal",
+                    "castShadow": true,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kDefault",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "resources/game/ClockworksDisease/Model/StageMap/FlowerStage/blackboard.png",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/gimmick/flower/totem.gltf"
+                },
+                "StageComponent": {
+                    "stageColliderName": "resources/game/ClockworksDisease/Model/gimmick/flower/totem.gltf"
+                },
+                "TerrainMesh": null,
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.4252045750617981,
+                        0.0,
+                        0.9050973057746887
+                    ],
+                    "scale": [
+                        3.7231998443603516,
+                        3.7231998443603516,
+                        3.7231998443603516
+                    ],
+                    "translate": [
+                        -74.12911224365234,
+                        13.144383430480957,
+                        -52.49716567993164
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CollisionLayerComponent": {
+                        "layer": "Terrain"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kNormal",
+                        "castShadow": true,
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "drawOutline": false,
+                        "edgeColor": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "noise0",
+                        "receiveShadow": true,
+                        "renderMode": "kDefault",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "resources/game/ClockworksDisease/Model/primitive/Cylinder.gltf"
+                    },
+                    "StageComponent": {
+                        "stageColliderName": "resources/game/ClockworksDisease/Model/primitive/Cylinder.gltf"
+                    },
+                    "TerrainMesh": null,
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            28.840557098388672,
+                            0.9113578796386719,
+                            73.15335083007813
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\StagePreset.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/MaterialComponent/textureName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/FlowerStage/blackboard.png"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/MeshComponent/meshName",
+                    "value": "resources/game/ClockworksDisease/Model/gimmick/flower/totem.gltf"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/StageComponent/stageColliderName",
+                    "value": "resources/game/ClockworksDisease/Model/gimmick/flower/totem.gltf"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/rotation",
+                    "value": [
+                        0.0,
+                        0.4252045750617981,
+                        0.0,
+                        0.9050973057746887
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/scale",
+                    "value": [
+                        3.7231998443603516,
+                        3.7231998443603516,
+                        3.7231998443603516
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        -74.12911224365234,
+                        13.144383430480957,
+                        -52.49716567993164
+                    ]
+                }
+            ]
+        },
+        "StagePreset_6": {
+            "components": {
+                "CollisionLayerComponent": {
+                    "layer": "Terrain"
+                },
+                "EditTag": {
+                    "name": "StagePreset_6",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kNormal",
+                    "castShadow": true,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kDefault",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "resources/game/ClockworksDisease/Model/StageMap/FlowerStage/blackboard.png",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/primitive/Cylinder.gltf"
+                },
+                "StageComponent": {
+                    "stageColliderName": "resources/game/ClockworksDisease/Model/primitive/Cylinder.gltf"
+                },
+                "TerrainMesh": null,
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        4.720000267028809,
+                        1.1105928421020508,
+                        4.720000267028809
+                    ],
+                    "translate": [
+                        -74.14173889160156,
+                        13.37020492553711,
+                        -52.61444854736328
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CollisionLayerComponent": {
+                        "layer": "Terrain"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kNormal",
+                        "castShadow": true,
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "drawOutline": false,
+                        "edgeColor": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "noise0",
+                        "receiveShadow": true,
+                        "renderMode": "kDefault",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "resources/game/ClockworksDisease/Model/primitive/Cylinder.gltf"
+                    },
+                    "StageComponent": {
+                        "stageColliderName": "resources/game/ClockworksDisease/Model/primitive/Cylinder.gltf"
+                    },
+                    "TerrainMesh": null,
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            28.840557098388672,
+                            0.9113578796386719,
+                            73.15335083007813
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\StagePreset.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/MaterialComponent/textureName",
+                    "value": "resources/game/ClockworksDisease/Model/StageMap/FlowerStage/blackboard.png"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/scale",
+                    "value": [
+                        4.720000267028809,
+                        1.1105928421020508,
+                        4.720000267028809
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        -74.14173889160156,
+                        13.37020492553711,
+                        -52.61444854736328
+                    ]
+                }
+            ]
         },
         "Stages": {
             "components": {
@@ -28379,6 +31848,216 @@
                 }
             ]
         },
+        "box_1": {
+            "components": {
+                "ColliderUpdateTag": null,
+                "CollisionLayerComponent": {
+                    "layer": "Terrain"
+                },
+                "EditTag": {
+                    "name": "box_1",
+                    "parent": null
+                },
+                "GimmickGraphComponent": {
+                    "graphPath": "resources/game/ClockworksDisease/GimmickGraph/FlowerDimension/Totem.json"
+                },
+                "OBBCollider": {
+                    "extents": [
+                        1.9449079036712646,
+                        3.135991096496582,
+                        3.887112855911255
+                    ]
+                },
+                "PistolTargetTag": null,
+                "PlatformDeltaComponent": {
+                    "frameDelta": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "previousTranslate": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        -0.3445165753364563,
+                        0.0,
+                        0.9387802481651306
+                    ],
+                    "scale": [
+                        1.9449079036712646,
+                        3.135991096496582,
+                        3.887112855911255
+                    ],
+                    "translate": [
+                        -72.5821533203125,
+                        11.073354721069336,
+                        -51.051185607910156
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "AABBCollider": {
+                        "max": [
+                            0.9724538922309875,
+                            0.324538916349411,
+                            1.9435561895370483
+                        ],
+                        "min": [
+                            -0.9724538922309875,
+                            -0.324538916349411,
+                            -1.9435561895370483
+                        ]
+                    },
+                    "ColliderUpdateTag": null,
+                    "CollisionLayerComponent": {
+                        "layer": "Terrain"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kNormal",
+                        "castShadow": true,
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "drawOutline": false,
+                        "edgeColor": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "noise0",
+                        "receiveShadow": true,
+                        "renderMode": "kDefault",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "resources/game/ClockworksDisease/Model/gimmick/movingBlock.obj"
+                    },
+                    "PlatformDeltaComponent": {
+                        "frameDelta": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "previousTranslate": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.944907784461975,
+                            0.649077832698822,
+                            3.8871123790740967
+                        ],
+                        "translate": [
+                            -82.14740753173828,
+                            15.939661026000977,
+                            -2.9765894412994385
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\box.json",
+            "prefabOverrides": [
+                {
+                    "op": "remove",
+                    "path": "/components/AABBCollider"
+                },
+                {
+                    "op": "remove",
+                    "path": "/components/MaterialComponent"
+                },
+                {
+                    "op": "remove",
+                    "path": "/components/MeshComponent"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/rotation",
+                    "value": [
+                        0.0,
+                        -0.3445165753364563,
+                        0.0,
+                        0.9387802481651306
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/scale",
+                    "value": [
+                        1.9449079036712646,
+                        3.135991096496582,
+                        3.887112855911255
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        -72.5821533203125,
+                        11.073354721069336,
+                        -51.051185607910156
+                    ]
+                },
+                {
+                    "op": "add",
+                    "path": "/components/GimmickGraphComponent",
+                    "value": {
+                        "graphPath": "resources/game/ClockworksDisease/GimmickGraph/FlowerDimension/Totem.json"
+                    }
+                },
+                {
+                    "op": "add",
+                    "path": "/components/OBBCollider",
+                    "value": {
+                        "extents": [
+                            1.9449079036712646,
+                            3.135991096496582,
+                            3.887112855911255
+                        ]
+                    }
+                },
+                {
+                    "op": "add",
+                    "path": "/components/PistolTargetTag",
+                    "value": null
+                }
+            ]
+        },
         "box_2": {
             "components": {
                 "ColliderUpdateTag": null,
@@ -29086,6 +32765,120 @@
                         0.0,
                         0.0,
                         0.0
+                    ]
+                }
+            }
+        },
+        "monster": {
+            "components": {
+                "AnimatorComponent": {
+                    "animationEvents": [],
+                    "animationSpeedMagnification": 1.0,
+                    "blendDuration": 0.20000000298023224,
+                    "currentAnimation": 0,
+                    "drawSkeleton": false,
+                    "enableSkinning": true,
+                    "loop": true
+                },
+                "DialogueComponent": {
+                    "defaultProfileId": "",
+                    "enabled": true,
+                    "firstDialogueId": "",
+                    "fontName": "resources/engine/fonts/ISE-FONT4/Isemin.otf",
+                    "interactDistance": 3.0,
+                    "interactable": true,
+                    "lines": [
+                        {
+                            "profileId": "profile_1",
+                            "text": "ガァ（ここ　なにか　いれたい）"
+                        }
+                    ],
+                    "portraitFrameCount": 4,
+                    "portraitTexture": "resources/game/ClockworksDisease/Texture/Portrait/Leimar.png",
+                    "profiles": [
+                        {
+                            "fontName": "resources/engine/fonts/ISE-FONT4/Isemin.otf",
+                            "id": "profile_1",
+                            "portraitFrameCount": 4,
+                            "portraitTexture": "resources/game/ClockworksDisease/Texture/Portrait/Leimar.png",
+                            "showPortrait": false,
+                            "textScale": 1.0,
+                            "voiceFiles": [],
+                            "voiceVolume": 0.3499999940395355
+                        }
+                    ],
+                    "voiceFiles": [],
+                    "voiceVolume": 0.3499999940395355
+                },
+                "EditTag": {
+                    "name": "monster",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kNormal",
+                    "castShadow": true,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kDefault",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/npc/Monster/monster.gltf"
+                },
+                "SphereCollider": {
+                    "localCenter": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "radius": 1.2000000476837158
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        1.0615754035825375e-06,
+                        0.9829980731010437,
+                        1.0615754035825375e-06,
+                        -0.18361587822437286
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        -70.87283325195313,
+                        11.136959075927734,
+                        -46.06560516357422
                     ]
                 }
             }

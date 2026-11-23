@@ -4,6 +4,12 @@
 #include "application/ClockworksDisease/Component/Player/PlayerMoveTags.h"
 #include "application/ClockworksDisease/System/Game/CollisionEvents.h"
 #include "application/ClockworksDisease/System/Game/CollisionLayer.h"
+#include "engine/Functions/ECS/Gameplay/GameplayCatalog.h"
+
+struct PistolTargetTag {};
+
+REFLECT_STRUCT_BEGIN(PistolTargetTag, "ApplicationTag")
+REFLECT_STRUCT_END(PistolTargetTag)
 
 namespace {
 constexpr float kShotRange = 30.0f;
@@ -58,7 +64,7 @@ std::optional<No::Matrix4x4> GetPistolLocalPose(No::Registry& registry, No::Enti
 }
 
 std::optional<float> FindObstruction(No::Registry& registry, const No::Vector3& origin,
-	const No::Vector3& direction, float maxDistance) {
+	const No::Vector3& direction, float maxDistance, bool traceTargetsSeparately = false) {
 	const auto terrain = No::SweepCapsuleTerrain(registry, {origin, origin, kProjectileRadius}, direction * maxDistance);
 	std::optional<float> distance;
 	if (terrain.hit) distance = terrain.fraction * maxDistance;
@@ -66,6 +72,7 @@ std::optional<float> FindObstruction(No::Registry& registry, const No::Vector3& 
 	for (auto entity : registry.View<CollisionLayerComponent, No::TransformComponent>()) {
 		const auto* layer = registry.GetComponent<CollisionLayerComponent>(entity);
 		if (!(layer->layer & CollisionLayerComponent::Terrain)) continue;
+		if (traceTargetsSeparately && registry.Has<PistolTargetTag>(entity)) continue;
 		const auto* body = registry.GetComponent<No::CollisionBody>(entity);
 		if (body && body->type == NoEngine::Component::BodyType::Through) continue;
 		const auto* transform = registry.GetComponent<No::TransformComponent>(entity);
@@ -85,15 +92,18 @@ std::optional<float> FindObstruction(No::Registry& registry, const No::Vector3& 
 	return distance;
 }
 
+enum class ProjectileHitKind { Obstruction, Enemy, Target };
+
 struct ProjectileContact {
 	float distance;
-	No::Entity enemy = No::INVALID_ENTITY;
+	ProjectileHitKind kind = ProjectileHitKind::Obstruction;
+	No::Entity entity = No::INVALID_ENTITY;
 };
 
 std::optional<ProjectileContact> TraceProjectile(No::Registry& registry, const No::Vector3& origin,
 	const No::Vector3& direction, float distance) {
 	std::optional<ProjectileContact> closest;
-	if (const auto wall = FindObstruction(registry, origin, direction, distance)) {
+	if (const auto wall = FindObstruction(registry, origin, direction, distance, true)) {
 		closest = ProjectileContact{*wall};
 	}
 	for (auto enemy : registry.View<CollisionLayerComponent, No::TransformComponent, No::CapsuleCollider>()) {
@@ -116,7 +126,26 @@ std::optional<ProjectileContact> TraceProjectile(No::Registry& registry, const N
 			if (intersects(middle)) upper = middle;
 			else lower = middle;
 		}
-		if (!closest || upper < closest->distance) closest = ProjectileContact{upper, enemy};
+		if (!closest || upper < closest->distance) closest = ProjectileContact{upper, ProjectileHitKind::Enemy, enemy};
+	}
+	for (auto target : registry.View<PistolTargetTag, No::TransformComponent>()) {
+		const auto* transform = registry.GetComponent<No::TransformComponent>(target);
+		const auto checkBox = [&](const NoEngine::OBBWorld& box) {
+			const float limit = closest ? closest->distance : distance;
+			const auto hit = NoEngine::Math::SweepCapsuleBox({origin, origin, kProjectileRadius}, direction * limit, box);
+			if (!hit.hit) return;
+			const float hitDistance = hit.fraction * limit;
+			if (!closest || hitDistance < closest->distance) {
+				closest = ProjectileContact{hitDistance, ProjectileHitKind::Target, target};
+			}
+		};
+		if (const auto* aabb = registry.GetComponent<No::AABBCollider>(target)) {
+			const auto box = NoEngine::GetWorldAABB(transform, aabb, registry);
+			checkBox({(box.min + box.max) * 0.5f, No::Quaternion::IDENTITY, (box.max - box.min) * 0.5f});
+		}
+		if (const auto* obb = registry.GetComponent<No::OBBCollider>(target)) {
+			checkBox(NoEngine::GetWorldOBB(transform, obb, registry));
+		}
 	}
 	return closest;
 }
@@ -149,8 +178,10 @@ void UpdateProjectiles(No::Registry& registry, float deltaTime) {
 		auto* transform = registry.GetComponent<No::TransformComponent>(entity);
 		const float step = std::min(kProjectileSpeed * deltaTime, projectile->remainingDistance);
 		const auto hit = TraceProjectile(registry, transform->translate, projectile->direction, step);
-		if (hit && hit->enemy != No::INVALID_ENTITY) {
-			registry.EmitEvent(PistolProjectileHitEvent{projectile->player, hit->enemy, projectile->direction});
+		if (hit && hit->kind == ProjectileHitKind::Enemy) {
+			registry.EmitEvent(PistolProjectileHitEvent{projectile->player, hit->entity, projectile->direction});
+		} else if (hit && hit->kind == ProjectileHitKind::Target) {
+			NoEngine::Gameplay::EmitGameplayEvent(registry, hit->entity, PlayerGameplayId::PistolHit, projectile->player);
 		}
 		transform->translate += projectile->direction * (hit ? hit->distance : step);
 		projectile->remainingDistance -= step;

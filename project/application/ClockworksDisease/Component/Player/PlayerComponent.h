@@ -7,6 +7,7 @@ struct PlayerControlLockTag {};
 namespace PlayerGameplayId {
 inline constexpr char Lock[] = "game.player.lock";
 inline constexpr char Unlock[] = "game.player.unlock";
+inline constexpr char PistolHit[] = "game.player.pistolHit";
 }
 
 void RegisterPlayerGameplay();
