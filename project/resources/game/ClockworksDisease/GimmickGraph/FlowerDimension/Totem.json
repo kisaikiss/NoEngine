@@ -48,8 +48,8 @@
       "id": "event-1",
       "kind": "event",
       "position": [
-        -823.0,
-        237.0
+        -1047.0,
+        189.0
       ],
       "properties": {},
       "typeId": "game.player.pistolHit"
@@ -119,8 +119,8 @@
       "id": "action-12",
       "kind": "action",
       "position": [
-        -683.0,
-        339.0
+        -779.0,
+        179.0
       ],
       "properties": {
         "soundName": "resources/game/ClockworksDisease/Sounds/Effect/soloveGimmick.mp3",

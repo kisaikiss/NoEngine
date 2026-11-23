@@ -62401,6 +62401,7 @@
         "SavePointSystem",
         "WarpBlockSystem",
         "PlayerLevelUpSystem",
+        "DebugSkillPointGrantSystem",
         "LevelUISystem",
         "PlayerAbilityDebugSystem",
         "LevelUpTextSystem",

@@ -11120,6 +11120,7 @@
         "SavePointSystem",
         "WarpBlockSystem",
         "PlayerLevelUpSystem",
+        "DebugSkillPointGrantSystem",
         "LevelUISystem",
         "DialogueInteractSystem",
         "DialogueAutoTriggerSystem",
