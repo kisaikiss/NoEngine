@@ -3,6 +3,8 @@
 #include "StageCatalog.h"
 
 namespace ProgressSession {
+enum class IntroKind { Camera, StageTitle };
+
 struct StageTotal {
 	uint32_t collected = 0;
 	uint32_t total = 0;
@@ -24,5 +26,9 @@ void RecordDeath(const StageCatalog::Stage& stage);
 StageTotal GetTotal(const StageCatalog::Stage& stage);
 bool HasCompletedDialogue(const std::string& id);
 void CompleteDialogue(const std::string& id);
+bool HasCompletedIntro(IntroKind kind, const std::string& id);
+void CompleteIntro(IntroKind kind, const std::string& id);
+void RecordWarpConnection(const std::string& fromScene, const std::string& toScene, SavedWarpConnection connection);
+const SavedWarpConnection* FindWarpConnection(const std::string& fromScene, const std::string& toScene);
 SaveData CaptureForSave(SaveResumePoint resume);
 }

@@ -11,6 +11,10 @@ const SavedStageProgress* FindProgress(const StageCatalog::Stage& stage) {
 	const auto found = sProgress.stages.find(stage.id);
 	return found == sProgress.stages.end() ? nullptr : &found->second;
 }
+
+std::string IntroKey(IntroKind kind, const std::string& id) {
+	return (kind == IntroKind::Camera ? "camera/" : "stage-title/") + id;
+}
 }
 
 void Reset() { sProgress = {}; }
@@ -65,6 +69,25 @@ StageTotal GetTotal(const StageCatalog::Stage& stage) {
 
 bool HasCompletedDialogue(const std::string& id) { return sProgress.completedDialogueIds.contains(id); }
 void CompleteDialogue(const std::string& id) { if (!id.empty()) sProgress.completedDialogueIds.insert(id); }
+
+bool HasCompletedIntro(IntroKind kind, const std::string& id) {
+	return !id.empty() && sProgress.completedIntroIds.contains(IntroKey(kind, id));
+}
+
+void CompleteIntro(IntroKind kind, const std::string& id) {
+	if (!id.empty()) sProgress.completedIntroIds.insert(IntroKey(kind, id));
+}
+
+void RecordWarpConnection(const std::string& fromScene, const std::string& toScene, SavedWarpConnection connection) {
+	sProgress.warpConnections[fromScene][toScene] = std::move(connection);
+}
+
+const SavedWarpConnection* FindWarpConnection(const std::string& fromScene, const std::string& toScene) {
+	const auto from = sProgress.warpConnections.find(fromScene);
+	if (from == sProgress.warpConnections.end()) return nullptr;
+	const auto to = from->second.find(toScene);
+	return to == from->second.end() ? nullptr : &to->second;
+}
 
 SaveData CaptureForSave(SaveResumePoint resume) {
 	auto data = sProgress;

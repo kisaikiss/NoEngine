@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "SaveRepository.h"
 #include "externals/nlohmann/json.hpp"
+#include <algorithm>
 
 namespace SaveRepository {
 namespace {
@@ -35,6 +36,23 @@ SaveData Decode(const Json& root) {
 		throw std::runtime_error("Invalid save level or resume point");
 	}
 	data.completedDialogueIds = root.value("completedDialogueIds", std::set<std::string>{});
+	data.completedIntroIds = root.value("completedIntroIds", std::set<std::string>{});
+	const auto warpConnections = root.value("warpConnections", Json::object());
+	if (!warpConnections.is_object()) throw std::runtime_error("Invalid warp connections");
+	for (const auto& [fromScene, destinations] : warpConnections.items()) {
+		if (fromScene.empty() || !destinations.is_object()) throw std::runtime_error("Invalid warp source");
+		for (const auto& [toScene, entry] : destinations.items()) {
+			const auto& position = entry.at("returnPosition");
+			if (toScene.empty() || toScene == fromScene || !position.is_array() || position.size() != 3) {
+				throw std::runtime_error("Invalid warp destination or position");
+			}
+			SavedWarpConnection connection{entry.at("blockId").get<std::string>(), position.get<std::array<float, 3>>()};
+			if (connection.blockId.empty() || !std::ranges::all_of(connection.returnPosition, [](float axis) { return std::isfinite(axis); })) {
+				throw std::runtime_error("Invalid warp block or position");
+			}
+			data.warpConnections[fromScene].emplace(toScene, std::move(connection));
+		}
+	}
 	for (const auto& [id, entry] : stages.items()) {
 		SavedStageProgress stage;
 		stage.collectedItemIds = entry.value("collectedItemIds", std::set<std::string>{});
@@ -56,11 +74,19 @@ Json Encode(const SaveData& data) {
 		stages[id] = {{"collectedItemIds", stage.collectedItemIds}, {"playSeconds", stage.playSeconds},
 			{"deathCount", stage.deathCount}, {"reached", stage.reached}};
 	}
+	Json warpConnections = Json::object();
+	for (const auto& [fromScene, destinations] : data.warpConnections) {
+		for (const auto& [toScene, connection] : destinations) {
+			warpConnections[fromScene][toScene] = {{"blockId", connection.blockId}, {"returnPosition", connection.returnPosition}};
+		}
+	}
 	return {
 		{"schemaVersion", SaveData::kSchemaVersion},
 		{"player", {{"level", player.level}, {"experience", player.experience}, {"skillPoints", player.skillPoints},
 			{"purchasedSkillIds", player.purchasedSkillIds}}},
 		{"stages", std::move(stages)}, {"completedDialogueIds", data.completedDialogueIds},
+		{"completedIntroIds", data.completedIntroIds},
+		{"warpConnections", std::move(warpConnections)},
 		{"resume", {{"stageId", resume.stageId}, {"sceneName", resume.sceneName}, {"checkpointId", resume.checkpointId}}}
 	};
 }

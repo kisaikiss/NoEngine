@@ -370,9 +370,9 @@
                 },
                 "DebugCameraComponent": {
                     "center": [
-                        48.02729415893555,
-                        7.685365676879883,
-                        44.241920471191406
+                        -4.84576416015625,
+                        19.535186767578125,
+                        24.82973861694336
                     ],
                     "distance": 24.76100730895996,
                     "drawCenter": false,
@@ -387,10 +387,10 @@
                 "TransformComponent": {
                     "parent": null,
                     "rotation": [
-                        0.09740583598613739,
-                        0.2137148678302765,
-                        -0.021421333774924278,
-                        0.9717917442321777
+                        0.05121835693717003,
+                        0.8034522533416748,
+                        -0.06986276805400848,
+                        0.5890334248542786
                     ],
                     "scale": [
                         1.0,
@@ -398,9 +398,9 @@
                         1.0
                     ],
                     "translate": [
-                        37.8455810546875,
-                        12.599743843078613,
-                        22.212646484375
+                        -28.105361938476563,
+                        23.808971405029297,
+                        32.16686248779297
                     ]
                 }
             }
@@ -1912,7 +1912,7 @@
                         12.204057693481445
                     ],
                     "translate": [
-                        85.08631896972656,
+                        134.79568481445313,
                         10.19403076171875,
                         0.4276268482208252
                     ]
@@ -4226,6 +4226,80 @@
                 }
             }
         },
+        "subIsland1_2_2": {
+            "components": {
+                "CollisionLayerComponent": {
+                    "layer": "Terrain"
+                },
+                "EditTag": {
+                    "name": "subIsland1_2_2",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kNormal",
+                    "castShadow": true,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kToon",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland1.gltf"
+                },
+                "StageComponent": {
+                    "stageColliderName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland1.gltf"
+                },
+                "TerrainMesh": null,
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        -0.5237997174263,
+                        0.0,
+                        0.8518414497375488
+                    ],
+                    "scale": [
+                        2.6271004676818848,
+                        2.6270999908447266,
+                        2.6271004676818848
+                    ],
+                    "translate": [
+                        67.98999786376953,
+                        11.505181312561035,
+                        3.5980546474456787
+                    ]
+                }
+            }
+        },
         "subIsland2": {
             "components": {
                 "CollisionLayerComponent": {
@@ -4444,6 +4518,80 @@
                         30.654382705688477,
                         7.218556880950928,
                         37.525543212890625
+                    ]
+                }
+            }
+        },
+        "subIsland2_2_3": {
+            "components": {
+                "CollisionLayerComponent": {
+                    "layer": "Terrain"
+                },
+                "EditTag": {
+                    "name": "subIsland2_2_3",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kNormal",
+                    "castShadow": true,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kToon",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                "StageComponent": {
+                    "stageColliderName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                "TerrainMesh": null,
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        -0.3356377184391022,
+                        0.0,
+                        0.9419911503791809
+                    ],
+                    "scale": [
+                        1.340000033378601,
+                        1.340000033378601,
+                        1.340000033378601
+                    ],
+                    "translate": [
+                        59.60439682006836,
+                        7.224305152893066,
+                        4.080453872680664
                     ]
                 }
             }

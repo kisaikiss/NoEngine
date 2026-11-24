@@ -83,6 +83,13 @@ void ItemGetSystem::Update(No::Registry& registry, float deltaTime) {
 	auto events = registry.PollAllEvents<ItemGetEvent>();
 	const auto sceneName = No::GetCurrentSceneName(registry);
 	const auto* stage = StageCatalog::FindByScene(sceneName);
+	bool warpInProgress = false;
+	for (auto warp : registry.View<StageTransitionComponent>()) {
+		if (registry.GetComponent<StageTransitionComponent>(warp)->transitionStarted) {
+			warpInProgress = true;
+			break;
+		}
+	}
 	std::unordered_set<No::Entity> touchedCheckpoints;
 	for (auto event : events) {
 		// ゴールアイテムなら他の処理より先に演出を開始する(即座には遷移しない)
@@ -125,23 +132,22 @@ void ItemGetSystem::Update(No::Registry& registry, float deltaTime) {
 
 		if (registry.HasAll<StageTransitionComponent, No::TransformComponent, No::SphereCollider>(event.item)) {
 			auto* transition = registry.GetComponent<StageTransitionComponent>(event.item);
+			if (warpInProgress || transition->destinationScene.empty() || transition->transitionTime <= 0.f) continue;
+			warpInProgress = true;
+			transition->transitionStarted = true;
 			registry.RemoveComponent<No::SphereCollider>(event.item);
 
-			if (!transition->destinationScene.empty()) {
-				registry.GetComponent<No::MeshComponent>(event.player)->isVisible = false;
-				registry.GetComponent<No::MaterialComponent>(event.player)->castShadow = false;
-				registry.GetComponent<No::VelocityComponent>(event.player)->linear = No::Vector3::ZERO;
-				if (registry.Has<No::ParticleEmitterSphereComponent>(event.player))
-					registry.GetComponent<No::ParticleEmitterSphereComponent>(event.player)->active = false;
-				for (auto e : registry.View<FollowCameraComponent>()) {
-					registry.AddComponent<CameraLockTag>(e);
-				}
-
-
-				transition->scalingTimer = transition->transitionTime;
-				transition->collidePosition = registry.GetComponent<No::TransformComponent>(event.item)->GetWorldPosition(registry);
+			registry.GetComponent<No::MeshComponent>(event.player)->isVisible = false;
+			registry.GetComponent<No::MaterialComponent>(event.player)->castShadow = false;
+			registry.GetComponent<No::VelocityComponent>(event.player)->linear = No::Vector3::ZERO;
+			if (registry.Has<No::ParticleEmitterSphereComponent>(event.player)) {
+				registry.GetComponent<No::ParticleEmitterSphereComponent>(event.player)->active = false;
 			}
-			continue;
+			for (auto e : registry.View<FollowCameraComponent>()) {
+				if (!registry.Has<CameraLockTag>(e)) registry.AddComponent<CameraLockTag>(e);
+			}
+			transition->scalingTimer = transition->transitionTime;
+			transition->collidePosition = registry.GetComponent<No::TransformComponent>(event.item)->GetWorldPosition(registry);
 		}
 	}
 	for (auto entity : registry.View<SavePointComponent>()) {

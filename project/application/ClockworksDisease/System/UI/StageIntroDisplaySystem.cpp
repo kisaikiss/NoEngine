@@ -1,12 +1,20 @@
 #include "stdafx.h"
 #include "StageIntroDisplaySystem.h"
 #include "../../Component/Stage/StageIntroDisplayComponent.h"
+#include "../../Progress/ProgressSession.h"
+#include "../Game/MainStageProgress.h"
 
 void StageIntroDisplaySystem::Update(No::Registry& registry, float deltaTime) {
+	const auto sceneName = No::GetCurrentSceneName(registry);
 	for (auto entity : registry.View<No::TextComponent, StageIntroDisplayComponent>()) {
 		auto* text = registry.GetComponent<No::TextComponent>(entity);
 		auto* display = registry.GetComponent<StageIntroDisplayComponent>(entity);
 		if (!text || !display || !text->isVisible) continue;
+		const auto id = MainStageProgress::PlacementId(registry, entity, sceneName, display->introId);
+		if (ProgressSession::HasCompletedIntro(ProgressSession::IntroKind::StageTitle, id)) {
+			text->isVisible = false;
+			continue;
+		}
 
 		display->elapsed += deltaTime;
 		const float fadeInStart = display->startDelay;
@@ -28,6 +36,7 @@ void StageIntroDisplaySystem::Update(No::Registry& registry, float deltaTime) {
 		} else {
 			alpha = 0.0f;
 			text->isVisible = false;
+			ProgressSession::CompleteIntro(ProgressSession::IntroKind::StageTitle, id);
 		}
 		text->color.a = std::clamp(alpha, 0.0f, 1.0f);
 	}

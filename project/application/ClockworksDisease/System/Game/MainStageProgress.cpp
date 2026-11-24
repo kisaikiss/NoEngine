@@ -10,17 +10,17 @@
 #include "../../Component/UI/UserInterfaceComponent.h"
 #include "../../Progress/ProgressSession.h"
 #include "../../Progress/SaveRepository.h"
+#include "../Camera/CameraIntroSystem.h"
 #include "../Camera/FollowCameraSystem.h"
 #include "../Player/PlayerLevelUpSystem.h"
 #include "engine/Editor/DataDriven/SceneSerializer.h"
 
 namespace MainStageProgress {
 namespace {
-struct SceneSnapshot {
-	nlohmann::json entities;
-	std::optional<No::Vector3> returnPosition;
-	std::string warpName;
-	No::Vector3 warpPosition;
+struct WarpArrival {
+	std::string fromScene;
+	std::string toScene;
+	std::optional<SavedWarpConnection> connection;
 };
 
 struct CheckpointRequest {
@@ -28,11 +28,13 @@ struct CheckpointRequest {
 	No::Entity checkpoint;
 };
 
-std::unordered_map<std::string, SceneSnapshot> sSceneSnapshots;
+std::unordered_map<std::string, nlohmann::json> sSceneSnapshots;
+std::optional<WarpArrival> sPendingWarpArrival;
 std::optional<CheckpointRequest> sCheckpointRequest;
 No::Entity sDepartingWarp = No::INVALID_ENTITY;
 std::optional<std::pair<float, float>> sStamina;
 REGISTER_PLAY_MODE_STATIC(sSceneSnapshots);
+REGISTER_PLAY_MODE_STATIC(sPendingWarpArrival);
 REGISTER_PLAY_MODE_STATIC(sCheckpointRequest);
 REGISTER_PLAY_MODE_STATIC(sDepartingWarp);
 REGISTER_PLAY_MODE_STATIC(sStamina);
@@ -75,25 +77,37 @@ void ApplyPlayer(No::Registry& registry, No::Entity entity) {
 	}
 }
 
-void SkipCameraIntro(No::Registry& registry) {
+void ReleaseWarpCameraLocks(No::Registry& registry) {
 	for (auto camera : registry.View<FollowCameraComponent>()) {
-		if (registry.Has<CameraLockTag>(camera)) registry.RemoveComponent<CameraLockTag>(camera);
-		if (auto* intro = registry.GetComponent<CameraIntroComponent>(camera)) {
-			intro->phase = CameraIntroComponent::Phase::kDone;
-			if (auto* routine = registry.GetComponent<No::TransformRoutineComponent>(camera)) routine->playing = false;
+		const auto* intro = registry.GetComponent<CameraIntroComponent>(camera);
+		if ((!intro || intro->phase == CameraIntroComponent::Phase::kDone) && registry.Has<CameraLockTag>(camera)) {
+			registry.RemoveComponent<CameraLockTag>(camera);
 		}
 	}
 }
 
 void CaptureScene(No::Registry& registry, const std::string& sceneName, No::Entity warp) {
-	SceneSnapshot snapshot;
-	snapshot.entities = NoEngine::Editor::SaveScene(registry);
+	auto snapshot = NoEngine::Editor::SaveScene(registry);
+	// 途中で退出したカメラ演出は、再訪時にシーンの元の状態から始める。
+	for (auto camera : registry.View<CameraIntroComponent, No::EditTag>()) {
+		const auto* intro = registry.GetComponent<CameraIntroComponent>(camera);
+		if (intro->phase != CameraIntroComponent::Phase::kDone) {
+			snapshot["entities"].erase(registry.GetComponent<No::EditTag>(camera)->name);
+		}
+	}
 	const auto* transition = registry.GetComponent<StageTransitionComponent>(warp);
-	const auto* tag = registry.GetComponent<No::EditTag>(warp);
-	if (transition && tag) {
-		snapshot.returnPosition = transition->returnPosition;
-		snapshot.warpName = tag->name;
-		snapshot.warpPosition = transition->collidePosition;
+	if (transition && !transition->destinationScene.empty() && transition->destinationScene != sceneName) {
+		WarpArrival arrival{sceneName, transition->destinationScene, std::nullopt};
+		const auto id = PlacementId(registry, warp, sceneName, transition->persistentId);
+		if (!id.empty()) {
+			const auto& position = transition->returnPosition;
+			arrival.connection = SavedWarpConnection{id, {position.x, position.y, position.z}};
+		}
+		sPendingWarpArrival = std::move(arrival);
+	}
+	if (const auto* tag = registry.GetComponent<No::EditTag>(warp)) {
+		// 使用済みブロックは元のシーン配置で復元し、縮んだ状態や衝突判定の消失を引き継がない。
+		snapshot["entities"].erase(tag->name);
 	}
 	sSceneSnapshots[sceneName] = std::move(snapshot);
 	for (auto entity : registry.View<PlayerComponent, LevelComponent>()) {
@@ -102,23 +116,29 @@ void CaptureScene(No::Registry& registry, const std::string& sceneName, No::Enti
 	}
 }
 
-std::optional<No::Vector3> RestoreScene(No::Registry& registry, const std::string& sceneName) {
+bool RestoreScene(No::Registry& registry, const std::string& sceneName) {
 	const auto found = sSceneSnapshots.find(sceneName);
-	if (found == sSceneSnapshots.end()) return std::nullopt;
-
-	const auto& snapshot = found->second;
-	NoEngine::Editor::LoadScene(registry, snapshot.entities, true);
-	const auto warp = NoEngine::Editor::FindEntityByName(registry, snapshot.warpName);
-	if (auto* transform = registry.GetComponent<No::TransformComponent>(warp)) {
-		transform->scale = No::Vector3::UNIT_SCALE;
-		transform->SetWorldPosition(registry, snapshot.warpPosition);
-		if (!registry.Has<No::SphereCollider>(warp)) registry.AddComponent<No::SphereCollider>(warp);
-	}
+	if (found == sSceneSnapshots.end()) return false;
+	NoEngine::Editor::LoadScene(registry, found->second, true);
 
 	for (auto entity : registry.View<No::SpriteComponent, LevelUpTextComponent>()) {
 		registry.GetComponent<No::SpriteComponent>(entity)->isVisible = false;
 	}
-	return snapshot.returnPosition;
+	return true;
+}
+
+std::optional<No::Vector3> FindWarpReturn(No::Registry& registry, const std::string& sceneName, const std::string& fromScene) {
+	// 到着元へ向かう経路の記録を引き、別の部屋へ使ったブロックと区別する。
+	const auto* connection = ProgressSession::FindWarpConnection(sceneName, fromScene);
+	if (!connection) return std::nullopt;
+	for (auto warp : registry.View<StageTransitionComponent, No::TransformComponent, No::SphereCollider>()) {
+		const auto* transition = registry.GetComponent<StageTransitionComponent>(warp);
+		if (transition->destinationScene != fromScene ||
+			PlacementId(registry, warp, sceneName, transition->persistentId) != connection->blockId) continue;
+		const auto& position = connection->returnPosition;
+		return No::Vector3{position[0], position[1], position[2]};
+	}
+	return std::nullopt;
 }
 
 std::optional<No::Vector3> FindCheckpoint(No::Registry& registry, const SaveResumePoint& resume) {
@@ -168,6 +188,7 @@ bool HasReachedStage(const std::string& id) {
 
 void Reset() {
 	sSceneSnapshots.clear();
+	sPendingWarpArrival.reset();
 	sCheckpointRequest.reset();
 	sDepartingWarp = No::INVALID_ENTITY;
 	sStamina.reset();
@@ -218,7 +239,21 @@ void CaptureIfQueued(No::Registry& registry) {
 void RestoreCurrentScene(No::Registry& registry) {
 	const auto sceneName = No::GetCurrentSceneName(registry);
 	const auto* stage = StageCatalog::FindByScene(sceneName);
-	const auto positionAfterWarp = RestoreScene(registry, sceneName);
+	auto arrival = std::exchange(sPendingWarpArrival, std::nullopt);
+	const bool arrivedByWarp = arrival && arrival->toScene == sceneName;
+	if (arrivedByWarp && arrival->connection) {
+		ProgressSession::RecordWarpConnection(arrival->fromScene, sceneName, std::move(*arrival->connection));
+	}
+	std::optional<No::Vector3> defaultSpawn;
+	if (arrivedByWarp && sSceneSnapshots.contains(sceneName)) {
+		for (auto player : registry.View<PlayerComponent, No::TransformComponent>()) {
+			defaultSpawn = registry.GetComponent<No::TransformComponent>(player)->GetWorldPosition(registry);
+			break;
+		}
+	}
+	const bool restoredScene = RestoreScene(registry, sceneName);
+	auto positionAfterWarp = arrivedByWarp ? FindWarpReturn(registry, sceneName, arrival->fromScene) : std::nullopt;
+	if (!positionAfterWarp) positionAfterWarp = defaultSpawn;
 	const auto resume = ProgressSession::TakeResumePoint(sceneName);
 	const auto positionAfterLoad = resume && !resume->checkpointId.empty() ? FindCheckpoint(registry, *resume) : std::nullopt;
 	if (stage) {
@@ -232,7 +267,10 @@ void RestoreCurrentScene(No::Registry& registry) {
 		registry.FlushDestroy();
 	}
 
-	if (resume || positionAfterWarp) SkipCameraIntro(registry);
+	CameraIntroSystem::PrepareSceneEntry(registry, sceneName);
+	if (resume || restoredScene) ReleaseWarpCameraLocks(registry);
+	auto activeIntros = registry.View<CameraIntroComponent, CameraLockTag>();
+	const bool hasActiveIntro = activeIntros.begin() != activeIntros.end();
 	for (auto entity : registry.View<PlayerComponent, LevelComponent, No::TransformComponent>()) {
 		ApplyPlayer(registry, entity);
 		auto* transform = registry.GetComponent<No::TransformComponent>(entity);
@@ -240,9 +278,12 @@ void RestoreCurrentScene(No::Registry& registry) {
 			const auto position = positionAfterLoad.value_or(transform->GetWorldPosition(registry));
 			transform->SetWorldPosition(registry, position);
 			registry.GetComponent<PlayerComponent>(entity)->respawnPoint = position;
-			SnapFollowCamera(registry, position);
+			if (!hasActiveIntro) SnapFollowCamera(registry, position);
 		} else if (positionAfterWarp) {
 			transform->SetWorldPosition(registry, *positionAfterWarp);
+			if (!hasActiveIntro) SnapFollowCamera(registry, *positionAfterWarp);
+		}
+		if (restoredScene) {
 			if (auto* mesh = registry.GetComponent<No::MeshComponent>(entity)) mesh->isVisible = true;
 			if (auto* material = registry.GetComponent<No::MaterialComponent>(entity)) material->castShadow = true;
 		}

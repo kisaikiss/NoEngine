@@ -7,7 +7,9 @@ struct StageTransitionComponent {
 	std::string destinationScene = "GameScene";
 	float transitionTime = 1.0f;
 	No::Vector3 returnPosition = No::Vector3::ZERO;
+	std::string persistentId; // 空欄の場合はシーン名とエンティティ名から識別する。
 
+	bool transitionStarted = false;
 	float scalingTimer = 0.0f;
 	No::Vector3 collidePosition = No::Vector3::ZERO;
 };
