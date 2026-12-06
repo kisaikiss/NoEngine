@@ -1,0 +1,60 @@
+{
+    "components": {
+        "ActiveCameraTag": null,
+        "CameraComponent": {
+            "fov": 0.44999998807907104
+        },
+        "EditTag": {
+            "name": "MainCamera",
+            "parent": null
+        },
+        "FollowCameraComponent": {
+            "autoFollowDeadzoneAngle": 0.15000000596046448,
+            "autoFollowDelay": 1.0,
+            "autoFollowEnabled": true,
+            "collisionMargin": 0.30000001192092896,
+            "collisionRadius": 0.949999988079071,
+            "collisionStartOffset": 5.0,
+            "currentDistance": 15.0,
+            "distance": 15.0,
+            "heightFallFollowSpeed": 12.0,
+            "heightRiseCatchUpThreshold": 4.0,
+            "heightRiseFollowSpeed": 2.0,
+            "lookUpCameraClearance": 1.25,
+            "maxAutoFollowAngularSpeed": 0.6000000238418579,
+            "maxDistance": 15.0,
+            "maxFov": 0.8500000238418579,
+            "maxPhi": 1.5707963705062866,
+            "minDistance": 2.0,
+            "minFov": 0.6499999761581421,
+            "minPhi": 0.6283185482025146,
+            "moveSpeed": 20.0,
+            "phi": 0.800000011920929,
+            "playerPosOffset": 2.0,
+            "playerViewSpeed": 20.0,
+            "rotationSpeed": 2.0,
+            "terrainAvoidanceAngularSpeed": 2.5,
+            "terrainAvoidanceStartRatio": 0.8500000238418579,
+            "theta": 0.5
+        },
+        "TransformComponent": {
+            "parent": null,
+            "rotation": [
+                0.08825039118528366,
+                0.7062349915504456,
+                -0.08945348113775253,
+                0.6967366933822632
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "translate": [
+                18.138240814208984,
+                13.644933700561523,
+                76.79139709472656
+            ]
+        }
+    }
+}

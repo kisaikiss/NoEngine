@@ -52,7 +52,7 @@ bool CapturePlayer(No::Registry& registry, No::Entity entity) {
 		progress.purchasedSkillIds = skills->purchasedSkillIds;
 	}
 	ProgressSession::SetPlayer(std::move(progress));
-	sStamina = std::pair{player->maxStamina, player->stamina};
+	sStamina = std::pair{ player->maxStamina, player->stamina };
 	return true;
 }
 
@@ -97,11 +97,11 @@ void CaptureScene(No::Registry& registry, const std::string& sceneName, No::Enti
 	}
 	const auto* transition = registry.GetComponent<StageTransitionComponent>(warp);
 	if (transition && !transition->destinationScene.empty() && transition->destinationScene != sceneName) {
-		WarpArrival arrival{sceneName, transition->destinationScene, std::nullopt};
+		WarpArrival arrival{ sceneName, transition->destinationScene, std::nullopt };
 		const auto id = PlacementId(registry, warp, sceneName, transition->persistentId);
 		if (!id.empty()) {
 			const auto& position = transition->returnPosition;
-			arrival.connection = SavedWarpConnection{id, {position.x, position.y, position.z}};
+			arrival.connection = SavedWarpConnection{ id,{ position.x, position.y, position.z } };
 		}
 		sPendingWarpArrival = std::move(arrival);
 	}
@@ -136,7 +136,7 @@ std::optional<No::Vector3> FindWarpReturn(No::Registry& registry, const std::str
 		if (transition->destinationScene != fromScene ||
 			PlacementId(registry, warp, sceneName, transition->persistentId) != connection->blockId) continue;
 		const auto& position = connection->returnPosition;
-		return No::Vector3{position[0], position[1], position[2]};
+		return No::Vector3{ position[0], position[1], position[2] };
 	}
 	return std::nullopt;
 }
@@ -154,20 +154,27 @@ std::optional<No::Vector3> FindCheckpoint(No::Registry& registry, const SaveResu
 void SaveAtCheckpoint(No::Registry& registry, const std::string& sceneName, const CheckpointRequest& request) {
 	auto* checkpoint = registry.GetComponent<SavePointComponent>(request.checkpoint);
 	const auto* stage = StageCatalog::FindByScene(sceneName);
-	if (!checkpoint || !stage || !CapturePlayer(registry, request.player)) return;
+
+	if (!checkpoint) return;
+	checkpoint->rotateTimer = checkpoint->rotateTime;
+	if (auto* animator = registry.GetComponent<No::AnimatorComponent>(request.checkpoint)) {
+		animator->animationSpeedMagnification = 20.0f;
+	}
+	if (auto* material = registry.GetComponent<No::MaterialComponent>(request.checkpoint)) {
+		material->color = No::Color::YELLOW * checkpoint->colorMagnification;
+	}
+
+	if (!stage || !CapturePlayer(registry, request.player))return;
 
 	bool saved = false;
 	try {
 		const auto id = PlacementId(registry, request.checkpoint, sceneName, checkpoint->persistentId);
 		if (id.empty()) throw std::runtime_error("Checkpoint has no persistent ID");
-		SaveRepository::Write(SaveRepository::SlotPath(), ProgressSession::CaptureForSave({stage->id, sceneName, id}));
+		SaveRepository::Write(SaveRepository::SlotPath(), ProgressSession::CaptureForSave({ stage->id, sceneName, id }));
 		saved = true;
-	} catch (const std::exception& error) {
-		LogWarning(std::string("Save failed: ") + error.what());
 	}
-	checkpoint->rotateTimer = checkpoint->rotateTime;
-	if (auto* animator = registry.GetComponent<No::AnimatorComponent>(request.checkpoint)) {
-		animator->animationSpeedMagnification = 20.0f;
+	catch (const std::exception& error) {
+		LogWarning(std::string("Save failed: ") + error.what());
 	}
 	if (auto* material = registry.GetComponent<No::MaterialComponent>(request.checkpoint)) {
 		material->color = (saved ? No::Color::YELLOW : No::Color::RED) * checkpoint->colorMagnification;
@@ -208,7 +215,8 @@ std::optional<SaveData> ReadSave() {
 			resume.checkpointId.clear();
 		}
 		return saved;
-	} catch (const std::exception& error) {
+	}
+	catch (const std::exception& error) {
 		LogWarning(std::string("Load failed: ") + error.what());
 		return std::nullopt;
 	}
@@ -224,7 +232,7 @@ std::string StartFromSave(SaveData data) {
 void QueueCapture(No::Entity warp) { sDepartingWarp = warp; }
 
 void QueueSave(No::Entity player, No::Entity checkpoint) {
-	if (!sCheckpointRequest) sCheckpointRequest = CheckpointRequest{player, checkpoint};
+	if (!sCheckpointRequest) sCheckpointRequest = CheckpointRequest{ player, checkpoint };
 }
 
 void CaptureIfQueued(No::Registry& registry) {

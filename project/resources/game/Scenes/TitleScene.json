@@ -1,5 +1,18 @@
 {
     "entities": {
+        "BGM": {
+            "components": {
+                "BgmComponent": {
+                    "filePath": "resources/game/ClockworksDisease/Sounds/BGM/title.mp3",
+                    "loop": true,
+                    "volume": 0.5
+                },
+                "EditTag": {
+                    "name": "BGM",
+                    "parent": null
+                }
+            }
+        },
         "Continue": {
             "components": {
                 "EditTag": {
@@ -12,9 +25,9 @@
                         0.5
                     ],
                     "color": [
-                        0.05,
-                        0.05,
-                        0.05,
+                        0.05000000074505806,
+                        0.05000000074505806,
+                        0.05000000074505806,
                         1.0
                     ],
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
@@ -127,9 +140,9 @@
                         0.5
                     ],
                     "color": [
-                        0.05,
-                        0.05,
-                        0.05,
+                        0.05000000074505806,
+                        0.05000000074505806,
+                        0.05000000074505806,
                         1.0
                     ],
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
@@ -169,9 +182,9 @@
                         0.5
                     ],
                     "color": [
-                        0.05,
-                        0.05,
-                        0.05,
+                        0.05000000074505806,
+                        0.05000000074505806,
+                        0.05000000074505806,
                         1.0
                     ],
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
@@ -246,7 +259,7 @@
                         200.0
                     ],
                     "translate": [
-                        184.32009887695312,
+                        184.32009887695313,
                         -97.0
                     ]
                 }
@@ -378,8 +391,8 @@
                     ]
                 },
                 "TitleCursorComponent": {
-                    "positionDuration": 56.0,
-                    "continueLabel": "Continue"
+                    "continueLabel": "Continue",
+                    "positionDuration": 56.0
                 },
                 "Transform2DComponent": {
                     "parent": "cursorParent",
@@ -462,17 +475,62 @@
                         -0.7280455231666565,
                         -0.2781014144420624
                     ],
-                    "intensity": 0.30000001192092896
+                    "intensity": 0.30000001192092896,
+                    "shadowAngularRadiusDegrees": 0.0,
+                    "shadowSamples": "kOneRay"
                 },
                 "EditTag": {
                     "name": "directionalLight",
                     "parent": null
-                },
-                "PrefabInstanceTag": {
-                    "prefabPath": "resources/game/Prefabs\\directionalLight.json"
                 }
             },
-            "prefabInstance": "resources/game/Prefabs\\directionalLight.json"
+            "prefabBase": {
+                "components": {
+                    "DirectionalLightComponent": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "direction": [
+                            -0.28992825746536255,
+                            -0.6041658520698547,
+                            -0.7422434687614441
+                        ],
+                        "intensity": 1.0,
+                        "shadowAngularRadiusDegrees": 0.0,
+                        "shadowSamples": "kOneRay"
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\directionalLight.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/DirectionalLightComponent/color",
+                    "value": [
+                        0.43772244453430176,
+                        0.43772244453430176,
+                        0.43772244453430176,
+                        1.0
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/DirectionalLightComponent/direction",
+                    "value": [
+                        -0.6265854835510254,
+                        -0.7280455231666565,
+                        -0.2781014144420624
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/DirectionalLightComponent/intensity",
+                    "value": 0.30000001192092896
+                }
+            ]
         },
         "selector": {
             "components": {
@@ -858,6 +916,7 @@
     ],
     "systems": [
         "EditSystem",
+        "BgmSystem",
         "ModelLoadSystem",
         "SpriteLoadSystem",
         "LevelDoorSystem",

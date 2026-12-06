@@ -1071,8 +1071,9 @@
                     "blackOutDuration": 0.5,
                     "fadeInDuration": 0.5,
                     "fadeOutDuration": 0.5,
+                    "introId": "",
                     "phase": "kPlayingRoutine",
-                    "playInEditor": true
+                    "playInEditor": false
                 },
                 "CameraLockTag": null,
                 "EditTag": {
@@ -3478,7 +3479,7 @@
                     "moveSpeed": 11.0,
                     "respawnPoint": [
                         -20.0,
-                        7.0,
+                        7.400000095367432,
                         10.0
                     ],
                     "spinAttackAnimationSpeed": 1.7999999523162842,
@@ -3742,7 +3743,7 @@
                     "path": "/components/PlayerComponent/respawnPoint",
                     "value": [
                         -20.0,
-                        7.0,
+                        7.400000095367432,
                         10.0
                     ]
                 },
@@ -4655,6 +4656,7 @@
                 },
                 "StageTransitionComponent": {
                     "destinationScene": "FlowerDimension",
+                    "persistentId": "",
                     "returnPosition": [
                         47.09550476074219,
                         8.343963623046875,
@@ -4737,6 +4739,7 @@
                     },
                     "StageTransitionComponent": {
                         "destinationScene": "GameScene",
+                        "persistentId": "",
                         "returnPosition": [
                             0.0,
                             0.0,

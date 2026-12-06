@@ -22,7 +22,7 @@
                     "name": "バックフリップ",
                     "cost": 1,
                     "iconTexture": "resources/game/ClockworksDisease/Texture/UI/SkillShop/HighJumpIcon.png",
-                    "previewTexture": "resources/game/ClockworksDisease/Texture/UI/SkillShop/HighJumpPreview.png",
+                    "previewTexture": "resources/game/ClockworksDisease/Texture/UI/SkillShop/HighJumpPreview.gif",
                     "description": "しゃがんだ状態から後方宙返りで高く跳ぶ。\n地上で LT + A / E + Space。スタミナを1消費する。",
                     "ability": "kHighJump"
                 },
@@ -62,7 +62,7 @@
                     "name": "銃を撃つ",
                     "cost": 1,
                     "iconTexture": "resources/game/ClockworksDisease/Texture/UI/XboxSeriesInput/Default/xbox_rb.png",
-                    "previewTexture": "resources/game/ClockworksDisease/Texture/UI/XboxSeriesInput/Default/xbox_button_color_x.png",
+                    "previewTexture": "resources/game/ClockworksDisease/Texture/UI/SkillShop/shootPreview.gif",
                     "description": "地上で RB を押している間、銃を構える。\n構え中に X を押すたび、正面に1発撃つ。",
                     "ability": "kPistol"
                 }

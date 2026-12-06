@@ -1228,6 +1228,7 @@
                     "blackOutDuration": 0.5,
                     "fadeInDuration": 0.5,
                     "fadeOutDuration": 0.5,
+                    "introId": "",
                     "phase": "kPlayingRoutine",
                     "playInEditor": false
                 },
@@ -21420,7 +21421,7 @@
                 },
                 "EditTag": {
                     "name": "PowerItem_52",
-                    "parent": null
+                    "parent": "Items"
                 },
                 "EffectEmitterComponent": {
                     "burstCount": 1,
@@ -21712,7 +21713,7 @@
                 },
                 "EditTag": {
                     "name": "PowerItem_53",
-                    "parent": null
+                    "parent": "Items"
                 },
                 "EffectEmitterComponent": {
                     "burstCount": 1,
@@ -22004,7 +22005,7 @@
                 },
                 "EditTag": {
                     "name": "PowerItem_54",
-                    "parent": null
+                    "parent": "Items"
                 },
                 "EffectEmitterComponent": {
                     "burstCount": 1,
@@ -22296,7 +22297,7 @@
                 },
                 "EditTag": {
                     "name": "PowerItem_55",
-                    "parent": null
+                    "parent": "Items"
                 },
                 "EffectEmitterComponent": {
                     "burstCount": 1,
@@ -22588,7 +22589,7 @@
                 },
                 "EditTag": {
                     "name": "PowerItem_56",
-                    "parent": null
+                    "parent": "Items"
                 },
                 "EffectEmitterComponent": {
                     "burstCount": 1,
@@ -22880,7 +22881,7 @@
                 },
                 "EditTag": {
                     "name": "PowerItem_57",
-                    "parent": null
+                    "parent": "Items"
                 },
                 "EffectEmitterComponent": {
                     "burstCount": 1,
@@ -23172,7 +23173,7 @@
                 },
                 "EditTag": {
                     "name": "PowerItem_58",
-                    "parent": null
+                    "parent": "Items"
                 },
                 "EffectEmitterComponent": {
                     "burstCount": 1,
@@ -23464,7 +23465,7 @@
                 },
                 "EditTag": {
                     "name": "PowerItem_59",
-                    "parent": null
+                    "parent": "Items"
                 },
                 "EffectEmitterComponent": {
                     "burstCount": 1,
@@ -33673,6 +33674,7 @@
                     "fadeInDuration": 0.800000011920929,
                     "fadeOutDuration": 0.699999988079071,
                     "holdDuration": 2.5,
+                    "introId": "",
                     "startDelay": 0.4000000059604645
                 },
                 "TextComponent": {
@@ -33716,6 +33718,7 @@
                         "fadeInDuration": 0.800000011920929,
                         "fadeOutDuration": 0.699999988079071,
                         "holdDuration": 11.199999809265137,
+                        "introId": "",
                         "startDelay": 1.0
                     },
                     "TextComponent": {
@@ -34062,6 +34065,7 @@
                 },
                 "StageTransitionComponent": {
                     "destinationScene": "NucleusDimension",
+                    "persistentId": "",
                     "returnPosition": [
                         24.458276748657227,
                         8.216109275817871,
@@ -34144,6 +34148,7 @@
                     },
                     "StageTransitionComponent": {
                         "destinationScene": "GameScene",
+                        "persistentId": "",
                         "returnPosition": [
                             0.0,
                             0.0,
@@ -34257,6 +34262,7 @@
                 },
                 "StageTransitionComponent": {
                     "destinationScene": "FlowerSub1",
+                    "persistentId": "",
                     "returnPosition": [
                         49.22663116455078,
                         17.89362144470215,
@@ -34339,6 +34345,7 @@
                     },
                     "StageTransitionComponent": {
                         "destinationScene": "GameScene",
+                        "persistentId": "",
                         "returnPosition": [
                             0.0,
                             0.0,
@@ -34452,6 +34459,7 @@
                 },
                 "StageTransitionComponent": {
                     "destinationScene": "FlowerSub2",
+                    "persistentId": "",
                     "returnPosition": [
                         -23.87586784362793,
                         16.5,
@@ -34534,6 +34542,7 @@
                     },
                     "StageTransitionComponent": {
                         "destinationScene": "GameScene",
+                        "persistentId": "",
                         "returnPosition": [
                             0.0,
                             0.0,
