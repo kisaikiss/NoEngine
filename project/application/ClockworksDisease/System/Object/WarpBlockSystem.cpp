@@ -7,7 +7,7 @@ void WarpBlockSystem::Update(No::Registry& registry, float deltaTime) {
 	for (auto e : registry.View<StageTransitionComponent, No::TransformComponent>()) {
 		auto* warpBlock = registry.GetComponent<StageTransitionComponent>(e);
 		if (warpBlock->scalingTimer > 0.0f) {
-			warpBlock->scalingTimer -= deltaTime;
+			warpBlock->scalingTimer = std::max(warpBlock->scalingTimer - deltaTime, 0.f);
 			
 			auto* transform = registry.GetComponent<No::TransformComponent>(e);
 
@@ -21,15 +21,14 @@ void WarpBlockSystem::Update(No::Registry& registry, float deltaTime) {
 
 			if (easingTime >= 1.0f) {
 				if (warpBlock->destinationScene != No::GetCurrentSceneName(registry)) {
-					MainStageProgress::QueueCapture();
-					MainStageProgress::CaptureIfQueued(registry);
+					MainStageProgress::QueueCapture(e);
 				}
 				No::SceneChangeEvent sceneChangeEvent;
 				sceneChangeEvent.nextScene = warpBlock->destinationScene;
 				sceneChangeEvent.transitionType = No::SceneTransitionType::kCircleScale;
 				registry.EmitEvent(sceneChangeEvent);
 				transform->scale = No::Vector3::ZERO;
-				warpBlock->scalingTimer = 0.0f;
+				return;
 			}
 
 		}

@@ -8,5 +8,6 @@ REFLECT_ENUM_FIELD(phase),
 REFLECT_FIELD(fadeOutDuration),
 REFLECT_FIELD(blackOutDuration),
 REFLECT_FIELD(fadeInDuration),
+REFLECT_FIELD(introId),
 REFLECT_FIELD(playInEditor)
 REFLECT_STRUCT_END(CameraIntroComponent)

@@ -12,3 +12,6 @@ REFLECT_STRUCT_END(AirDashTag)
 
 REFLECT_STRUCT_BEGIN(CreateMagicScaffoldTag, "ApplicationTag")
 REFLECT_STRUCT_END(CreateMagicScaffoldTag)
+
+REFLECT_STRUCT_BEGIN(PistolTag, "ApplicationTag")
+REFLECT_STRUCT_END(PistolTag)

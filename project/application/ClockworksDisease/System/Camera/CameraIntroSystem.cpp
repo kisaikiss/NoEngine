@@ -3,45 +3,51 @@
 #include "../../Component/Camera/CameraIntroComponent.h"
 #include "engine/Runtime/GraphicsCore.h"
 #include "../../Component/Player/PlayerComponent.h"
+#include "../../Progress/ProgressSession.h"
+#include "../Game/MainStageProgress.h"
+
+void CameraIntroSystem::PrepareSceneEntry(No::Registry& registry, const std::string& sceneName) {
+	for (auto entity : registry.View<CameraIntroComponent, No::TransformComponent>()) {
+		auto* intro = registry.GetComponent<CameraIntroComponent>(entity);
+		const auto id = MainStageProgress::PlacementId(registry, entity, sceneName, intro->introId);
+		bool skip = ProgressSession::HasCompletedIntro(ProgressSession::IntroKind::Camera, id);
+#ifdef USE_IMGUI
+		skip = skip || !intro->playInEditor;
+#endif
+		if (!skip) continue;
+
+		// 移動システムより先にパスを止め、完了イベントや会話を再発火させない。
+		if (auto* routine = registry.GetComponent<No::TransformRoutineComponent>(entity)) {
+			routine->playing = false;
+			const auto* route = routine->GetActiveRoutine();
+			if (intro->phase != CameraIntroComponent::Phase::kDone && route && !route->keyframes.empty()) {
+				const auto& last = route->keyframes.back();
+				auto* transform = registry.GetComponent<No::TransformComponent>(entity);
+				transform->translate = last.translate;
+				transform->rotation = last.rotation;
+				transform->scale = last.scale;
+			}
+		}
+		if (intro->overlayEntity != No::INVALID_ENTITY) {
+			registry.DestroyEntity(intro->overlayEntity);
+			intro->overlayEntity = No::INVALID_ENTITY;
+		}
+		registry.RemoveComponent<CameraLockTag>(entity);
+		intro->phase = CameraIntroComponent::Phase::kDone;
+	}
+}
 
 void CameraIntroSystem::Update(No::Registry& registry, float deltaTime) {
+	if (!initialized_) {
+		PrepareSceneEntry(registry, No::GetCurrentSceneName(registry));
+		initialized_ = true;
+	}
 	// 注意: Viewの絞り込み条件にCameraLockTagは含めない。
 	// kFadeOut完了時にRemoveComponent<CameraLockTag>するため、
 	// 含めてしまうと次フレーム以降このEntityがViewから外れ、
 	// kFadeIn(暗転復帰)が二度と処理されなくなる。
 	for (auto e : registry.View<CameraIntroComponent, No::TransformComponent>()) {
 		auto* intro = registry.GetComponent<CameraIntroComponent>(e);
-
-#ifdef USE_IMGUI
-		// エディタでPlayして確認するたびに毎回演出を見るのを避けるためのショートカット。
-		// 演出全体をスキップし、カメラを演出終了時の状態(最後のキーフレーム)へ
-		// 直接スナップさせてからFollowCameraSystemへ制御を渡す。
-		if (!intro->playInEditor && intro->phase != CameraIntroComponent::Phase::kDone) {
-			if (auto* routine = registry.GetComponent<No::TransformRoutineComponent>(e)) {
-				// playingをfalseにしておかないと、TransformRoutineSystemが
-				// 以降もカメラのtranslateを上書きし続けFollowCameraSystemと競合する
-				routine->playing = false;
-				const auto* route = routine->GetActiveRoutine();
-				if (route && !route->keyframes.empty()) {
-					if (auto* transform = registry.GetComponent<No::TransformComponent>(e)) {
-						const auto& last = route->keyframes.back();
-						transform->translate = last.translate;
-						transform->rotation = last.rotation;
-						transform->scale = last.scale;
-					}
-				}
-			}
-
-			if (intro->overlayEntity != No::INVALID_ENTITY) {
-				registry.DestroyEntity(intro->overlayEntity);
-				intro->overlayEntity = No::INVALID_ENTITY;
-			}
-
-			registry.RemoveComponent<CameraLockTag>(e);
-			intro->phase = CameraIntroComponent::Phase::kDone;
-			continue;
-		}
-#endif // USE_IMGUI
 
 		switch (intro->phase) {
 		case CameraIntroComponent::Phase::kPlayingRoutine: {
@@ -92,9 +98,11 @@ void CameraIntroSystem::Update(No::Registry& registry, float deltaTime) {
 			SetOverlayAlpha(registry, intro->overlayEntity, 1.0f - t);
 
 			if (t >= 1.0f) {
-				registry.DestroyEntity(intro->overlayEntity);
+				if (intro->overlayEntity != No::INVALID_ENTITY) registry.DestroyEntity(intro->overlayEntity);
 				intro->overlayEntity = No::INVALID_ENTITY;
 				intro->phase = CameraIntroComponent::Phase::kDone;
+				const auto id = MainStageProgress::PlacementId(registry, e, No::GetCurrentSceneName(registry), intro->introId);
+				ProgressSession::CompleteIntro(ProgressSession::IntroKind::Camera, id);
 			}
 			break;
 		}

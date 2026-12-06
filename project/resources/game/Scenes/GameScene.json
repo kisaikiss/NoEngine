@@ -13,7 +13,7 @@
                 "BigPowerItemComponent": {
                     "grantPower": 30
                 },
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/BigPowerItem"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -408,7 +408,7 @@
                 "BigPowerItemComponent": {
                     "grantPower": 30
                 },
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/BigPowerItem_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -803,7 +803,7 @@
                 "BigPowerItemComponent": {
                     "grantPower": 30
                 },
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/BigPowerItem_3"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -1198,7 +1198,7 @@
                 "BigPowerItemComponent": {
                     "grantPower": 30
                 },
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/BigPowerItem_4"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -1593,7 +1593,7 @@
                 "BigPowerItemComponent": {
                     "grantPower": 30
                 },
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/BigPowerItem_5"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -2556,319 +2556,6 @@
                 "TutorialMoverTag": null
             }
         },
-        "Level": {
-            "components": {
-                "EditTag": {
-                    "name": "Level",
-                    "parent": "UI"
-                },
-                "SpriteComponent": {
-                    "anchor": [
-                        0.0,
-                        0.0
-                    ],
-                    "color": [
-                        1.0,
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "fill": 0.0,
-                    "flipX": false,
-                    "flipY": false,
-                    "isVisible": true,
-                    "layer": 1,
-                    "maskTextureName": "",
-                    "nonRenderAngle": 0.0,
-                    "orderInLayer": 0,
-                    "pivot": [
-                        0.5,
-                        0.5
-                    ],
-                    "space": "World",
-                    "textureName": "level",
-                    "useMask": false,
-                    "uv": [
-                        0.0,
-                        0.0,
-                        1.0,
-                        1.0
-                    ]
-                },
-                "Transform2DComponent": {
-                    "parent": null,
-                    "rotation": 0.0,
-                    "scale": [
-                        451.0,
-                        83.0
-                    ],
-                    "translate": [
-                        252.0,
-                        65.4000015258789
-                    ]
-                }
-            },
-            "prefabBase": {
-                "components": {
-                    "SpriteComponent": {
-                        "anchor": [
-                            0.0,
-                            0.0
-                        ],
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "fill": 0.0,
-                        "flipX": false,
-                        "flipY": false,
-                        "isVisible": true,
-                        "layer": 1,
-                        "maskTextureName": "",
-                        "nonRenderAngle": 0.0,
-                        "orderInLayer": 0,
-                        "pivot": [
-                            0.5,
-                            0.5
-                        ],
-                        "space": "World",
-                        "textureName": "level",
-                        "useMask": false,
-                        "uv": [
-                            0.0,
-                            0.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "Transform2DComponent": {
-                        "rotation": 0.0,
-                        "scale": [
-                            451.0,
-                            83.0
-                        ],
-                        "translate": [
-                            252.0,
-                            65.4000015258789
-                        ]
-                    }
-                }
-            },
-            "prefabInstance": "resources/game/Prefabs\\Level.json",
-            "prefabOverrides": []
-        },
-        "LevelGauge": {
-            "components": {
-                "EditTag": {
-                    "name": "LevelGauge",
-                    "parent": "UI"
-                },
-                "LevelGaugeTag": null,
-                "SpriteComponent": {
-                    "anchor": [
-                        0.0,
-                        0.0
-                    ],
-                    "color": [
-                        1.0,
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "fill": 0.0,
-                    "flipX": false,
-                    "flipY": false,
-                    "isVisible": true,
-                    "layer": 0,
-                    "maskTextureName": "levelGaugeMask",
-                    "nonRenderAngle": 0.0,
-                    "orderInLayer": 0,
-                    "pivot": [
-                        0.5,
-                        0.5
-                    ],
-                    "space": "World",
-                    "textureName": "levelGauge",
-                    "useMask": true,
-                    "uv": [
-                        0.0,
-                        0.0,
-                        1.0,
-                        1.0
-                    ]
-                },
-                "Transform2DComponent": {
-                    "parent": null,
-                    "rotation": 0.0,
-                    "scale": [
-                        451.0,
-                        83.0
-                    ],
-                    "translate": [
-                        252.0,
-                        65.4000015258789
-                    ]
-                }
-            },
-            "prefabBase": {
-                "components": {
-                    "LevelGaugeTag": null,
-                    "SpriteComponent": {
-                        "anchor": [
-                            0.0,
-                            0.0
-                        ],
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "fill": 0.0,
-                        "flipX": false,
-                        "flipY": false,
-                        "isVisible": true,
-                        "layer": 0,
-                        "maskTextureName": "levelGaugeMask",
-                        "nonRenderAngle": 0.0,
-                        "orderInLayer": 0,
-                        "pivot": [
-                            0.5,
-                            0.5
-                        ],
-                        "space": "World",
-                        "textureName": "levelGauge",
-                        "useMask": true,
-                        "uv": [
-                            0.0,
-                            0.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "Transform2DComponent": {
-                        "rotation": 0.0,
-                        "scale": [
-                            451.0,
-                            83.0
-                        ],
-                        "translate": [
-                            252.0,
-                            65.4000015258789
-                        ]
-                    }
-                }
-            },
-            "prefabInstance": "resources/game/Prefabs\\LevelGauge.json",
-            "prefabOverrides": []
-        },
-        "LevelNumber": {
-            "components": {
-                "EditTag": {
-                    "name": "LevelNumber",
-                    "parent": "UI"
-                },
-                "LevelNumberTag": null,
-                "SpriteComponent": {
-                    "anchor": [
-                        0.0,
-                        0.0
-                    ],
-                    "color": [
-                        1.0,
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "fill": 0.0,
-                    "flipX": false,
-                    "flipY": false,
-                    "isVisible": true,
-                    "layer": 3,
-                    "maskTextureName": "",
-                    "nonRenderAngle": 0.0,
-                    "orderInLayer": 0,
-                    "pivot": [
-                        0.5,
-                        0.5
-                    ],
-                    "space": "World",
-                    "textureName": "levelNumbers",
-                    "useMask": false,
-                    "uv": [
-                        0.10000000149011612,
-                        0.0,
-                        0.10000000149011612,
-                        1.0
-                    ]
-                },
-                "Transform2DComponent": {
-                    "parent": null,
-                    "rotation": 0.0,
-                    "scale": [
-                        64.0,
-                        64.0
-                    ],
-                    "translate": [
-                        223.60000610351563,
-                        47.599998474121094
-                    ]
-                }
-            },
-            "prefabBase": {
-                "components": {
-                    "LevelNumberTag": null,
-                    "SpriteComponent": {
-                        "anchor": [
-                            0.0,
-                            0.0
-                        ],
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "fill": 0.0,
-                        "flipX": false,
-                        "flipY": false,
-                        "isVisible": true,
-                        "layer": 3,
-                        "maskTextureName": "",
-                        "nonRenderAngle": 0.0,
-                        "orderInLayer": 0,
-                        "pivot": [
-                            0.5,
-                            0.5
-                        ],
-                        "space": "World",
-                        "textureName": "levelNumbers",
-                        "useMask": false,
-                        "uv": [
-                            0.10000000149011612,
-                            0.0,
-                            0.10000000149011612,
-                            1.0
-                        ]
-                    },
-                    "Transform2DComponent": {
-                        "rotation": 0.0,
-                        "scale": [
-                            64.0,
-                            64.0
-                        ],
-                        "translate": [
-                            223.60000610351563,
-                            47.599998474121094
-                        ]
-                    }
-                }
-            },
-            "prefabInstance": "resources/game/Prefabs\\LevelNumber.json",
-            "prefabOverrides": []
-        },
         "LevelUpEffect": {
             "components": {
                 "EditTag": {
@@ -3180,7 +2867,6 @@
                     "collisionStartOffset": 5.0,
                     "currentDistance": 15.0,
                     "distance": 15.0,
-                    "goalViewSpeed": 10.0,
                     "heightFallFollowSpeed": 12.0,
                     "heightRiseCatchUpThreshold": 4.0,
                     "heightRiseFollowSpeed": 2.0,
@@ -3428,7 +3114,7 @@
         },
         "PowerItem": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -4089,7 +3775,7 @@
         },
         "PowerItem_10": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_10"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -4372,7 +4058,7 @@
         },
         "PowerItem_100": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_100"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -4655,7 +4341,7 @@
         },
         "PowerItem_101": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_101"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -4947,7 +4633,7 @@
         },
         "PowerItem_102": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_102"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -5230,7 +4916,7 @@
         },
         "PowerItem_103": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_103"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -5513,7 +5199,7 @@
         },
         "PowerItem_104": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_104"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -5796,7 +5482,7 @@
         },
         "PowerItem_105": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_105"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -6079,7 +5765,7 @@
         },
         "PowerItem_106": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_106"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -6362,7 +6048,7 @@
         },
         "PowerItem_107": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_107"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -6645,7 +6331,7 @@
         },
         "PowerItem_108": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_108"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -6928,7 +6614,7 @@
         },
         "PowerItem_109": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_109"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -7211,7 +6897,7 @@
         },
         "PowerItem_11": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_11"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -7494,7 +7180,7 @@
         },
         "PowerItem_110": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_110"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -7777,7 +7463,7 @@
         },
         "PowerItem_111": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_111"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -8060,7 +7746,7 @@
         },
         "PowerItem_112": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_112"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -8352,7 +8038,7 @@
         },
         "PowerItem_113": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_113"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -8635,7 +8321,7 @@
         },
         "PowerItem_114": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_114"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -8918,7 +8604,7 @@
         },
         "PowerItem_115": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_115"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -9201,7 +8887,7 @@
         },
         "PowerItem_116": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_116"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -9484,7 +9170,7 @@
         },
         "PowerItem_117": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_117"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -9767,7 +9453,7 @@
         },
         "PowerItem_118": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_118"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -10050,7 +9736,7 @@
         },
         "PowerItem_119": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_119"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -10333,7 +10019,7 @@
         },
         "PowerItem_12": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_12"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -10616,7 +10302,7 @@
         },
         "PowerItem_120": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_120"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -10899,7 +10585,7 @@
         },
         "PowerItem_121": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_121"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -11182,7 +10868,7 @@
         },
         "PowerItem_122": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_122"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -11465,7 +11151,7 @@
         },
         "PowerItem_123": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_123"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -11757,7 +11443,7 @@
         },
         "PowerItem_124": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_124"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -12040,7 +11726,7 @@
         },
         "PowerItem_125": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_125"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -12323,7 +12009,7 @@
         },
         "PowerItem_126": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_126"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -12606,7 +12292,7 @@
         },
         "PowerItem_127": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_127"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -12889,7 +12575,7 @@
         },
         "PowerItem_128": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_128"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -13172,7 +12858,7 @@
         },
         "PowerItem_129": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_129"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -13455,7 +13141,7 @@
         },
         "PowerItem_13": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_13"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -13738,7 +13424,7 @@
         },
         "PowerItem_130": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_130"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -14021,7 +13707,7 @@
         },
         "PowerItem_131": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_131"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -14304,7 +13990,7 @@
         },
         "PowerItem_132": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_132"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -14587,7 +14273,7 @@
         },
         "PowerItem_133": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_133"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -14870,7 +14556,7 @@
         },
         "PowerItem_134": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_134"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -15162,7 +14848,7 @@
         },
         "PowerItem_135": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_135"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -15445,7 +15131,7 @@
         },
         "PowerItem_136": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_136"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -15728,7 +15414,7 @@
         },
         "PowerItem_137": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_137"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -16011,7 +15697,7 @@
         },
         "PowerItem_138": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_138"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -16294,7 +15980,7 @@
         },
         "PowerItem_139": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_139"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -16577,7 +16263,7 @@
         },
         "PowerItem_13_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_13_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -16860,7 +16546,7 @@
         },
         "PowerItem_13_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_13_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -17143,7 +16829,7 @@
         },
         "PowerItem_13_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_13_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -17426,7 +17112,7 @@
         },
         "PowerItem_13_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_13_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -17709,7 +17395,7 @@
         },
         "PowerItem_13_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_13_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -17992,7 +17678,7 @@
         },
         "PowerItem_13_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_13_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -18275,7 +17961,7 @@
         },
         "PowerItem_13_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_13_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -18558,7 +18244,7 @@
         },
         "PowerItem_13_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_13_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -18841,7 +18527,7 @@
         },
         "PowerItem_13_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_13_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -19124,7 +18810,7 @@
         },
         "PowerItem_14": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_14"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -19407,7 +19093,7 @@
         },
         "PowerItem_140": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_140"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -19690,7 +19376,7 @@
         },
         "PowerItem_141": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_141"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -19973,7 +19659,7 @@
         },
         "PowerItem_142": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_142"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -20256,7 +19942,7 @@
         },
         "PowerItem_143": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_143"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -20539,7 +20225,7 @@
         },
         "PowerItem_144": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_144"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -20822,7 +20508,7 @@
         },
         "PowerItem_145": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_145"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -21114,7 +20800,7 @@
         },
         "PowerItem_146": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_146"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -21397,7 +21083,7 @@
         },
         "PowerItem_147": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_147"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -21680,7 +21366,7 @@
         },
         "PowerItem_148": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_148"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -21963,7 +21649,7 @@
         },
         "PowerItem_149": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_149"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -22246,7 +21932,7 @@
         },
         "PowerItem_15": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_15"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -22529,7 +22215,7 @@
         },
         "PowerItem_150": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_150"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -22812,7 +22498,7 @@
         },
         "PowerItem_151": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_151"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -23095,7 +22781,7 @@
         },
         "PowerItem_152": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_152"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -23378,7 +23064,7 @@
         },
         "PowerItem_153": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_153"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -23661,7 +23347,7 @@
         },
         "PowerItem_154": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_154"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -23944,7 +23630,7 @@
         },
         "PowerItem_155": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_155"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -24227,7 +23913,7 @@
         },
         "PowerItem_156": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_156"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -24510,7 +24196,7 @@
         },
         "PowerItem_157": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_157"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -24793,7 +24479,7 @@
         },
         "PowerItem_158": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_158"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -25076,7 +24762,7 @@
         },
         "PowerItem_159": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_159"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -25359,7 +25045,7 @@
         },
         "PowerItem_16": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_16"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -25642,7 +25328,7 @@
         },
         "PowerItem_160": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_160"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -25925,7 +25611,7 @@
         },
         "PowerItem_161": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_161"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -26208,7 +25894,7 @@
         },
         "PowerItem_162": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_162"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -26491,7 +26177,7 @@
         },
         "PowerItem_163": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_163"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -26774,7 +26460,7 @@
         },
         "PowerItem_164": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_164"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -27057,7 +26743,7 @@
         },
         "PowerItem_165": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_165"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -27340,7 +27026,7 @@
         },
         "PowerItem_166": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_166"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -27623,7 +27309,7 @@
         },
         "PowerItem_167": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_167"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -27915,7 +27601,7 @@
         },
         "PowerItem_168": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_168"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -28198,7 +27884,7 @@
         },
         "PowerItem_169": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_169"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -28481,7 +28167,7 @@
         },
         "PowerItem_17": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_17"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -28764,7 +28450,7 @@
         },
         "PowerItem_170": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_170"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -29047,7 +28733,7 @@
         },
         "PowerItem_171": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_171"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -29330,7 +29016,7 @@
         },
         "PowerItem_172": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_172"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -29613,7 +29299,7 @@
         },
         "PowerItem_173": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_173"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -29896,7 +29582,7 @@
         },
         "PowerItem_174": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_174"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -30179,7 +29865,7 @@
         },
         "PowerItem_175": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_175"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -30462,7 +30148,7 @@
         },
         "PowerItem_176": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_176"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -30745,7 +30431,7 @@
         },
         "PowerItem_177": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_177"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -31028,7 +30714,7 @@
         },
         "PowerItem_178": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_178"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -31311,7 +30997,7 @@
         },
         "PowerItem_179": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -31594,7 +31280,7 @@
         },
         "PowerItem_179_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -31877,7 +31563,7 @@
         },
         "PowerItem_179_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -32185,7 +31871,7 @@
         },
         "PowerItem_179_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -32488,7 +32174,7 @@
         },
         "PowerItem_179_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -32791,7 +32477,7 @@
         },
         "PowerItem_179_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -33094,7 +32780,7 @@
         },
         "PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -33397,7 +33083,7 @@
         },
         "PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -33710,7 +33396,7 @@
         },
         "PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -34023,7 +33709,7 @@
         },
         "PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -34336,7 +34022,7 @@
         },
         "PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -34649,7 +34335,7 @@
         },
         "PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -34962,7 +34648,7 @@
         },
         "PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -35275,7 +34961,7 @@
         },
         "PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -35588,7 +35274,7 @@
         },
         "PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -35901,7 +35587,7 @@
         },
         "PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -36214,7 +35900,7 @@
         },
         "PowerItem_179_2_3": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_3"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -36497,7 +36183,7 @@
         },
         "PowerItem_179_2_3_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_3_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -36780,7 +36466,7 @@
         },
         "PowerItem_179_2_3_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_3_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -37063,7 +36749,7 @@
         },
         "PowerItem_179_2_3_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_3_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -37346,7 +37032,7 @@
         },
         "PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -37629,7 +37315,7 @@
         },
         "PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -37912,7 +37598,7 @@
         },
         "PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -38195,7 +37881,7 @@
         },
         "PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -38478,7 +38164,7 @@
         },
         "PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -38761,7 +38447,7 @@
         },
         "PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -39044,7 +38730,7 @@
         },
         "PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -39327,7 +39013,7 @@
         },
         "PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -39610,7 +39296,7 @@
         },
         "PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -39893,7 +39579,7 @@
         },
         "PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -40176,7 +39862,7 @@
         },
         "PowerItem_179_2_4_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_4_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -40459,7 +40145,7 @@
         },
         "PowerItem_179_2_4_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_4_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -40742,7 +40428,7 @@
         },
         "PowerItem_179_2_4_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_4_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -41025,7 +40711,7 @@
         },
         "PowerItem_179_2_4_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_4_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -41308,7 +40994,7 @@
         },
         "PowerItem_179_2_4_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_4_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -41591,7 +41277,7 @@
         },
         "PowerItem_179_2_4_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_4_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -41874,7 +41560,7 @@
         },
         "PowerItem_179_2_4_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_4_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -42157,7 +41843,7 @@
         },
         "PowerItem_179_2_4_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_4_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -42440,7 +42126,7 @@
         },
         "PowerItem_179_2_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -42723,7 +42409,7 @@
         },
         "PowerItem_179_2_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -43006,7 +42692,7 @@
         },
         "PowerItem_179_2_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -43289,7 +42975,7 @@
         },
         "PowerItem_179_2_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -43572,7 +43258,7 @@
         },
         "PowerItem_179_2_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_2_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -43855,7 +43541,7 @@
         },
         "PowerItem_179_3": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_3"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -44138,7 +43824,7 @@
         },
         "PowerItem_179_3_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_3_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -44421,7 +44107,7 @@
         },
         "PowerItem_179_3_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_3_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -44704,7 +44390,7 @@
         },
         "PowerItem_179_3_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_3_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -44987,7 +44673,7 @@
         },
         "PowerItem_179_3_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_3_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -45270,7 +44956,7 @@
         },
         "PowerItem_179_3_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_3_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -45553,7 +45239,7 @@
         },
         "PowerItem_179_3_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_3_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -45836,7 +45522,7 @@
         },
         "PowerItem_179_3_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_3_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -46119,7 +45805,7 @@
         },
         "PowerItem_179_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -46402,7 +46088,7 @@
         },
         "PowerItem_179_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -46685,7 +46371,7 @@
         },
         "PowerItem_179_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -46968,7 +46654,7 @@
         },
         "PowerItem_179_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -47251,7 +46937,7 @@
         },
         "PowerItem_179_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -47534,7 +47220,7 @@
         },
         "PowerItem_179_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_3_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -47817,7 +47503,7 @@
         },
         "PowerItem_179_4_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_4_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -48100,7 +47786,7 @@
         },
         "PowerItem_179_4_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_4_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -48383,7 +48069,7 @@
         },
         "PowerItem_179_4_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_4_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -48666,7 +48352,7 @@
         },
         "PowerItem_179_4_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_4_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -48949,7 +48635,7 @@
         },
         "PowerItem_179_4_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_4_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -49232,7 +48918,7 @@
         },
         "PowerItem_179_4_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_4_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -49515,7 +49201,7 @@
         },
         "PowerItem_179_4_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_4_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -49798,7 +49484,7 @@
         },
         "PowerItem_179_4_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_4_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -50081,7 +49767,7 @@
         },
         "PowerItem_179_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -50364,7 +50050,7 @@
         },
         "PowerItem_179_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -50647,7 +50333,7 @@
         },
         "PowerItem_179_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -50930,7 +50616,7 @@
         },
         "PowerItem_179_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -51213,7 +50899,7 @@
         },
         "PowerItem_179_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_179_4_2_2_2_2_2_2_2_2_2_2_2_2_2_2_2_3_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -51496,7 +51182,7 @@
         },
         "PowerItem_18": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_18"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -51779,7 +51465,7 @@
         },
         "PowerItem_180": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_180"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -52082,7 +51768,7 @@
         },
         "PowerItem_181": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_181"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -52365,7 +52051,7 @@
         },
         "PowerItem_181_10": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_181_10"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -52648,7 +52334,7 @@
         },
         "PowerItem_181_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_181_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -52931,7 +52617,7 @@
         },
         "PowerItem_181_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_181_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -53214,7 +52900,7 @@
         },
         "PowerItem_181_3": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_181_3"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -53497,7 +53183,7 @@
         },
         "PowerItem_181_3_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_181_3_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -53780,7 +53466,7 @@
         },
         "PowerItem_181_4": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_181_4"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -54063,7 +53749,7 @@
         },
         "PowerItem_181_5": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_181_5"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -54346,7 +54032,7 @@
         },
         "PowerItem_181_6": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_181_6"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -54629,7 +54315,7 @@
         },
         "PowerItem_181_7": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_181_7"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -54912,7 +54598,7 @@
         },
         "PowerItem_181_8": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_181_8"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -55195,7 +54881,7 @@
         },
         "PowerItem_181_9": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_181_9"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -55478,7 +55164,7 @@
         },
         "PowerItem_182": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_182"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -55761,7 +55447,7 @@
         },
         "PowerItem_182_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_182_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -56044,7 +55730,7 @@
         },
         "PowerItem_182_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_182_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -56327,7 +56013,7 @@
         },
         "PowerItem_182_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_182_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -56610,7 +56296,7 @@
         },
         "PowerItem_182_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_182_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -56893,7 +56579,7 @@
         },
         "PowerItem_182_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_182_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -57176,7 +56862,7 @@
         },
         "PowerItem_182_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_182_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -57459,7 +57145,7 @@
         },
         "PowerItem_182_2_2_2_2_2_2_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_182_2_2_2_2_2_2_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -57742,7 +57428,7 @@
         },
         "PowerItem_19": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_19"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -58025,7 +57711,7 @@
         },
         "PowerItem_2": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_2"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -58308,7 +57994,7 @@
         },
         "PowerItem_20": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_20"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -58591,7 +58277,7 @@
         },
         "PowerItem_21": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_21"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -58874,7 +58560,7 @@
         },
         "PowerItem_22": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_22"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -59157,7 +58843,7 @@
         },
         "PowerItem_23": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_23"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -59440,7 +59126,7 @@
         },
         "PowerItem_24": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_24"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -59723,7 +59409,7 @@
         },
         "PowerItem_25": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_25"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -60006,7 +59692,7 @@
         },
         "PowerItem_26": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_26"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -60289,7 +59975,7 @@
         },
         "PowerItem_27": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_27"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -60572,7 +60258,7 @@
         },
         "PowerItem_28": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_28"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -60855,7 +60541,7 @@
         },
         "PowerItem_29": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_29"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -61138,7 +60824,7 @@
         },
         "PowerItem_3": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_3"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -61421,7 +61107,7 @@
         },
         "PowerItem_30": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_30"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -61704,7 +61390,7 @@
         },
         "PowerItem_31": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_31"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -61987,7 +61673,7 @@
         },
         "PowerItem_32": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_32"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -62270,7 +61956,7 @@
         },
         "PowerItem_33": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_33"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -62553,7 +62239,7 @@
         },
         "PowerItem_34": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_34"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -62836,7 +62522,7 @@
         },
         "PowerItem_35": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_35"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -63119,7 +62805,7 @@
         },
         "PowerItem_36": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_36"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -63402,7 +63088,7 @@
         },
         "PowerItem_37": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_37"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -63685,7 +63371,7 @@
         },
         "PowerItem_38": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_38"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -63968,7 +63654,7 @@
         },
         "PowerItem_39": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_39"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -64251,7 +63937,7 @@
         },
         "PowerItem_4": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_4"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -64534,7 +64220,7 @@
         },
         "PowerItem_40": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_40"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -64817,7 +64503,7 @@
         },
         "PowerItem_41": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_41"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -65100,7 +64786,7 @@
         },
         "PowerItem_42": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_42"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -65383,7 +65069,7 @@
         },
         "PowerItem_43": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_43"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -65666,7 +65352,7 @@
         },
         "PowerItem_44": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_44"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -65949,7 +65635,7 @@
         },
         "PowerItem_45": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_45"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -66232,7 +65918,7 @@
         },
         "PowerItem_46": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_46"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -66515,7 +66201,7 @@
         },
         "PowerItem_47": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_47"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -66798,7 +66484,7 @@
         },
         "PowerItem_48": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_48"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -67081,7 +66767,7 @@
         },
         "PowerItem_49": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_49"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -67364,7 +67050,7 @@
         },
         "PowerItem_5": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_5"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -67647,7 +67333,7 @@
         },
         "PowerItem_50": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_50"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -67930,7 +67616,7 @@
         },
         "PowerItem_51": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_51"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -68213,7 +67899,7 @@
         },
         "PowerItem_52": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_52"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -68496,7 +68182,7 @@
         },
         "PowerItem_53": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_53"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -68779,7 +68465,7 @@
         },
         "PowerItem_54": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_54"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -69062,7 +68748,7 @@
         },
         "PowerItem_55": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_55"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -69345,7 +69031,7 @@
         },
         "PowerItem_56": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_56"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -69628,7 +69314,7 @@
         },
         "PowerItem_57": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_57"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -69911,7 +69597,7 @@
         },
         "PowerItem_58": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_58"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -70194,7 +69880,7 @@
         },
         "PowerItem_59": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_59"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -70477,7 +70163,7 @@
         },
         "PowerItem_6": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_6"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -70760,7 +70446,7 @@
         },
         "PowerItem_60": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_60"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -71043,7 +70729,7 @@
         },
         "PowerItem_61": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_61"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -71326,7 +71012,7 @@
         },
         "PowerItem_62": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_62"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -71609,7 +71295,7 @@
         },
         "PowerItem_63": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_63"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -71901,7 +71587,7 @@
         },
         "PowerItem_64": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_64"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -72184,7 +71870,7 @@
         },
         "PowerItem_65": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_65"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -72476,7 +72162,7 @@
         },
         "PowerItem_66": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_66"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -72768,7 +72454,7 @@
         },
         "PowerItem_67": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_67"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -73060,7 +72746,7 @@
         },
         "PowerItem_68": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_68"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -73343,7 +73029,7 @@
         },
         "PowerItem_69": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_69"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -73626,7 +73312,7 @@
         },
         "PowerItem_7": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_7"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -73909,7 +73595,7 @@
         },
         "PowerItem_70": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_70"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -74201,7 +73887,7 @@
         },
         "PowerItem_71": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_71"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -74493,7 +74179,7 @@
         },
         "PowerItem_72": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_72"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -74785,7 +74471,7 @@
         },
         "PowerItem_73": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_73"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -75077,7 +74763,7 @@
         },
         "PowerItem_74": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_74"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -75369,7 +75055,7 @@
         },
         "PowerItem_75": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_75"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -75661,7 +75347,7 @@
         },
         "PowerItem_76": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_76"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -75944,7 +75630,7 @@
         },
         "PowerItem_77": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_77"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -76236,7 +75922,7 @@
         },
         "PowerItem_78": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_78"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -76528,7 +76214,7 @@
         },
         "PowerItem_79": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_79"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -76811,7 +76497,7 @@
         },
         "PowerItem_8": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_8"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -77094,7 +76780,7 @@
         },
         "PowerItem_80": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_80"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -77386,7 +77072,7 @@
         },
         "PowerItem_81": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_81"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -77678,7 +77364,7 @@
         },
         "PowerItem_82": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_82"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -77961,7 +77647,7 @@
         },
         "PowerItem_83": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_83"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -78253,7 +77939,7 @@
         },
         "PowerItem_84": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_84"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -78545,7 +78231,7 @@
         },
         "PowerItem_85": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_85"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -78837,7 +78523,7 @@
         },
         "PowerItem_86": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_86"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -79129,7 +78815,7 @@
         },
         "PowerItem_87": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_87"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -79421,7 +79107,7 @@
         },
         "PowerItem_88": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_88"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -79704,7 +79390,7 @@
         },
         "PowerItem_89": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_89"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -79987,7 +79673,7 @@
         },
         "PowerItem_9": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_9"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -80270,7 +79956,7 @@
         },
         "PowerItem_90": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_90"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -80553,7 +80239,7 @@
         },
         "PowerItem_91": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_91"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -80836,7 +80522,7 @@
         },
         "PowerItem_92": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_92"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -81119,7 +80805,7 @@
         },
         "PowerItem_93": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_93"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -81402,7 +81088,7 @@
         },
         "PowerItem_94": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_94"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -81685,7 +81371,7 @@
         },
         "PowerItem_95": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_95"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -81968,7 +81654,7 @@
         },
         "PowerItem_96": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_96"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -82251,7 +81937,7 @@
         },
         "PowerItem_97": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_97"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -82534,7 +82220,7 @@
         },
         "PowerItem_98": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_98"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -82817,7 +82503,7 @@
         },
         "PowerItem_99": {
             "components": {
-                "CollectibleItemTag": null,
+                "CollectibleItemTag": {"persistentId": "GameScene/PowerItem_99"},
                 "CollisionBody": {
                     "type": "Through"
                 },
@@ -83103,6 +82789,340 @@
                 "EditTag": {
                     "name": "SavePoints",
                     "parent": null
+                }
+            }
+        },
+        "SkillGaugeEmpty": {
+            "components": {
+                "EditTag": {
+                    "name": "SkillGaugeEmpty",
+                    "parent": "SkillPointNumber"
+                },
+                "SpriteComponent": {
+                    "anchor": [
+                        0.0,
+                        0.0
+                    ],
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "fill": 0.0,
+                    "flipX": false,
+                    "flipY": false,
+                    "isVisible": true,
+                    "layer": 0,
+                    "maskTextureName": "",
+                    "nonRenderAngle": 0.0,
+                    "orderInLayer": 0,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "space": "Screen",
+                    "textureName": "skillGaugeEmpty",
+                    "useMask": false,
+                    "uv": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "Transform2DComponent": {
+                    "parent": "SkillPointNumber",
+                    "rotation": 0.0,
+                    "scale": [
+                        92.5,
+                        105.0
+                    ],
+                    "translate": [
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "SpriteComponent": {
+                        "anchor": [
+                            0.0,
+                            0.0
+                        ],
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "fill": 0.0,
+                        "flipX": false,
+                        "flipY": false,
+                        "isVisible": true,
+                        "layer": 0,
+                        "maskTextureName": "",
+                        "nonRenderAngle": 0.0,
+                        "orderInLayer": 0,
+                        "pivot": [
+                            0.5,
+                            0.5
+                        ],
+                        "space": "Screen",
+                        "textureName": "skillGaugeEmpty",
+                        "useMask": false,
+                        "uv": [
+                            0.0,
+                            0.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "Transform2DComponent": {
+                        "rotation": 0.0,
+                        "scale": [
+                            92.5,
+                            105.0
+                        ],
+                        "translate": [
+                            0.0,
+                            0.0
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\Level.json",
+            "prefabOverrides": []
+        },
+        "SkillGaugeFill": {
+            "components": {
+                "EditTag": {
+                    "name": "SkillGaugeFill",
+                    "parent": "SkillPointNumber"
+                },
+                "SkillGaugeFillTag": null,
+                "SpriteComponent": {
+                    "anchor": [
+                        0.0,
+                        0.0
+                    ],
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "fill": 0.0,
+                    "flipX": false,
+                    "flipY": false,
+                    "isVisible": true,
+                    "layer": 0,
+                    "maskTextureName": "",
+                    "nonRenderAngle": 6.2831854820251465,
+                    "orderInLayer": 1,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "space": "Screen",
+                    "textureName": "skillGaugeFill",
+                    "useMask": false,
+                    "uv": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "Transform2DComponent": {
+                    "parent": "SkillPointNumber",
+                    "rotation": 0.0,
+                    "scale": [
+                        92.5,
+                        105.0
+                    ],
+                    "translate": [
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "SkillGaugeFillTag": null,
+                    "SpriteComponent": {
+                        "anchor": [
+                            0.0,
+                            0.0
+                        ],
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "fill": 0.0,
+                        "flipX": false,
+                        "flipY": false,
+                        "isVisible": true,
+                        "layer": 0,
+                        "maskTextureName": "",
+                        "nonRenderAngle": 6.2831854820251465,
+                        "orderInLayer": 1,
+                        "pivot": [
+                            0.5,
+                            0.5
+                        ],
+                        "space": "Screen",
+                        "textureName": "skillGaugeFill",
+                        "useMask": false,
+                        "uv": [
+                            0.0,
+                            0.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "Transform2DComponent": {
+                        "rotation": 0.0,
+                        "scale": [
+                            92.5,
+                            105.0
+                        ],
+                        "translate": [
+                            0.0,
+                            0.0
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\LevelGauge.json",
+            "prefabOverrides": []
+        },
+        "SkillPointDigit": {
+            "components": {
+                "EditTag": {
+                    "name": "SkillPointDigit",
+                    "parent": "SkillPointNumber"
+                },
+                "SpriteComponent": {
+                    "anchor": [
+                        0.0,
+                        0.0
+                    ],
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "fill": 0.0,
+                    "flipX": false,
+                    "flipY": false,
+                    "isVisible": true,
+                    "layer": 0,
+                    "maskTextureName": "",
+                    "nonRenderAngle": 0.0,
+                    "orderInLayer": 2,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "space": "Screen",
+                    "textureName": "levelNumbers",
+                    "useMask": false,
+                    "uv": [
+                        0.0,
+                        0.0,
+                        0.1,
+                        1.0
+                    ]
+                },
+                "Transform2DComponent": {
+                    "parent": "SkillPointNumber",
+                    "rotation": 0.0,
+                    "scale": [
+                        34.0,
+                        34.0
+                    ],
+                    "translate": [
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "SpriteComponent": {
+                        "anchor": [
+                            0.0,
+                            0.0
+                        ],
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "fill": 0.0,
+                        "flipX": false,
+                        "flipY": false,
+                        "isVisible": true,
+                        "layer": 0,
+                        "maskTextureName": "",
+                        "nonRenderAngle": 0.0,
+                        "orderInLayer": 2,
+                        "pivot": [
+                            0.5,
+                            0.5
+                        ],
+                        "space": "Screen",
+                        "textureName": "levelNumbers",
+                        "useMask": false,
+                        "uv": [
+                            0.0,
+                            0.0,
+                            0.1,
+                            1.0
+                        ]
+                    },
+                    "Transform2DComponent": {
+                        "rotation": 0.0,
+                        "scale": [
+                            34.0,
+                            34.0
+                        ],
+                        "translate": [
+                            0.0,
+                            0.0
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\LevelNumber.json",
+            "prefabOverrides": []
+        },
+        "SkillPointNumber": {
+            "components": {
+                "EditTag": {
+                    "name": "SkillPointNumber",
+                    "parent": null
+                },
+                "SkillPointNumberTag": {
+                    "firstDigit": "SkillPointDigit"
+                },
+                "Transform2DComponent": {
+                    "parent": null,
+                    "rotation": 0.0,
+                    "scale": [
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        73.0,
+                        77.0
+                    ]
                 }
             }
         },
@@ -90735,6 +90755,7 @@
                     "radius": 3.0
                 },
                 "DialogueComponent": {
+                    "firstDialogueId": "GameScene/eventPoint",
                     "enabled": true,
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
                     "interactDistance": 3.0,
@@ -90783,6 +90804,7 @@
                     "radius": 5.0
                 },
                 "DialogueComponent": {
+                    "firstDialogueId": "GameScene/eventPoint_2",
                     "enabled": true,
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
                     "interactDistance": 0.0,
@@ -91498,6 +91520,7 @@
                     "meshName": "savePoint"
                 },
                 "SavePointComponent": {
+                    "persistentId": "GameScene/savePoint",
                     "colorMagnification": 5.0,
                     "rotateTime": 1.0
                 },
@@ -91592,6 +91615,7 @@
                     "meshName": "savePoint"
                 },
                 "SavePointComponent": {
+                    "persistentId": "GameScene/savePoint_2",
                     "colorMagnification": 5.0,
                     "rotateTime": 1.0
                 },
@@ -91787,6 +91811,7 @@
                     "meshName": "savePoint"
                 },
                 "SavePointComponent": {
+                    "persistentId": "GameScene/savePoint_3",
                     "colorMagnification": 5.0,
                     "rotateTime": 1.0
                 },
@@ -91982,6 +92007,7 @@
                     "meshName": "savePoint"
                 },
                 "SavePointComponent": {
+                    "persistentId": "GameScene/savePoint_4",
                     "colorMagnification": 5.0,
                     "rotateTime": 1.0
                 },
@@ -92177,6 +92203,7 @@
                     "meshName": "savePoint"
                 },
                 "SavePointComponent": {
+                    "persistentId": "GameScene/savePoint_5",
                     "colorMagnification": 5.0,
                     "rotateTime": 1.0
                 },
@@ -92372,6 +92399,7 @@
                     "meshName": "savePoint"
                 },
                 "SavePointComponent": {
+                    "persistentId": "GameScene/savePoint_6",
                     "colorMagnification": 5.0,
                     "rotateTime": 1.0
                 },
@@ -92567,6 +92595,7 @@
                     "meshName": "savePoint"
                 },
                 "SavePointComponent": {
+                    "persistentId": "GameScene/savePoint_7",
                     "colorMagnification": 5.0,
                     "rotateTime": 1.0
                 },
@@ -92762,6 +92791,7 @@
                     "meshName": "savePoint"
                 },
                 "SavePointComponent": {
+                    "persistentId": "GameScene/savePoint_8",
                     "colorMagnification": 5.0,
                     "rotateTime": 1.0
                 },
@@ -93866,7 +93896,6 @@
         "PlayerHorizontalMoveSystem",
         "PlayerVerticalVelocitySystem",
         "WanderHopEnemySystem",
-        "PlayerAnimationSystem",
         "StaminaUISystem",
         "GroundResetSystem",
         "MagicScaffoldSystem",
@@ -93875,12 +93904,12 @@
         "CollisionEventSystem",
         "PlayerPushBackSystem",
         "ItemGetSystem",
-        "MainStageProgressCaptureSystem",
         "SmallPowerItemSystem",
         "BigPowerItemSystem",
         "SavePointSystem",
         "WarpBlockSystem",
         "PlayerLevelUpSystem",
+        "DebugSkillPointGrantSystem",
         "LevelUISystem",
         "DialogueAutoTriggerSystem",
         "DialogueInteractSystem",
@@ -93897,10 +93926,13 @@
         "MovementSystem",
         "FloatingSystem",
         "RotationalSystem",
+        "PlayerPistolSystem",
         "PlayerAttackHitSystem",
         "PlayerDeathSystem",
         "ComputePlatformDeltaSystem",
+        "PlayerLandingSystem",
         "PlatformRideSystem",
+        "PlayerAnimationSystem",
         "PlayerSpinAttackEffectSystem",
         "EffectEmitSystem",
         "CameraIntroSystem",
@@ -93913,6 +93945,7 @@
         "DrawWaypointRouteSystem",
         "DrawWaypointRouteSystem2D",
         "DebugCameraSystem",
-        "CameraSystem"
+        "CameraSystem",
+        "MainStageProgressCaptureSystem"
     ]
 }

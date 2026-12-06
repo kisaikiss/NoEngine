@@ -263,9 +263,10 @@ void DrawAssetToolWindows(bool& refreshRequested) {
 				} else if (it->type == EBrowserItemType::Audio) {
 					if (ImGui::Button("Play")) {
 						StopPreviewAudio();
-						Asset::SoundLoad(ConvertString(it->sourceFilePath), it->path);
-						Asset::SoundPlay(it->path, 1.0f, false);
-						sPlayingPreviewAudio = it->path;
+						if (Asset::SoundLoad(ConvertString(it->sourceFilePath), it->path)
+							&& Asset::SoundPlay(it->path, 1.0f, false)) {
+							sPlayingPreviewAudio = it->path;
+						}
 					}
 					ImGui::SameLine();
 					if (ImGui::Button("Stop")) StopPreviewAudio();

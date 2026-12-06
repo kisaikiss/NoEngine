@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "ItemGetSystem.h"
+#include "application/ClockworksDisease/GameSoundEffects.h"
 #include "../Game/CollisionEvents.h"
 #include "../../Component/Item/ItemComponent.h"
 #include "../../Component/Player/PlayerComponent.h"
@@ -9,15 +10,21 @@
 #include "application/ClockworksDisease/Component/Camera/FollowCameraComponent.h"
 #include "application/ClockworksDisease/Component/Camera/CameraIntroComponent.h"
 #include "MainStageProgress.h"
+#include "../../Progress/ProgressSession.h"
 
 namespace {
 
-void IncrementCollectedCount(No::Registry& registry, No::Entity item) {
-	if (!registry.Has<CollectibleItemTag>(item)) return;
-	MainStageProgress::RecordCollectedItem(registry, item);
+bool ClaimItem(No::Registry& registry, No::Entity item, const std::string& sceneName, const StageCatalog::Stage* stage) {
+	const auto* tag = registry.GetComponent<CollectibleItemTag>(item);
+	if (!tag) return true;
+	if (stage) {
+		const auto id = MainStageProgress::PlacementId(registry, item, sceneName, tag->persistentId);
+		if (!id.empty()) return ProgressSession::Collect(*stage, id);
+	}
 	for (auto e : registry.View<GameProgressComponent>()) {
 		registry.GetComponent<GameProgressComponent>(e)->collectedItemCount++;
 	}
+	return true;
 }
 
 bool GoalDirectionInProgress(No::Registry& registry) {
@@ -74,6 +81,16 @@ void ItemGetSystem::Update(No::Registry& registry, float deltaTime) {
 	static_cast<void>(deltaTime);
 
 	auto events = registry.PollAllEvents<ItemGetEvent>();
+	const auto sceneName = No::GetCurrentSceneName(registry);
+	const auto* stage = StageCatalog::FindByScene(sceneName);
+	bool warpInProgress = false;
+	for (auto warp : registry.View<StageTransitionComponent>()) {
+		if (registry.GetComponent<StageTransitionComponent>(warp)->transitionStarted) {
+			warpInProgress = true;
+			break;
+		}
+	}
+	std::unordered_set<No::Entity> touchedCheckpoints;
 	for (auto event : events) {
 		// ゴールアイテムなら他の処理より先に演出を開始する(即座には遷移しない)
 		if (registry.Has<GoalItemTag>(event.item)) {
@@ -84,57 +101,57 @@ void ItemGetSystem::Update(No::Registry& registry, float deltaTime) {
 		}
 
 		if (registry.Has<PowerItemComponent>(event.item)) {
-			IncrementCollectedCount(registry, event.item);
+			if (registry.Has<PowerItemGetTag>(event.item) || !ClaimItem(registry, event.item, sceneName, stage)) continue;
 			registry.AddComponent<PowerItemGetTag>(event.item)->playerEntity = event.player;
 			registry.AddComponent<No::VelocityComponent>(event.item)->linear.y = registry.GetComponent<PowerItemComponent>(event.item)->riseSpeed;
 			registry.RemoveComponent<No::SphereCollider>(event.item);
 			constexpr uint32_t kPower = 1;
 			registry.GetComponent<LevelComponent>(event.player)->power += kPower;
+			GameSoundEffects::Play(GameSoundEffects::Effect::kGetItem);
 			continue;
 		}
 
 		if (registry.Has<BigPowerItemComponent>(event.item)) {
-			IncrementCollectedCount(registry, event.item);
+			if (registry.Has<BigPowerGetTag>(event.item) || !ClaimItem(registry, event.item, sceneName, stage)) continue;
 			registry.AddComponent<BigPowerGetTag>(event.item);
 			registry.GetComponent<No::ParticleEmitterComponent>(event.item)->active = true;
 			registry.RemoveComponent<No::SphereCollider>(event.item);
 
 			registry.GetComponent<LevelComponent>(event.player)->power += registry.GetComponent<BigPowerItemComponent>(event.item)->grantPower;
+			GameSoundEffects::Play(GameSoundEffects::Effect::kGetBigItem);
 		}
 
-		if (registry.Has<SavePointComponent>(event.item)) {
-			auto* savePoint = registry.GetComponent<SavePointComponent>(event.item);
+		if (const auto* savePoint = registry.GetComponent<SavePointComponent>(event.item)) {
+			const bool firstContact = touchedCheckpoints.insert(event.item).second;
+			if (!firstContact || savePoint->touching) continue;
 			auto* player = registry.GetComponent<PlayerComponent>(event.player);
-			auto* transform = registry.GetComponent<No::TransformComponent>(event.item);
-			if (player->respawnPoint == transform->GetWorldPosition(registry)) continue;
-
-			savePoint->rotateTimer = savePoint->rotateTime;
-			registry.GetComponent<No::AnimatorComponent>(event.item)->animationSpeedMagnification = 20.0f;
-			registry.GetComponent<No::MaterialComponent>(event.item)->color = No::Color::YELLOW * savePoint->colorMagnification;
-
+			const auto* transform = registry.GetComponent<No::TransformComponent>(event.item);
 			player->respawnPoint = transform->GetWorldPosition(registry);
+			MainStageProgress::QueueSave(event.player, event.item);
 		}
 
 		if (registry.HasAll<StageTransitionComponent, No::TransformComponent, No::SphereCollider>(event.item)) {
 			auto* transition = registry.GetComponent<StageTransitionComponent>(event.item);
+			if (warpInProgress || transition->destinationScene.empty() || transition->transitionTime <= 0.f) continue;
+			warpInProgress = true;
+			transition->transitionStarted = true;
 			registry.RemoveComponent<No::SphereCollider>(event.item);
 
-			if (!transition->destinationScene.empty()) {
-				registry.GetComponent<No::MeshComponent>(event.player)->isVisible = false;
-				registry.GetComponent<No::MaterialComponent>(event.player)->castShadow = false;
-				registry.GetComponent<No::VelocityComponent>(event.player)->linear = No::Vector3::ZERO;
-				if (registry.Has<No::ParticleEmitterSphereComponent>(event.player))
-					registry.GetComponent<No::ParticleEmitterSphereComponent>(event.player)->active = false;
-				for (auto e : registry.View<FollowCameraComponent>()) {
-					registry.AddComponent<CameraLockTag>(e);
-				}
-
-
-				transition->scalingTimer = transition->transitionTime;
-				transition->collidePosition = registry.GetComponent<No::TransformComponent>(event.item)->GetWorldPosition(registry);
+			registry.GetComponent<No::MeshComponent>(event.player)->isVisible = false;
+			registry.GetComponent<No::MaterialComponent>(event.player)->castShadow = false;
+			registry.GetComponent<No::VelocityComponent>(event.player)->linear = No::Vector3::ZERO;
+			if (registry.Has<No::ParticleEmitterSphereComponent>(event.player)) {
+				registry.GetComponent<No::ParticleEmitterSphereComponent>(event.player)->active = false;
 			}
-			continue;
+			for (auto e : registry.View<FollowCameraComponent>()) {
+				if (!registry.Has<CameraLockTag>(e)) registry.AddComponent<CameraLockTag>(e);
+			}
+			transition->scalingTimer = transition->transitionTime;
+			transition->collidePosition = registry.GetComponent<No::TransformComponent>(event.item)->GetWorldPosition(registry);
 		}
+	}
+	for (auto entity : registry.View<SavePointComponent>()) {
+		registry.GetComponent<SavePointComponent>(entity)->touching = touchedCheckpoints.contains(entity);
 	}
 }
 

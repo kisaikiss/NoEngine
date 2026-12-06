@@ -6,20 +6,14 @@
 REFLECT_STRUCT_BEGIN(LevelUpEffectTag, "ApplicationTag")
 REFLECT_STRUCT_END(LevelUpEffectTag)
 
-namespace {
 // レベルアップ後に次のレベルまでに必要な経験値をテーブルから引く。
 // テーブルが空、またはインデックスが範囲外なら最後の値、もしくはフォールバック値を使う。
-uint32_t GetRequirementForLevel(const LevelComponent* levelComponent, uint32_t level) {
-	if (levelComponent->levelUpRequirements.empty()) {
-		return levelComponent->nextLevelUp; // テーブル未設定なら現状維持
+uint32_t GetLevelRequirement(const LevelComponent& level, uint32_t levelNumber) {
+	if (level.levelUpRequirements.empty()) {
+		return level.nextLevelUp;
 	}
-	size_t index = (level >= 1) ? static_cast<size_t>(level - 1) : 0;
-	if (index >= levelComponent->levelUpRequirements.size()) {
-		index = levelComponent->levelUpRequirements.size() - 1;
-	}
-	return levelComponent->levelUpRequirements[index];
-}
-
+	const size_t index = levelNumber > 0 ? levelNumber - 1 : 0;
+	return level.levelUpRequirements[std::min(index, level.levelUpRequirements.size() - 1)];
 }
 
 void PlayerLevelUpSystem::Update(No::Registry& registry, float deltaTime) {
@@ -39,7 +33,7 @@ void PlayerLevelUpSystem::Update(No::Registry& registry, float deltaTime) {
 		if (levelComponent->nextLevelUp > 0 && levelComponent->power >= levelComponent->nextLevelUp) {
 			levelComponent->nowLevel++;
 			levelComponent->power -= levelComponent->nextLevelUp;
-			levelComponent->nextLevelUp = GetRequirementForLevel(levelComponent, levelComponent->nowLevel);
+			levelComponent->nextLevelUp = GetLevelRequirement(*levelComponent, levelComponent->nowLevel);
 			++skillProgress->skillPoints;
 
 			const auto position = registry.GetComponent<No::TransformComponent>(e)->GetWorldPosition(registry);

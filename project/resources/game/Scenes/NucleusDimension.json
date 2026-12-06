@@ -370,9 +370,9 @@
                 },
                 "DebugCameraComponent": {
                     "center": [
-                        -63.95890808105469,
-                        56.44389343261719,
-                        31.532196044921875
+                        -4.84576416015625,
+                        19.535186767578125,
+                        24.82973861694336
                     ],
                     "distance": 24.76100730895996,
                     "drawCenter": false,
@@ -387,10 +387,10 @@
                 "TransformComponent": {
                     "parent": null,
                     "rotation": [
-                        0.17868906259536743,
-                        0.7729801535606384,
-                        -0.24856255948543549,
-                        0.5556874871253967
+                        0.05121835693717003,
+                        0.8034522533416748,
+                        -0.06986276805400848,
+                        0.5890334248542786
                     ],
                     "scale": [
                         1.0,
@@ -398,9 +398,9 @@
                         1.0
                     ],
                     "translate": [
-                        -83.03082275390625,
-                        70.87605285644531,
-                        37.941734313964844
+                        -28.105361938476563,
+                        23.808971405029297,
+                        32.16686248779297
                     ]
                 }
             }
@@ -518,6 +518,7 @@
                 "DialogueComponent": {
                     "defaultProfileId": "",
                     "enabled": true,
+                    "firstDialogueId": "",
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
                     "interactDistance": 5.0,
                     "interactable": true,
@@ -1070,8 +1071,9 @@
                     "blackOutDuration": 0.5,
                     "fadeInDuration": 0.5,
                     "fadeOutDuration": 0.5,
+                    "introId": "",
                     "phase": "kPlayingRoutine",
-                    "playInEditor": true
+                    "playInEditor": false
                 },
                 "CameraLockTag": null,
                 "EditTag": {
@@ -1087,7 +1089,6 @@
                     "collisionStartOffset": 5.0,
                     "currentDistance": 15.0,
                     "distance": 15.0,
-                    "goalViewSpeed": 1.0,
                     "heightFallFollowSpeed": 12.0,
                     "heightRiseCatchUpThreshold": 4.0,
                     "heightRiseFollowSpeed": 2.0,
@@ -1269,11 +1270,357 @@
                 }
             }
         },
+        "SkillGaugeEmpty": {
+            "components": {
+                "EditTag": {
+                    "name": "SkillGaugeEmpty",
+                    "parent": "SkillPointNumber"
+                },
+                "SpriteComponent": {
+                    "anchor": [
+                        0.0,
+                        0.0
+                    ],
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "fill": 0.0,
+                    "flipX": false,
+                    "flipY": false,
+                    "isVisible": true,
+                    "layer": 0,
+                    "maskTextureName": "",
+                    "nonRenderAngle": 0.0,
+                    "orderInLayer": 0,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "space": "Screen",
+                    "textureName": "skillGaugeEmpty",
+                    "useMask": false,
+                    "uv": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "Transform2DComponent": {
+                    "parent": "SkillPointNumber",
+                    "rotation": 0.0,
+                    "scale": [
+                        92.5,
+                        105.0
+                    ],
+                    "translate": [
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "SpriteComponent": {
+                        "anchor": [
+                            0.0,
+                            0.0
+                        ],
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "fill": 0.0,
+                        "flipX": false,
+                        "flipY": false,
+                        "isVisible": true,
+                        "layer": 0,
+                        "maskTextureName": "",
+                        "nonRenderAngle": 0.0,
+                        "orderInLayer": 0,
+                        "pivot": [
+                            0.5,
+                            0.5
+                        ],
+                        "space": "Screen",
+                        "textureName": "skillGaugeEmpty",
+                        "useMask": false,
+                        "uv": [
+                            0.0,
+                            0.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "Transform2DComponent": {
+                        "rotation": 0.0,
+                        "scale": [
+                            92.5,
+                            105.0
+                        ],
+                        "translate": [
+                            0.0,
+                            0.0
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\Level.json",
+            "prefabOverrides": []
+        },
+        "SkillGaugeFill": {
+            "components": {
+                "EditTag": {
+                    "name": "SkillGaugeFill",
+                    "parent": "SkillPointNumber"
+                },
+                "SkillGaugeFillTag": null,
+                "SpriteComponent": {
+                    "anchor": [
+                        0.0,
+                        0.0
+                    ],
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "fill": 0.0,
+                    "flipX": false,
+                    "flipY": false,
+                    "isVisible": true,
+                    "layer": 0,
+                    "maskTextureName": "",
+                    "nonRenderAngle": 6.2831854820251465,
+                    "orderInLayer": 1,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "space": "Screen",
+                    "textureName": "skillGaugeFill",
+                    "useMask": false,
+                    "uv": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "Transform2DComponent": {
+                    "parent": "SkillPointNumber",
+                    "rotation": 0.0,
+                    "scale": [
+                        92.5,
+                        105.0
+                    ],
+                    "translate": [
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "SkillGaugeFillTag": null,
+                    "SpriteComponent": {
+                        "anchor": [
+                            0.0,
+                            0.0
+                        ],
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "fill": 0.0,
+                        "flipX": false,
+                        "flipY": false,
+                        "isVisible": true,
+                        "layer": 0,
+                        "maskTextureName": "",
+                        "nonRenderAngle": 6.2831854820251465,
+                        "orderInLayer": 1,
+                        "pivot": [
+                            0.5,
+                            0.5
+                        ],
+                        "space": "Screen",
+                        "textureName": "skillGaugeFill",
+                        "useMask": false,
+                        "uv": [
+                            0.0,
+                            0.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "Transform2DComponent": {
+                        "rotation": 0.0,
+                        "scale": [
+                            92.5,
+                            105.0
+                        ],
+                        "translate": [
+                            0.0,
+                            0.0
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\LevelGauge.json",
+            "prefabOverrides": []
+        },
+        "SkillPointDigit": {
+            "components": {
+                "EditTag": {
+                    "name": "SkillPointDigit",
+                    "parent": "SkillPointNumber"
+                },
+                "SpriteComponent": {
+                    "anchor": [
+                        0.0,
+                        0.0
+                    ],
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "fill": 0.0,
+                    "flipX": false,
+                    "flipY": false,
+                    "isVisible": true,
+                    "layer": 0,
+                    "maskTextureName": "",
+                    "nonRenderAngle": 0.0,
+                    "orderInLayer": 2,
+                    "pivot": [
+                        0.5,
+                        0.5
+                    ],
+                    "space": "Screen",
+                    "textureName": "levelNumbers",
+                    "useMask": false,
+                    "uv": [
+                        0.0,
+                        0.0,
+                        0.10000000149011612,
+                        1.0
+                    ]
+                },
+                "Transform2DComponent": {
+                    "parent": "SkillPointNumber",
+                    "rotation": 0.0,
+                    "scale": [
+                        34.0,
+                        34.0
+                    ],
+                    "translate": [
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "SpriteComponent": {
+                        "anchor": [
+                            0.0,
+                            0.0
+                        ],
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "fill": 0.0,
+                        "flipX": false,
+                        "flipY": false,
+                        "isVisible": true,
+                        "layer": 0,
+                        "maskTextureName": "",
+                        "nonRenderAngle": 0.0,
+                        "orderInLayer": 2,
+                        "pivot": [
+                            0.5,
+                            0.5
+                        ],
+                        "space": "Screen",
+                        "textureName": "levelNumbers",
+                        "useMask": false,
+                        "uv": [
+                            0.0,
+                            0.0,
+                            0.1,
+                            1.0
+                        ]
+                    },
+                    "Transform2DComponent": {
+                        "rotation": 0.0,
+                        "scale": [
+                            34.0,
+                            34.0
+                        ],
+                        "translate": [
+                            0.0,
+                            0.0
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\LevelNumber.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/SpriteComponent/uv",
+                    "value": [
+                        0.0,
+                        0.0,
+                        0.10000000149011612,
+                        1.0
+                    ]
+                }
+            ]
+        },
+        "SkillPointNumber": {
+            "components": {
+                "EditTag": {
+                    "name": "SkillPointNumber",
+                    "parent": null
+                },
+                "SkillPointNumberTag": {
+                    "firstDigit": "SkillPointDigit"
+                },
+                "Transform2DComponent": {
+                    "parent": null,
+                    "rotation": 0.0,
+                    "scale": [
+                        1.7999999523162842,
+                        1.7999999523162842
+                    ],
+                    "translate": [
+                        133.0,
+                        125.0
+                    ]
+                }
+            }
+        },
         "StartDialogue": {
             "components": {
                 "DialogueComponent": {
                     "defaultProfileId": "",
                     "enabled": true,
+                    "firstDialogueId": "NucleusDimension/StartDialogue",
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
                     "interactDistance": 3.0,
                     "interactable": true,
@@ -1338,6 +1685,7 @@
                 "DialogueComponent": {
                     "defaultProfileId": "",
                     "enabled": true,
+                    "firstDialogueId": "NucleusDimension/StartDialogue_2",
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
                     "interactDistance": 3.0,
                     "interactable": true,
@@ -1398,6 +1746,7 @@
                 "DialogueComponent": {
                     "defaultProfileId": "",
                     "enabled": true,
+                    "firstDialogueId": "NucleusDimension/StartDialogue_3",
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
                     "interactDistance": 3.0,
                     "interactable": true,
@@ -1564,7 +1913,7 @@
                         12.204057693481445
                     ],
                     "translate": [
-                        85.08631896972656,
+                        134.79568481445313,
                         10.19403076171875,
                         0.4276268482208252
                     ]
@@ -3130,7 +3479,7 @@
                     "moveSpeed": 11.0,
                     "respawnPoint": [
                         -20.0,
-                        7.0,
+                        7.400000095367432,
                         10.0
                     ],
                     "spinAttackAnimationSpeed": 1.7999999523162842,
@@ -3394,7 +3743,7 @@
                     "path": "/components/PlayerComponent/respawnPoint",
                     "value": [
                         -20.0,
-                        7.0,
+                        7.400000095367432,
                         10.0
                     ]
                 },
@@ -3878,6 +4227,80 @@
                 }
             }
         },
+        "subIsland1_2_2": {
+            "components": {
+                "CollisionLayerComponent": {
+                    "layer": "Terrain"
+                },
+                "EditTag": {
+                    "name": "subIsland1_2_2",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kNormal",
+                    "castShadow": true,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kToon",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland1.gltf"
+                },
+                "StageComponent": {
+                    "stageColliderName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland1.gltf"
+                },
+                "TerrainMesh": null,
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        -0.5237997174263,
+                        0.0,
+                        0.8518414497375488
+                    ],
+                    "scale": [
+                        2.6271004676818848,
+                        2.6270999908447266,
+                        2.6271004676818848
+                    ],
+                    "translate": [
+                        67.98999786376953,
+                        11.505181312561035,
+                        3.5980546474456787
+                    ]
+                }
+            }
+        },
         "subIsland2": {
             "components": {
                 "CollisionLayerComponent": {
@@ -4099,6 +4522,277 @@
                     ]
                 }
             }
+        },
+        "subIsland2_2_3": {
+            "components": {
+                "CollisionLayerComponent": {
+                    "layer": "Terrain"
+                },
+                "EditTag": {
+                    "name": "subIsland2_2_3",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kNormal",
+                    "castShadow": true,
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kToon",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                "StageComponent": {
+                    "stageColliderName": "resources/game/ClockworksDisease/Model/StageMap/HubStage/subIsland2.gltf"
+                },
+                "TerrainMesh": null,
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        -0.3356377184391022,
+                        0.0,
+                        0.9419911503791809
+                    ],
+                    "scale": [
+                        1.340000033378601,
+                        1.340000033378601,
+                        1.340000033378601
+                    ],
+                    "translate": [
+                        59.60439682006836,
+                        7.224305152893066,
+                        4.080453872680664
+                    ]
+                }
+            }
+        },
+        "warpBlock": {
+            "components": {
+                "CollisionLayerComponent": {
+                    "layer": "Item"
+                },
+                "EditTag": {
+                    "name": "warpBlock",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kAdd",
+                    "castShadow": true,
+                    "color": [
+                        6.098039150238037,
+                        0.6901960968971252,
+                        0.0,
+                        1.0
+                    ],
+                    "drawOutline": true,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kToon",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/game/ClockworksDisease/Model/gimmick/warpBlock.gltf"
+                },
+                "SphereCollider": {
+                    "localCenter": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "radius": 0.5
+                },
+                "StageTransitionComponent": {
+                    "destinationScene": "FlowerDimension",
+                    "persistentId": "",
+                    "returnPosition": [
+                        47.09550476074219,
+                        8.343963623046875,
+                        41.168914794921875
+                    ],
+                    "transitionTime": 0.5
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        50.008880615234375,
+                        9.570798873901367,
+                        45.73057174682617
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "CollisionLayerComponent": {
+                        "layer": "Item"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kAdd",
+                        "castShadow": true,
+                        "color": [
+                            6.098039150238037,
+                            0.6901960968971252,
+                            0.0,
+                            1.0
+                        ],
+                        "drawOutline": true,
+                        "edgeColor": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "noise0",
+                        "receiveShadow": true,
+                        "renderMode": "kToon",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "resources/game/ClockworksDisease/Model/gimmick/warpBlock.gltf"
+                    },
+                    "SphereCollider": {
+                        "localCenter": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "radius": 0.5
+                    },
+                    "StageTransitionComponent": {
+                        "destinationScene": "GameScene",
+                        "persistentId": "",
+                        "returnPosition": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "transitionTime": 0.5
+                    },
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            1.512355923652649,
+                            0.8763733506202698,
+                            4.76885986328125
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\warpBlock.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/StageTransitionComponent/destinationScene",
+                    "value": "FlowerDimension"
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/StageTransitionComponent/returnPosition",
+                    "value": [
+                        47.09550476074219,
+                        8.343963623046875,
+                        41.168914794921875
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        50.008880615234375,
+                        9.570798873901367,
+                        45.73057174682617
+                    ]
+                }
+            ]
         }
     },
     "renderPasses": [
@@ -4445,6 +5139,7 @@
     "systems": [
         "EditSystem",
         "MainStageProgressRestoreSystem",
+        "NumberDisplaySystem",
         "PauseMenuSystem",
         "ModelLoadSystem",
         "SpriteLoadSystem",
@@ -4463,7 +5158,6 @@
         "PlayerHorizontalMoveSystem",
         "PlayerVerticalVelocitySystem",
         "WanderHopEnemySystem",
-        "PlayerAnimationSystem",
         "StaminaUISystem",
         "GroundResetSystem",
         "MagicScaffoldSystem",
@@ -4475,12 +5169,12 @@
         "CollisionEventSystem",
         "PlayerPushBackSystem",
         "ItemGetSystem",
-        "MainStageProgressCaptureSystem",
         "SmallPowerItemSystem",
         "BigPowerItemSystem",
         "SavePointSystem",
         "WarpBlockSystem",
         "PlayerLevelUpSystem",
+        "DebugSkillPointGrantSystem",
         "LevelUISystem",
         "DialogueAutoTriggerSystem",
         "DialogueInteractSystem",
@@ -4496,10 +5190,13 @@
         "MovementSystem",
         "FloatingSystem",
         "RotationalSystem",
+        "PlayerPistolSystem",
         "PlayerAttackHitSystem",
         "PlayerDeathSystem",
         "ComputePlatformDeltaSystem",
+        "PlayerLandingSystem",
         "PlatformRideSystem",
+        "PlayerAnimationSystem",
         "PlayerSpinAttackEffectSystem",
         "EffectEmitSystem",
         "CameraIntroSystem",
@@ -4512,6 +5209,7 @@
         "DrawWaypointRouteSystem",
         "DrawWaypointRouteSystem2D",
         "DebugCameraSystem",
-        "CameraSystem"
+        "CameraSystem",
+        "MainStageProgressCaptureSystem"
     ]
 }

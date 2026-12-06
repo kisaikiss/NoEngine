@@ -7,6 +7,7 @@ struct PlayerControlLockTag {};
 namespace PlayerGameplayId {
 inline constexpr char Lock[] = "game.player.lock";
 inline constexpr char Unlock[] = "game.player.unlock";
+inline constexpr char PistolHit[] = "game.player.pistolHit";
 }
 
 void RegisterPlayerGameplay();
@@ -92,6 +93,7 @@ enum class PlayerActionType {
 	kNone,
 	kAirDash,
 	kSpinAttack,
+	kPistolAim,
 };
 
 // 実行中アクションの共通状態。移動・物理Systemはこの状態を参照して効果を適用する。
@@ -100,6 +102,13 @@ struct PlayerActionComponent {
 	float elapsedTime = 0.0f;
 	No::Vector3 airDashDirection = No::Vector3::ZERO;
 	float animationSpeedBeforeSpinAttack = 1.0f;
+};
+
+// 銃の入力と、このフレームの発砲要求を保持する。シーンへの保存対象にはしない。
+struct PlayerPistolControlComponent {
+	bool aimHeld = false;
+	bool fireTriggered = false;
+	bool fireRequested = false;
 };
 
 // PlayerJumpSystem / PlayerHorizontalMoveSystem / PlayerVerticalVelocitySystem が共有する
@@ -120,6 +129,9 @@ struct PlayerMoveTransientComponent {
 	float slopeY = 0.f;        // 斜面投影による水平移動のy寄与分（PlayerHorizontalMoveSystemが算出）
 	float jumpBufferTimer = 0.f; // 未消費の通常ジャンプ入力の残り保持時間
 	bool bufferedJumpReleased = false; // 着地前に離した入力でも小ジャンプにする
+	No::Vector3 platformVelocity = No::Vector3::ZERO; // 足場を離れるときに引き継ぐ速度
+	No::Vector3 platformAirVelocity = No::Vector3::ZERO; // 空中で徐々に減衰する足場由来の水平速度
+	No::Vector3 lastAirHorizontalVelocity = No::Vector3::ZERO; // 衝突前に設定した合計水平速度
 };
 
 
@@ -129,6 +141,7 @@ enum class PlayerAbility {
 	kHighJump,
 	kAirDash,
 	kMagicScaffold,
+	kPistol,
 };
 
 struct LevelComponent {

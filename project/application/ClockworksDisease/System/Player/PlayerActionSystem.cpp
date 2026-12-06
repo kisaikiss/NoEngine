@@ -1,5 +1,6 @@
 #include "PlayerActionSystem.h"
 #include "PlayerStateMachine.h"
+#include "application/ClockworksDisease/GameSoundEffects.h"
 #include "application/ClockworksDisease/Component/Player/PlayerComponent.h"
 #include "application/ClockworksDisease/Component/Player/PlayerMoveTags.h"
 #include "application/ClockworksDisease/Component/Camera/FollowCameraComponent.h"
@@ -21,6 +22,8 @@ void PlayerActionSystem::Update(No::Registry& registry, float deltaTime) {
 		auto* player = registry.GetComponent<PlayerComponent>(entity);
 		auto* input = registry.GetComponent<PlayerInputComponent>(entity);
 		auto* action = registry.GetComponent<PlayerActionComponent>(entity);
+		auto* pistol = registry.GetComponent<PlayerPistolControlComponent>(entity);
+		if (pistol) pistol->fireRequested = false;
 		auto* ground = registry.GetComponent<No::GroundStateComponent>(entity);
 		auto* attackSensor = registry.GetComponent<No::CapsuleSensorComponent>(entity);
 		if (!attackSensor) attackSensor = registry.AddComponent<No::CapsuleSensorComponent>(entity);
@@ -68,6 +71,19 @@ void PlayerActionSystem::Update(No::Registry& registry, float deltaTime) {
 				velocity->linear.z = 0.f;
 			}
 		}
+		const bool wasAiming = action->activeAction == PlayerActionType::kPistolAim;
+		if (!actionLocked && animator && ground->isGrounded
+			&& backflipPhase == PlayerBackflipPhase::kNone && (!move || (!move->crouching && !move->justJumped))
+			&& pistol && pistol->aimHeld && registry.Has<PistolTag>(entity)) {
+			action->activeAction = PlayerActionType::kPistolAim;
+			action->elapsedTime = wasAiming ? action->elapsedTime + deltaTime : 0.f;
+			pistol->fireRequested = pistol->fireTriggered;
+			continue;
+		}
+		if (wasAiming) {
+			action->activeAction = PlayerActionType::kNone;
+			action->elapsedTime = 0.f;
+		}
 		if (actionLocked || dashMovementLocked) continue;
 
 		// 押した瞬間だけ開始し、連打で再生途中の攻撃を巻き戻さない。
@@ -81,6 +97,7 @@ void PlayerActionSystem::Update(No::Registry& registry, float deltaTime) {
 				attackSensor->enabled = true;
 				action->activeAction = PlayerActionType::kSpinAttack;
 				action->elapsedTime = 0.0f;
+				GameSoundEffects::Play(GameSoundEffects::Effect::kAttack);
 				continue;
 			}
 			animator->animationSpeedMagnification = previousSpeed;

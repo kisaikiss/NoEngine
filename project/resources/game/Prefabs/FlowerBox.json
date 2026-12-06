@@ -1,0 +1,90 @@
+{
+    "components": {
+        "ColliderUpdateTag": null,
+        "CollisionLayerComponent": {
+            "layer": "Terrain"
+        },
+        "EditTag": {
+            "name": "FlowerBox",
+            "parent": null
+        },
+        "MaterialComponent": {
+            "blendMode": "kNormal",
+            "castShadow": true,
+            "color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "drawOutline": false,
+            "edgeColor": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "emissiveIntensity": 1.0,
+            "environmentCoefficient": 0.0,
+            "noiseScrollSpeed": 0.30000001192092896,
+            "noiseTextureName": "noise0",
+            "receiveShadow": true,
+            "renderMode": "kDefault",
+            "rimPower": 2.0,
+            "shininess": 60.0,
+            "textureName": "resources/game/ClockworksDisease/Model/StageMap/FlowerStage/blackboard.png",
+            "unlit": false,
+            "uvPosition": [
+                0.0,
+                0.0
+            ],
+            "uvRotate": 0.0,
+            "uvScale": [
+                1.0,
+                1.0
+            ]
+        },
+        "MeshComponent": {
+            "isVisible": true,
+            "meshName": "resources/game/ClockworksDisease/Model/primitive/box.gltf"
+        },
+        "OBBCollider": {
+            "extents": [
+                1.944907784461975,
+                0.649077832698822,
+                3.8871123790740967
+            ]
+        },
+        "PlatformDeltaComponent": {
+            "frameDelta": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "previousTranslate": [
+                0.0,
+                0.0,
+                0.0
+            ]
+        },
+        "TransformComponent": {
+            "parent": null,
+            "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "scale": [
+                1.944907784461975,
+                0.649077832698822,
+                3.8871123790740967
+            ],
+            "translate": [
+                23.33697509765625,
+                9.436787605285645,
+                69.66848754882813
+            ]
+        }
+    }
+}

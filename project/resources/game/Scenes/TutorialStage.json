@@ -1268,7 +1268,6 @@
                     "collisionStartOffset": 5.0,
                     "currentDistance": 15.0,
                     "distance": 15.0,
-                    "goalViewSpeed": 1.0,
                     "heightFallFollowSpeed": 12.0,
                     "heightRiseCatchUpThreshold": 4.0,
                     "heightRiseFollowSpeed": 2.0,
@@ -5001,6 +5000,7 @@
                     "type": "Through"
                 },
                 "DialogueComponent": {
+                    "firstDialogueId": "TutorialStage/eventPoint",
                     "defaultProfileId": "",
                     "enabled": true,
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
@@ -5078,6 +5078,7 @@
                     "type": "Through"
                 },
                 "DialogueComponent": {
+                    "firstDialogueId": "TutorialStage/eventPoint1",
                     "defaultProfileId": "",
                     "enabled": true,
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
@@ -5147,6 +5148,7 @@
                     "type": "Through"
                 },
                 "DialogueComponent": {
+                    "firstDialogueId": "TutorialStage/eventPoint2",
                     "defaultProfileId": "",
                     "enabled": true,
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
@@ -5220,6 +5222,7 @@
                     "type": "Through"
                 },
                 "DialogueComponent": {
+                    "firstDialogueId": "TutorialStage/eventPoint3",
                     "defaultProfileId": "",
                     "enabled": true,
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
@@ -5297,6 +5300,7 @@
                     "type": "Through"
                 },
                 "DialogueComponent": {
+                    "firstDialogueId": "TutorialStage/eventPoint4",
                     "defaultProfileId": "",
                     "enabled": true,
                     "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
@@ -5879,6 +5883,7 @@
                     "meshName": "savePoint"
                 },
                 "SavePointComponent": {
+                    "persistentId": "TutorialStage/savePoint",
                     "colorMagnification": 5.0,
                     "rotateTime": 1.0
                 },
@@ -6880,7 +6885,6 @@
         "PlayerHorizontalMoveSystem",
         "PlayerVerticalVelocitySystem",
         "WanderHopEnemySystem",
-        "PlayerAnimationSystem",
         "StaminaUISystem",
         "GroundResetSystem",
         "MagicScaffoldSystem",
@@ -6892,12 +6896,12 @@
         "CollisionEventSystem",
         "PlayerPushBackSystem",
         "ItemGetSystem",
-        "MainStageProgressCaptureSystem",
         "SmallPowerItemSystem",
         "BigPowerItemSystem",
         "SavePointSystem",
         "WarpBlockSystem",
         "PlayerLevelUpSystem",
+        "DebugSkillPointGrantSystem",
         "LevelUISystem",
         "DialogueAutoTriggerSystem",
         "DialogueInteractSystem",
@@ -6913,10 +6917,13 @@
         "MovementSystem",
         "FloatingSystem",
         "RotationalSystem",
+        "PlayerPistolSystem",
         "PlayerAttackHitSystem",
         "PlayerDeathSystem",
         "ComputePlatformDeltaSystem",
+        "PlayerLandingSystem",
         "PlatformRideSystem",
+        "PlayerAnimationSystem",
         "PlayerSpinAttackEffectSystem",
         "EffectEmitSystem",
         "CameraIntroSystem",
@@ -6929,6 +6936,7 @@
         "DrawWaypointRouteSystem",
         "DrawWaypointRouteSystem2D",
         "DebugCameraSystem",
-        "CameraSystem"
+        "CameraSystem",
+        "MainStageProgressCaptureSystem"
     ]
 }

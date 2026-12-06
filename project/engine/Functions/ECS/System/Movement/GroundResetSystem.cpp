@@ -12,6 +12,7 @@ void GroundResetSystem::Update(Registry& registry, float deltaTime) {
 		groundState->preIsGrounded = groundState->isGrounded;
 		groundState->isGrounded = false;
 		groundState->groundHeight = 0.f;
+		groundState->movementGroundEntity = INVALID_ENTITY;
 	}
 }
 }

@@ -32,6 +32,7 @@ struct DialogueComponent {
 	float interactDistance = 3.0f;    // 話しかけられる距離
 	bool interactable = true;         // ボタンで話しかけられるか(自動発火専用ならfalse)
 	bool enabled = true;              // 自動発火・グラフを含め、新しい会話の開始を許可するか
+	std::string firstDialogueId;       // 設定すると完了後に再生しない会話として記録する。
 
 	const DialogueProfile* FindProfile(const std::string& id) const;
 	DialogueProfile ResolveProfile(const DialogueLine& line) const;
@@ -62,6 +63,9 @@ struct DialogueStartEvent {
 };
 struct DialogueStopEvent { No::Entity speaker = No::INVALID_ENTITY; };
 struct DialogueEndEvent { No::Entity speaker = No::INVALID_ENTITY; };
+
+bool HasCompletedFirstDialogue(No::Registry& registry, No::Entity speaker);
+void RecordFirstDialogueCompletion(No::Registry& registry, No::Entity speaker);
 
 namespace DialogueGameplayId {
 inline constexpr char Play[] = "application.dialogue.play";

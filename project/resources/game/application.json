@@ -2,6 +2,8 @@
     "scenes": [
         "EngineTestScene",
         "FlowerDimension",
+        "FlowerSub1",
+        "FlowerSub2",
         "GameClearScene",
         "GameScene",
         "NucleusDimension",

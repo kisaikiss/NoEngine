@@ -1,0 +1,6 @@
+{
+    "stages": [
+        { "id": "nucleus", "displayName": "Nucleus Dimension", "scenes": ["NucleusDimension"] },
+        { "id": "flower", "displayName": "Flower Dimension", "scenes": ["FlowerDimension", "FlowerSub1", "FlowerSub2"] }
+    ]
+}

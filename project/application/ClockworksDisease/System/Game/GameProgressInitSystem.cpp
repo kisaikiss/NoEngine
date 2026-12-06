@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "GameProgressInitSystem.h"
 #include "../../Component/Game/GameProgressComponent.h"
+#include "../../Progress/StageCatalog.h"
 
 void GameProgressInitSystem::Update(No::Registry& registry, float deltaTime) {
 	static_cast<void>(deltaTime);
@@ -8,6 +9,11 @@ void GameProgressInitSystem::Update(No::Registry& registry, float deltaTime) {
 	for (auto e : registry.View<GameProgressComponent>()) {
 		auto* progress = registry.GetComponent<GameProgressComponent>(e);
 		if (progress->totalCounted) continue;
+		if (const auto* stage = StageCatalog::FindByScene(No::GetCurrentSceneName(registry))) {
+			progress->totalItemCount = static_cast<uint32_t>(stage->collectibleIds.size());
+			progress->totalCounted = true;
+			continue;
+		}
 
 		uint32_t count = 0;
 		for (auto item : registry.View<CollectibleItemTag>()) {

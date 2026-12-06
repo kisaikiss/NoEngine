@@ -1,5 +1,6 @@
 #include "ClockworksDisease.h"
 
+#include "GameSoundEffects.h"
 #include "Render/ShaderBackgroundPass.h"
 
 #include "Component/Game/GameQuitEvent.h"
@@ -9,6 +10,7 @@
 void ClockworksDisease::Startup(void) {
 	RegisterDialogueGameplay();
 	RegisterPlayerGameplay();
+	GameSoundEffects::Load();
 	ChangeScene("TitleScene");
 
 	// ポーズメニュー
@@ -38,7 +40,7 @@ void ClockworksDisease::Startup(void) {
 
 	// 会話
 	No::InputBindAction("Talk", No::DeviceType::Keyboard, static_cast<int>('F'));
-	No::InputBindAction("Talk", No::DeviceType::GamepadButton, static_cast<int>(No::GamepadButton::X));
+	No::InputBindAction("TalkOnPad", No::DeviceType::GamepadButton, static_cast<int>(No::GamepadButton::X));
 
 	// 移動
 	No::InputBindAxis("Vertical", No::DeviceType::GamepadAxis, static_cast<int>(No::GamepadAxis::LeftStickY), 1.0f, 0.2f);
@@ -75,8 +77,10 @@ void ClockworksDisease::Startup(void) {
 	No::InputBindAction("CreateScaffold", No::DeviceType::Keyboard, static_cast<int>('Q'));
 	No::InputBindAction("CreateScaffold", No::DeviceType::GamepadButton, static_cast<int>(No::GamepadButton::Y));
 
-	No::InputBindAction("ViewGoal", No::DeviceType::Keyboard, static_cast<int>('C'));
-	No::InputBindAction("ViewGoal", No::DeviceType::GamepadButton, static_cast<int>(No::GamepadButton::RB));
+	No::InputBindAction("PistolAim", No::DeviceType::GamepadButton, static_cast<int>(No::GamepadButton::RB));
+	No::InputBindAction("PistolFire", No::DeviceType::GamepadButton, static_cast<int>(No::GamepadButton::X));
+	No::InputBindAction("PistolAim", No::DeviceType::Keyboard, static_cast<int>('C'));
+	No::InputBindAction("PistolFire", No::DeviceType::Keyboard, static_cast<int>('X'));
 
 	No::InputBindAction("Attack", No::DeviceType::Keyboard, static_cast<int>('Z'));
 	No::InputBindAction("Attack", No::DeviceType::GamepadButton, static_cast<int>(No::GamepadButton::X));

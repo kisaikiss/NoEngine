@@ -33,10 +33,13 @@ No::Entity CreatePrompt(No::Registry& registry, No::Entity speaker) {
 
 void DialogueInteractSystem::Update(No::Registry& registry, float deltaTime) {
 	const bool talkPressed = No::InputIsTrigger("Talk");
+	const bool padTalkPressed = No::InputIsTrigger("TalkOnPad");
 	std::vector<No::Entity> targets;
 
 	for (auto player : registry.View<PlayerComponent, No::TransformComponent>()) {
 		if (registry.Has<DialogueLockTag>(player) || registry.Has<PlayerControlLockTag>(player)) continue; // 会話中は新規に始めない
+		const auto* action = registry.GetComponent<PlayerActionComponent>(player);
+		const bool aiming = action && action->activeAction == PlayerActionType::kPistolAim;
 		No::Vector3 playerPos = registry.GetComponent<No::TransformComponent>(player)->GetWorldPosition(registry);
 
 		// 範囲内で最も近い話し相手を選ぶ
@@ -45,6 +48,7 @@ void DialogueInteractSystem::Update(No::Registry& registry, float deltaTime) {
 		for (auto e : registry.View<DialogueComponent, No::TransformComponent>()) {
 			auto* dialogue = registry.GetComponent<DialogueComponent>(e);
 			if (!dialogue->enabled || !dialogue->interactable || dialogue->lines.empty()) continue;
+			if (HasCompletedFirstDialogue(registry, e)) continue;
 
 			float dist = (registry.GetComponent<No::TransformComponent>(e)->GetWorldPosition(registry) - playerPos).Length();
 			if (dist <= dialogue->interactDistance && dist < best) {
@@ -53,9 +57,9 @@ void DialogueInteractSystem::Update(No::Registry& registry, float deltaTime) {
 			}
 		}
 		if (nearest != No::INVALID_ENTITY) {
-			if (talkPressed) {
+			if (talkPressed || (padTalkPressed && !aiming)) {
 				registry.EmitEvent(DialogueStartEvent{ nearest, player });
-			} else if (std::find(targets.begin(), targets.end(), nearest) == targets.end()) {
+			} else if (!aiming && std::find(targets.begin(), targets.end(), nearest) == targets.end()) {
 				targets.push_back(nearest);
 			}
 		}

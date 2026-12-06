@@ -2,6 +2,7 @@
 #include "Scene.h"
 #include "ITransitionEffect.h"
 #include "../ECS/Event/SceneChangeEvent.h"
+#include "engine/Assets/Audio/BgmPlayer.h"
 #include <set>
 #include "externals/nlohmann/json.hpp"
 
@@ -42,6 +43,7 @@ private:
 	std::unordered_map<std::string, TransitionFactory> transitionFactories_;
 	std::unique_ptr<Scene> currentScene_;
 	std::unique_ptr<Scene> pendingScene_;
+	BgmPlayer bgmPlayer_;
 
 	enum class TransitionPhase { None, FadingOut, FadingIn };
 	TransitionPhase transitionPhase_ = TransitionPhase::None;

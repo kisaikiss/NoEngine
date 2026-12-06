@@ -11,6 +11,12 @@ struct PlayerAttackHitEvent {
 	No::Entity enemy;
 };
 
+struct PistolProjectileHitEvent {
+	No::Entity player;
+	No::Entity enemy;
+	No::Vector3 direction;
+};
+
 struct PlayerPushBackEvent { 
 	No::Entity player;
 	No::Entity platform;

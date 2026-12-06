@@ -7,4 +7,5 @@ class NumberDisplaySystem : public No::ISystem {
 public:
 	NumberDisplaySystem() { SetStopInGameStop(false); SetStopInPause(false); }
 	void Update(No::Registry& registry, float deltaTime) override;
+	static void SetDigitUV(No::SpriteComponent& sprite, uint32_t digit);
 };

@@ -1,4 +1,5 @@
 #include "PlayerJumpSystem.h"
+#include "application/ClockworksDisease/GameSoundEffects.h"
 #include "application/ClockworksDisease/Component/Player/PlayerComponent.h"
 #include "PlayerStateMachine.h"
 #include "application/ClockworksDisease/Component/UI/UserInterfaceComponent.h"
@@ -251,6 +252,8 @@ void PlayerJumpSystem::Update(No::Registry& registry, float deltaTime) {
 			&& deathSequence->phase != PlayerDeathSequenceComponent::Phase::kFadeIn;
 		if (isSkip || deathLocked || registry.Has<GoalDirectionLockTag>(entity) || registry.Has<DialogueLockTag>(entity) || registry.Has<PlayerControlLockTag>(entity)) {
 			clearJumpBuffer();
+			transientState->platformVelocity = No::Vector3::ZERO;
+			transientState->platformAirVelocity = No::Vector3::ZERO;
 			ResetCrouchAndBackflip(*transientState, animator);
 			continue;
 		}
@@ -303,6 +306,7 @@ void PlayerJumpSystem::Update(No::Registry& registry, float deltaTime) {
 				playerVariables->yVelocity *= 0.5f;
 			}
 		}
+		if (transientState->justJumped) GameSoundEffects::Play(GameSoundEffects::Effect::kJump);
 		const bool isJumping = PlayerStates::Get(playerVariables->state).IsJumpState()
 			|| transientState->justJumped || !groundState->isGrounded;
 		if (!isJumping || !shadowMesh || !shadowTransform) continue;

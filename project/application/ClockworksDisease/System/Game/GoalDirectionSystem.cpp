@@ -3,6 +3,7 @@
 #include "../../Component/Game/GoalDirectionComponent.h"
 #include "../../Component/Game/GameProgressComponent.h"
 #include "GameResult.h"
+#include "../../Progress/ProgressSession.h"
 
 void GoalDirectionSystem::Update(No::Registry& registry, float deltaTime) {
 	static_cast<void>(deltaTime);
@@ -30,6 +31,11 @@ void GoalDirectionSystem::Update(No::Registry& registry, float deltaTime) {
 			result.totalItemCount = progress->totalItemCount;
 			result.collectedItemCount = progress->collectedItemCount;
 			result.clearTime = progress->elapsedTime;
+		}
+		if (const auto* stage = StageCatalog::FindByScene(No::GetCurrentSceneName(registry))) {
+			const auto total = ProgressSession::GetTotal(*stage);
+			result.totalItemCount = total.total;
+			result.collectedItemCount = total.collected;
 		}
 		GameResult::Set(result);
 

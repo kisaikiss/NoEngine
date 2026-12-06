@@ -197,6 +197,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClCompile Include="application\ClockworksDisease\Component\UI\NumberDisplayComponent.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\UI\GameClearInputSystem.cpp" />
     <ClCompile Include="application\ClockworksDisease\ClockworksDisease.cpp" />
+    <ClCompile Include="application\ClockworksDisease\GameSoundEffects.cpp" />
     <ClCompile Include="application\ClockworksDisease\Component\Background\ShaderBackgroundComponent.cpp" />
     <ClCompile Include="application\ClockworksDisease\Component\Camera\CameraIntroComponent.cpp" />
     <ClCompile Include="application\ClockworksDisease\Component\Camera\FollowCameraComponent.cpp" />
@@ -228,6 +229,9 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClCompile Include="application\ClockworksDisease\System\Game\CollisionEventSystem.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Game\CollisionLayer.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Game\GameProgressInitSystem.cpp" />
+    <ClCompile Include="application\ClockworksDisease\Progress\StageCatalog.cpp" />
+    <ClCompile Include="application\ClockworksDisease\Progress\ProgressSession.cpp" />
+    <ClCompile Include="application\ClockworksDisease\Progress\SaveRepository.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Game\MainStageProgress.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Game\GameResult.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Game\GameTimerSystem.cpp" />
@@ -250,6 +254,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClCompile Include="application\ClockworksDisease\System\Player\PlayerJumpSystem.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Player\PlayerActionSystem.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Player\PlayerAttackHitSystem.cpp" />
+    <ClCompile Include="application\ClockworksDisease\System\Player\PlayerPistolSystem.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Player\PlayerSpinAttackEffectSystem.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Player\PlayerScaffoldActionSystem.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Player\PlayerInputSystem.cpp" />
@@ -297,6 +302,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClCompile Include="engine\Functions\ECS\Component\Asset\AnimatorComponent.cpp" />
     <ClCompile Include="engine\Functions\ECS\Component\Asset\DissolveComponent.cpp" />
     <ClCompile Include="engine\Functions\ECS\Component\Asset\TextComponent.cpp" />
+    <ClCompile Include="engine\Functions\ECS\Component\Asset\BgmComponent.cpp" />
     <ClCompile Include="engine\Functions\ECS\Component\Common\FloatingComponent.cpp" />
     <ClCompile Include="engine\Functions\ECS\Component\Common\RotationalVelocityComponent.cpp" />
     <ClCompile Include="engine\Functions\ECS\Component\Common\TransformRoutineComponent.cpp" />
@@ -319,6 +325,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClCompile Include="engine\Functions\ECS\Component\Common\VelocityComponent.cpp" />
     <ClCompile Include="engine\Functions\ECS\System\Camera\CameraSystem.cpp" />
     <ClCompile Include="engine\Assets\Audio\Audio.cpp" />
+    <ClCompile Include="engine\Assets\Audio\BgmPlayer.cpp" />
     <ClCompile Include="engine\Editor\DataDriven\SceneSerializer.cpp" />
     <ClCompile Include="engine\Editor\Utilities\EditUtils.cpp" />
     <ClCompile Include="engine\Editor\Utilities\MultiEdit.cpp" />
@@ -356,6 +363,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClCompile Include="engine\Functions\ECS\System\Loader\ModelLoadSystem.cpp" />
     <ClCompile Include="engine\Functions\ECS\System\Loader\SpriteLoadSystem.cpp" />
     <ClCompile Include="engine\Functions\ECS\System\Loader\FontLoadSystem.cpp" />
+    <ClCompile Include="engine\Functions\ECS\System\Audio\BgmSystem.cpp" />
     <ClCompile Include="engine\Functions\ECS\System\Movement\Movement2DSystem.cpp" />
     <ClCompile Include="engine\Functions\ECS\System\Movement\MovementSystem.cpp" />
     <ClCompile Include="engine\Functions\ECS\System\Collision\NarrowPhase2DSystem.cpp" />
@@ -552,6 +560,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClCompile Include="engine\Functions\ECS\System\Collision\NarrowPhaseSystem.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Player\PlayerPushBackSystem.cpp" />
     <ClCompile Include="application\ClockworksDisease\System\Player\PlayerAbilityDebugSystem.cpp" />
+    <ClCompile Include="application\ClockworksDisease\System\Player\DebugSkillPointGrantSystem.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
@@ -563,6 +572,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
   <ItemGroup>
     <ClInclude Include="application\ClockworksDisease\System\UI\GameClearInputSystem.h" />
     <ClInclude Include="application\ClockworksDisease\ClockworksDisease.h" />
+    <ClInclude Include="application\ClockworksDisease\GameSoundEffects.h" />
     <ClInclude Include="application\ClockworksDisease\Component\Background\ShaderBackgroundComponent.h" />
     <ClInclude Include="application\ClockworksDisease\Component\Camera\CameraIntroComponent.h" />
     <ClInclude Include="application\ClockworksDisease\Component\Camera\FollowCameraComponent.h" />
@@ -578,6 +588,10 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClInclude Include="application\ClockworksDisease\System\Dialogue\DialogueAutoTriggerSystem.h" />
     <ClInclude Include="application\ClockworksDisease\System\Dialogue\DialogueInteractSystem.h" />
     <ClInclude Include="application\ClockworksDisease\System\Dialogue\DialogueSystem.h" />
+    <ClInclude Include="application\ClockworksDisease\Progress\StageCatalog.h" />
+    <ClInclude Include="application\ClockworksDisease\Progress\ProgressSession.h" />
+    <ClInclude Include="application\ClockworksDisease\Progress\SaveData.h" />
+    <ClInclude Include="application\ClockworksDisease\Progress\SaveRepository.h" />
     <ClInclude Include="application\ClockworksDisease\System\Game\MainStageProgress.h" />
     <ClInclude Include="application\ClockworksDisease\Component\Game\GameQuitEvent.h" />
     <ClInclude Include="application\ClockworksDisease\Component\Game\GoalDirectionComponent.h" />
@@ -670,6 +684,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClInclude Include="engine\Functions\Command\EditCommand\RemoveComponentCommand.h" />
     <ClInclude Include="engine\Functions\ECS\Component\Asset\DissolveComponent.h" />
     <ClInclude Include="engine\Functions\ECS\Component\Asset\TextComponent.h" />
+    <ClInclude Include="engine\Functions\ECS\Component\Asset\BgmComponent.h" />
     <ClInclude Include="engine\Functions\ECS\Component\Common\FloatingComponent.h" />
     <ClInclude Include="engine\Functions\ECS\Component\Common\RotationalVelocityComponent.h" />
     <ClInclude Include="engine\Functions\ECS\Component\Common\TransformRoutineComponent.h" />
@@ -686,6 +701,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClInclude Include="engine\Functions\ECS\Event\CollisionEvents.h" />
     <ClInclude Include="engine\Functions\ECS\System\Camera\CameraSystem.h" />
     <ClInclude Include="engine\Assets\Audio\Audio.h" />
+    <ClInclude Include="engine\Assets\Audio\BgmPlayer.h" />
     <ClInclude Include="engine\Editor\Reflection\ComponentRegistry.h" />
     <ClInclude Include="engine\Editor\DataDriven\SceneSerializer.h" />
     <ClInclude Include="engine\Editor\Utilities\EditUtils.h" />
@@ -701,6 +717,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClInclude Include="engine\Functions\ECS\EventBus.h" />
     <ClInclude Include="engine\Functions\ECS\Event\SceneChangeEvent.h" />
     <ClInclude Include="engine\Functions\ECS\Event\SceneReloadEvent.h" />
+    <ClInclude Include="engine\Functions\ECS\Event\BgmRequestEvent.h" />
     <ClInclude Include="engine\Functions\ECS\System\Collision\CollisionResolutionSystem.h" />
     <ClInclude Include="engine\Functions\ECS\Component\Common\TriggerComponent.h" />
     <ClInclude Include="engine\Functions\ECS\Component\Common\EventLinkComponent.h" />
@@ -727,6 +744,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClInclude Include="engine\Functions\ECS\System\Effect\ParticleEmitterSystem.h" />
     <ClInclude Include="engine\Functions\ECS\System\Effect\ParticleSystem.h" />
     <ClInclude Include="engine\Functions\ECS\System\Loader\FontLoadSystem.h" />
+    <ClInclude Include="engine\Functions\ECS\System\Audio\BgmSystem.h" />
     <ClInclude Include="engine\Functions\ECS\System\Movement\CapturePlatformPrevTransformSystem.h" />
     <ClInclude Include="engine\Functions\ECS\System\Movement\ComputePlatformDeltaSystem.h" />
     <ClInclude Include="engine\Functions\ECS\System\Movement\Floating2DSystem.h" />
@@ -978,6 +996,7 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     <ClInclude Include="application\ClockworksDisease\System\Player\PlayerPushBackSystem.h" />
     <ClInclude Include="externals\magic_enum\magic_enum.hpp" />
     <ClInclude Include="application\ClockworksDisease\System\Player\PlayerAbilityDebugSystem.h" />
+    <ClInclude Include="application\ClockworksDisease\System\Player\DebugSkillPointGrantSystem.h" />
     <ClInclude Include="externals\stb\stb_truetype.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="stdafx.h" />
@@ -1441,7 +1460,16 @@ copy "$(WindowsSdkDir)bin$(TargetPlatformVersion)\x64\dxil.dll" "(TargetDir)dxil
     </None>
     <None Include="resources\engine\Shaders\Random.hlsli" />
     <None Include="resources\game\ClockworksDisease\Shaders\BackgroundCommon.hlsli" />
-    <None Include="resources\game\ClockworksDisease\Shaders\Chalkboard.PS.hlsl" />
+    <None Include="resources\game\ClockworksDisease\Shaders\Chalkboard.PS.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </None>
+    <None Include="resources\game\ClockworksDisease\Shaders\TangledThreads.PS.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </None>
     <None Include="resources\game\Shaders\ShaderMathUtil.hlsli" />
     <None Include="resources\game\td_2304\Json\tdSpriteConfig.json" />
   </ItemGroup>

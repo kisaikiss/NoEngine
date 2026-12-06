@@ -19,7 +19,6 @@ struct FollowCameraComponent {
 
 	float moveSpeed = 10.0f;
 	float playerViewSpeed = 1.0f;
-	float goalViewSpeed = 10.0f;
 	bool autoFollowEnabled = true;
 	float autoFollowDelay = 1.0f; // 手動操作後、自動回転を再開するまでの秒数
 	float autoFollowDeadzoneAngle = 0.15f; // 小さな進行方向の変化には反応しない

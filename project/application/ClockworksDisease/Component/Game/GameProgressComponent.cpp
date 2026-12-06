@@ -2,6 +2,7 @@
 #include "engine/NoEngine.h"
 
 REFLECT_STRUCT_BEGIN(CollectibleItemTag, "ApplicationTag")
+REFLECT_FIELD(persistentId)
 REFLECT_STRUCT_END(CollectibleItemTag)
 
 REFLECT_STRUCT_BEGIN(GoalItemTag, "ApplicationTag")

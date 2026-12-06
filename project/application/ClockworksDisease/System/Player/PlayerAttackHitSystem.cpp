@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "application/ClockworksDisease/GameSoundEffects.h"
 #include "application/ClockworksDisease/Component/Player/PlayerComponent.h"
 #include "application/ClockworksDisease/Component/Player/PlayerDeathComponent.h"
 #include "application/ClockworksDisease/Component/Dialogue/DialogueComponent.h"
@@ -127,14 +128,39 @@ void UpdateDefeatMotion(No::Registry& registry, No::Entity enemy, float deltaTim
 	if (position.y < motion.launchHeight - kMaxFallDistance) DestroyDefeatedEnemy(registry, enemy, motion.instigator);
 }
 
+void DefeatEnemy(No::Registry& registry, No::Entity enemy, No::Entity player, No::Vector3 away) {
+	auto* layer = registry.GetComponent<CollisionLayerComponent>(enemy);
+	if (!layer || (layer->layer & CollisionLayerComponent::Enemy) == CollisionLayerComponent::None) return;
+	const auto* enemyTransform = registry.GetComponent<No::TransformComponent>(enemy);
+	const auto* enemyCollider = registry.GetComponent<No::CapsuleCollider>(enemy);
+	if (!enemyTransform || !enemyCollider) return;
+
+	away.y = 0.f;
+	const auto launchVelocity = away.Normalize() * kLaunchHorizontalSpeed + No::Vector3::UP * kLaunchUpSpeed;
+	const auto launchHeight = enemyTransform->GetWorldPosition(registry).y;
+	*registry.AddComponent<EnemyDefeatMotionComponent>(enemy) = {*enemyCollider, launchVelocity, launchHeight, player};
+
+	// 撃破時点で本体の接触と通常移動を止め、保存した形状を吹き飛びの地面判定に使う。
+	layer->layer = CollisionLayerComponent::None;
+	registry.RemoveComponent<No::CapsuleCollider>(enemy);
+	registry.RemoveComponent<No::VelocityComponent>(enemy);
+	GameSoundEffects::Play(GameSoundEffects::Effect::kEnemyDamage);
+}
+
 class PlayerAttackHitSystem : public No::ISystem {
 public:
 	void Update(No::Registry& registry, float deltaTime) override {
 		const auto hits = registry.PollAllEvents<PlayerAttackHitEvent>();
+		const auto projectileHits = registry.PollAllEvents<PistolProjectileHitEvent>();
 		if (deltaTime <= 0.0f) return;
 
 		for (auto enemy : registry.View<EnemyDefeatMotionComponent, No::TransformComponent>()) {
 			UpdateDefeatMotion(registry, enemy, deltaTime);
+		}
+
+		// 発射済みの弾は、命中までに構えが解除されても有効。
+		for (const auto& hit : projectileHits) {
+			DefeatEnemy(registry, hit.enemy, hit.player, hit.direction);
 		}
 
 		for (auto camera : registry.View<No::TransformComponent, No::CameraComponent, FollowCameraComponent>()) {
@@ -149,27 +175,17 @@ public:
 			if (death && death->phase != PlayerDeathSequenceComponent::Phase::kBlackOut
 				&& death->phase != PlayerDeathSequenceComponent::Phase::kFadeIn) continue;
 
-			auto* layer = registry.GetComponent<CollisionLayerComponent>(hit.enemy);
-			if (!layer || (layer->layer & CollisionLayerComponent::Enemy) == CollisionLayerComponent::None) continue;
 			const auto* playerTransform = registry.GetComponent<No::TransformComponent>(player);
 			const auto* enemyTransform = registry.GetComponent<No::TransformComponent>(hit.enemy);
-			const auto* enemyCollider = registry.GetComponent<No::CapsuleCollider>(hit.enemy);
-			if (!playerTransform || !enemyTransform || !enemyCollider) continue;
+			if (!playerTransform || !enemyTransform) continue;
 
 			const auto startPosition = enemyTransform->GetWorldPosition(registry);
 			auto away = startPosition - playerTransform->GetWorldPosition(registry);
 			away.y = 0.0f;
 			if (away.LengthSquared() <= 1e-6f) {
 				away = playerTransform->rotation.RotateVector(No::Vector3::FORWARD);
-				away.y = 0.0f;
 			}
-			const auto launchVelocity = away.Normalize() * kLaunchHorizontalSpeed + No::Vector3::UP * kLaunchUpSpeed;
-			*registry.AddComponent<EnemyDefeatMotionComponent>(hit.enemy) = {*enemyCollider, launchVelocity, startPosition.y, player};
-
-			// 撃破時点で本体の接触と通常移動を止め、保存した形状を吹き飛びの地面判定に使う。
-			layer->layer = CollisionLayerComponent::None;
-			registry.RemoveComponent<No::CapsuleCollider>(hit.enemy);
-			registry.RemoveComponent<No::VelocityComponent>(hit.enemy);
+			DefeatEnemy(registry, hit.enemy, player, away);
 		}
 	}
 };

@@ -1,5 +1,6 @@
 #include "PlayerInputSystem.h"
 #include "application/ClockworksDisease/Component/Player/PlayerComponent.h"
+#include "application/ClockworksDisease/Component/Player/PlayerMoveTags.h"
 
 void PlayerInputSystem::Update(No::Registry& registry, float deltaTime) {
 	static_cast<void>(deltaTime);
@@ -8,6 +9,7 @@ void PlayerInputSystem::Update(No::Registry& registry, float deltaTime) {
 		if (!input) continue;
 		if (registry.Has<PlayerControlLockTag>(entity)) {
 			*input = {};
+			if (auto* pistol = registry.GetComponent<PlayerPistolControlComponent>(entity)) *pistol = {};
 			continue;
 		}
 
@@ -20,6 +22,11 @@ void PlayerInputSystem::Update(No::Registry& registry, float deltaTime) {
 		input->airDashTriggered = No::InputIsTrigger("AirDash");
 		input->createScaffoldTriggered = No::InputIsTrigger("CreateScaffold");
 		input->attackTriggered = No::InputIsTrigger("Attack");
+		if (registry.Has<PistolTag>(entity)) {
+			auto* pistol = registry.AddComponent<PlayerPistolControlComponent>(entity);
+			pistol->aimHeld = No::InputIsPress("PistolAim");
+			pistol->fireTriggered = No::InputIsTrigger("PistolFire");
+		}
 	}
 }
 

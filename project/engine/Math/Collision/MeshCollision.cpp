@@ -1,4 +1,5 @@
 #include "CollisionFanc.h"
+#include "engine/Functions/ECS/Component/Common/TransformComponent.h"
 #include "../Types/Calculations/Vector3Calculations.h"
 
 namespace NoEngine {
@@ -347,15 +348,41 @@ CapsuleSweepHit SweepCapsuleTerrain(ECS::Registry& registry, const CapsuleWorld&
 	for (auto entity : registry.View<TerrainMesh>()) {
 		if (!IsSolidTerrain(registry, entity)) continue;
 		auto* terrain = registry.GetComponent<TerrainMesh>(entity);
+		const auto previousHit = nearest;
 		SweepTerrainNode(terrain->bvhRoot.get(), terrain->triangles, capsule, origin, extent, displacement, nearest);
+		if (nearest.hit && (!previousHit.hit || nearest.fraction < previousHit.fraction)) nearest.entity = entity;
 		if (nearest.hit && nearest.fraction == 0.0f) break;
 	}
 	return nearest;
 }
 
-Vector3 MoveCapsuleTerrain(ECS::Registry& registry, CapsuleWorld capsule,
-	const Vector3& displacement, Vector3* velocity, float groundSnapDistance, float minGroundNormalY) {
-	Vector3 moved = Vector3::ZERO;
+namespace {
+struct MovementBox {
+	OBBWorld shape;
+	ECS::Entity entity;
+	bool carriesMover;
+};
+
+CapsuleMoveResult MoveCapsuleAgainstTerrainAndBoxes(ECS::Registry& registry, CapsuleWorld capsule,
+	const Vector3& displacement, Vector3* velocity, float groundSnapDistance, float minGroundNormalY,
+	std::span<const MovementBox> boxes, bool checkSupport) {
+	const auto sweep = [&](const Vector3& motion) {
+		auto nearest = SweepCapsuleTerrain(registry, capsule, motion);
+		bool carriesMover = false;
+		for (const auto& box : boxes) {
+			if (nearest.hit && nearest.fraction == 0.0f) break;
+			const auto hit = SweepCapsuleBox(capsule, motion, box.shape);
+			if (hit.hit && (!nearest.hit || hit.fraction < nearest.fraction)) {
+				nearest = hit;
+				nearest.entity = box.entity;
+				carriesMover = box.carriesMover;
+			}
+		}
+		return std::pair{ nearest, carriesMover };
+	};
+
+	CapsuleMoveResult result;
+	auto& moved = result.displacement;
 	std::vector<int> candidates;
 	// 修正のたびに再クエリを行うこと。ある面を押し出すと、別の面に影響が及ぶ可能性があるためである。
 	for (int iteration = 0; iteration < 8; ++iteration) {
@@ -382,7 +409,7 @@ Vector3 MoveCapsuleTerrain(ECS::Registry& registry, CapsuleWorld capsule,
 	Vector3 remaining = displacement;
 	std::vector<Vector3> normals;
 	for (int iteration = 0; iteration < 8 && remaining.LengthSquared() > 1e-12f; ++iteration) {
-		const auto hit = SweepCapsuleTerrain(registry, capsule, remaining);
+		const auto hit = sweep(remaining).first;
 		const Vector3 step = remaining * hit.fraction;
 		capsule.p0 += step;
 		capsule.p1 += step;
@@ -406,12 +433,66 @@ Vector3 MoveCapsuleTerrain(ECS::Registry& registry, CapsuleWorld capsule,
 	// 最初の障害物が壁や急斜面なら、その先にある地面には吸着しない。
 	if (groundSnapDistance > 0.f) {
 		const Vector3 down{ 0.f, -groundSnapDistance, 0.f };
-		const auto ground = SweepCapsuleTerrain(registry, capsule, down);
-		if (ground.hit && ground.normal.y >= minGroundNormalY) {
-			moved += down * ground.fraction;
+		const auto [ground, carriesMover] = sweep(down);
+		// 乗っている移動足場への追従は、この後の足場追従システムが行う。
+		if (ground.hit && !carriesMover && ground.normal.y >= minGroundNormalY) {
+			const Vector3 step = down * ground.fraction;
+			capsule.p0 += step;
+			capsule.p1 += step;
+			moved += step;
 		}
 	}
-	return moved;
+	if (checkSupport) {
+		// スライドで足場の外まで移動する場合があるので、最終位置のすぐ下で接地を確かめる。
+		const auto support = sweep({ 0.f, -0.002f, 0.f }).first;
+		if (support.hit && support.normal.y >= minGroundNormalY) result.support = support;
+	}
+	return result;
+}
+}
+
+Vector3 MoveCapsuleTerrain(ECS::Registry& registry, CapsuleWorld capsule,
+	const Vector3& displacement, Vector3* velocity, float groundSnapDistance, float minGroundNormalY) {
+	return MoveCapsuleAgainstTerrainAndBoxes(registry, capsule, displacement, velocity, groundSnapDistance,
+		minGroundNormalY, {}, false).displacement;
+}
+
+CapsuleMoveResult MoveCapsule(ECS::Registry& registry, ECS::Entity mover, CapsuleWorld capsule,
+	const Vector3& displacement, Vector3* velocity, float groundSnapDistance, float minGroundNormalY) {
+	const auto* ground = registry.GetComponent<Component::GroundStateComponent>(mover);
+	const auto blocksMovement = [&](ECS::Entity box) {
+		const auto* body = registry.GetComponent<Component::CollisionBody>(box);
+		return box != mover && (!body || body->type == Component::BodyType::Static);
+	};
+	const auto getCarryingPlatform = [&](ECS::Entity box) -> const Component::PlatformDeltaComponent* {
+		if (ground && ground->isGrounded && ground->groundEntity == box) {
+			return registry.GetComponent<Component::PlatformDeltaComponent>(box);
+		}
+		return nullptr;
+	};
+	std::vector<MovementBox> boxes;
+	for (auto entity : registry.View<AABBCollider, Component::TransformComponent>()) {
+		if (!blocksMovement(entity)) continue;
+		const auto box = GetWorldAABB(registry.GetComponent<Component::TransformComponent>(entity),
+			registry.GetComponent<AABBCollider>(entity), registry);
+		boxes.push_back({ { (box.min + box.max) * 0.5f, Quaternion::IDENTITY, (box.max - box.min) * 0.5f },
+			entity, getCarryingPlatform(entity) != nullptr });
+	}
+	for (auto entity : registry.View<OBBCollider, Component::TransformComponent>()) {
+		if (!blocksMovement(entity)) continue;
+		auto box = GetWorldOBB(registry.GetComponent<Component::TransformComponent>(entity),
+			registry.GetComponent<OBBCollider>(entity), registry);
+		const auto* platform = getCarryingPlatform(entity);
+		if (platform && platform->hasPreviousTransform) {
+			// 乗っている間は回転前の姿勢で歩行を解決し、その後に足場の回転を適用する。
+			box.center = platform->previousTranslate;
+			box.rotation = platform->previousRotation;
+		}
+		boxes.push_back({ box, entity, platform != nullptr });
+	}
+	const bool checkSupport = ground && !ground->isGrounded && displacement.y <= 0.0f;
+	return MoveCapsuleAgainstTerrainAndBoxes(registry, capsule, displacement, velocity, groundSnapDistance,
+		minGroundNormalY, boxes, checkSupport);
 }
 
 }

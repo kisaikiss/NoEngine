@@ -8,6 +8,7 @@
 #include "engine/Functions/ECS/Component/Common/TransformComponent.h"
 #include "engine/Functions/ECS/Component/Common/CameraComponent.h"
 #include "engine/Functions/ECS/System/SystemSceneConfig.h"
+#include "engine/Functions/ECS/Event/BgmRequestEvent.h"
 #include "engine/Functions/ECS/Event/SceneReloadEvent.h"
 #include "engine/Functions/ECS/System/PlayModeController.h"
 #include "engine/Editor/DataDriven/SceneSerializer.h"
@@ -73,6 +74,7 @@ std::unique_ptr<Scene> SceneManager::LoadScene(const std::string& name) {
 }
 
 void SceneManager::CommitScene(std::unique_ptr<Scene> next) {
+	bgmPlayer_.Stop();
 	// 読み込み成功後、古いRegistryやSystemを参照する履歴とコールバックを破棄する。
 	Editor::EditorCommandOperator::Reset();
 	Editor::SetEditPrefabCallback({});
@@ -241,6 +243,24 @@ void SceneManager::Update(ComputeContext& ctx, float deltaTime) {
 		ReloadScene();
 	}
 	DrawSceneMenu();
+
+	const Component::BgmComponent* bgm = nullptr;
+	if (auto* registry = GetRegistry()) {
+		if (const auto request = registry->PollEvent<Event::BgmRequestEvent>()) {
+			bgm = registry->GetComponent<Component::BgmComponent>(request->entity);
+		}
+	}
+
+	auto bgmState = BgmPlayer::State::Playing;
+#ifdef USE_IMGUI
+	using PlayState = ECS::PlayModeController::State;
+	switch (ECS::PlayModeController::GetState()) {
+	case PlayState::kEditing: bgmState = BgmPlayer::State::Stopped; break;
+	case PlayState::kPaused: bgmState = BgmPlayer::State::Paused; break;
+	case PlayState::kPlaying: break;
+	}
+#endif
+	bgmPlayer_.Update(bgmState, bgm);
 }
 
 void SceneManager::DrawSceneMenu() {

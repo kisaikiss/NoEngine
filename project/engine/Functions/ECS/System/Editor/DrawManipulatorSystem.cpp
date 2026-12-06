@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "engine/Functions/Command/EditCommand/FunctionCommand.h"
 #include "DrawManipulatorSystem.h"
+#include "../PlayModeController.h"
 #include "../PlayModeStaticState.h"
 #include "engine/Editor/Commands/EditTag.h"
 #include "engine/Editor/Utilities/EditUtils.h"
@@ -55,6 +56,33 @@ struct GizmoSettings {
 GizmoSettings sGizmoSettings;
 REGISTER_PLAY_MODE_STATIC(sGizmoSettings);
 
+struct GizmoOperationBinding {
+	ImGuiKey key;
+	ImGuizmo::OPERATION operation;
+	const char* label;
+};
+
+constexpr GizmoOperationBinding kGizmoOperationBindings[] = {
+	{ ImGuiKey_1, ImGuizmo::TRANSLATE, "Move (1)" },
+	{ ImGuiKey_2, ImGuizmo::ROTATE, "Rotate (2)" },
+	{ ImGuiKey_3, ImGuizmo::SCALE, "Scale (3)" },
+};
+
+void HandleGizmoOperationShortcuts() {
+	// ドラッグ終了時のUndo記録には、ドラッグ開始時と同じ操作を使う。
+	if (!ImGui::IsWindowFocused() || PlayModeController::IsInPlayMode() || ImGuizmo::IsUsingAny()
+		|| ImGui::GetIO().WantTextInput || ImGui::IsAnyItemActive()
+		|| ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopup)) {
+		return;
+	}
+
+	for (const auto& binding : kGizmoOperationBindings) {
+		if (ImGui::Shortcut(binding.key)) {
+			sGizmoSettings.operation = binding.operation;
+		}
+	}
+}
+
 // 設定はボタンを押したときだけ開き、通常はシーンを広く表示する。
 bool DrawGizmoSettings(const Math::Vector4& rect, bool* routeMode, int* waypointIndex, size_t waypointCount) {
 	const float panelWidth = std::max(1.f, std::min(330.f, rect.z - 16.f));
@@ -79,12 +107,10 @@ bool DrawGizmoSettings(const Math::Vector4& rect, bool* routeMode, int* waypoint
 				|| ImGui::IsItemActive() || ImGui::IsItemDeactivated();
 		};
 		ImGui::TextUnformatted("Gizmo");
-		const char* operationLabels[] = { "Move", "Rotate", "Scale" };
-		const ImGuizmo::OPERATION operations[] = { ImGuizmo::TRANSLATE, ImGuizmo::ROTATE, ImGuizmo::SCALE };
-		for (int i = 0; i < 3; ++i) {
-			if (i > 0) ImGui::SameLine();
-			if (ImGui::RadioButton(operationLabels[i], sGizmoSettings.operation == operations[i])) {
-				sGizmoSettings.operation = operations[i];
+		for (const auto& binding : kGizmoOperationBindings) {
+			if (&binding != kGizmoOperationBindings) ImGui::SameLine();
+			if (ImGui::RadioButton(binding.label, sGizmoSettings.operation == binding.operation)) {
+				sGizmoSettings.operation = binding.operation;
 			}
 			trackInteraction();
 		}
@@ -325,6 +351,7 @@ void DrawManipulatorSystem::Update(Registry& registry, float deltaTime) {
 					waypointIndex = &sSelectedWaypointIndex2D;
 					waypointCount = routine->keyframes.size();
 				}
+				HandleGizmoOperationShortcuts();
 				settingsBlocked = DrawGizmoSettings(rect, routeMode, waypointIndex, waypointCount);
 				break;
 			}

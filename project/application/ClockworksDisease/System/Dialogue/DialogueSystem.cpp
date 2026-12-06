@@ -111,7 +111,7 @@ void DialogueSystem::Update(No::Registry& registry, float deltaTime) {
 	}
 
 	// ボタン入力
-	if (No::InputIsTrigger("Talk")) {
+	if (No::InputIsTrigger("Talk") || No::InputIsTrigger("TalkOnPad")) {
 		if (!IsLineFullyShown()) {
 			// 途中なら全文を即表示する
 			charCount_ = totalChars_;
@@ -221,6 +221,7 @@ void DialogueSystem::UpdateLayout(No::Registry& registry) {
 bool DialogueSystem::Begin(No::Registry& registry, No::Entity speaker, No::Entity interactingPlayer) {
 	auto* dialogue = registry.GetComponent<DialogueComponent>(speaker);
 	if (!dialogue || !dialogue->enabled || dialogue->lines.empty()) return false;
+	if (HasCompletedFirstDialogue(registry, speaker)) return false;
 
 	active_ = true;
 	speaker_ = speaker;
@@ -262,11 +263,17 @@ void DialogueSystem::End(No::Registry& registry, bool cancelled) {
 		if (registry.Has<DialogueLockTag>(player)) registry.RemoveComponent<DialogueLockTag>(player);
 	}
 	if (!cancelled) {
+		RecordFirstDialogueCompletion(registry, speaker_);
 		if (interactingPlayer_ != No::INVALID_ENTITY && registry.Has<SkillShopNpcTag>(speaker_)) {
 			registry.EmitEvent(OpenSkillShopEvent{ interactingPlayer_ });
 		} else {
 			registry.EmitEvent(DialogueEndEvent{ speaker_ });
 		}
+	}
+	if (cancelled) {
+		const auto* dialogue = registry.GetComponent<DialogueComponent>(speaker_);
+		auto* trigger = registry.GetComponent<NoEngine::Component::TriggerComponent>(speaker_);
+		if (dialogue && !dialogue->firstDialogueId.empty() && trigger && trigger->oneShot) trigger->activated = false;
 	}
 	NoEngine::Gameplay::EmitGameplayEvent(registry, speaker_,
 		cancelled ? DialogueGameplayId::Cancelled : DialogueGameplayId::Finished);
