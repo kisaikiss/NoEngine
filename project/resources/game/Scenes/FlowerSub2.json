@@ -1387,9 +1387,9 @@
                 },
                 "DebugCameraComponent": {
                     "center": [
-                        100.55424499511719,
-                        57.53584289550781,
-                        -74.49991607666016
+                        98.31324768066406,
+                        34.03507614135742,
+                        -43.22649383544922
                     ],
                     "distance": 24.76100730895996,
                     "drawCenter": false,
@@ -1404,10 +1404,10 @@
                 "TransformComponent": {
                     "parent": null,
                     "rotation": [
-                        0.18312057852745056,
-                        -0.42823317646980286,
-                        0.08906857669353485,
-                        0.8804261088371277
+                        0.19015070796012878,
+                        -0.5512502193450928,
+                        0.1307324767112732,
+                        0.8017947673797607
                     ],
                     "scale": [
                         1.0,
@@ -1415,9 +1415,9 @@
                         1.0
                     ],
                     "translate": [
-                        118.41769409179688,
-                        67.40885925292969,
-                        -88.51876831054688
+                        118.97039794921875,
+                        45.1541633605957,
+                        -51.1483268737793
                     ]
                 }
             }
@@ -4540,211 +4540,6 @@
                 }
             ]
         },
-        "FlowerBox_3_3_2": {
-            "components": {
-                "ColliderUpdateTag": null,
-                "CollisionLayerComponent": {
-                    "layer": "Terrain"
-                },
-                "EditTag": {
-                    "name": "FlowerBox_3_3_2",
-                    "parent": "Stage"
-                },
-                "MaterialComponent": {
-                    "blendMode": "kNormal",
-                    "castShadow": true,
-                    "color": [
-                        1.0,
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "drawOutline": false,
-                    "edgeColor": [
-                        1.0,
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "emissiveIntensity": 1.0,
-                    "environmentCoefficient": 0.0,
-                    "noiseScrollSpeed": 0.30000001192092896,
-                    "noiseTextureName": "noise0",
-                    "receiveShadow": true,
-                    "renderMode": "kDefault",
-                    "rimPower": 2.0,
-                    "shininess": 60.0,
-                    "textureName": "resources/game/ClockworksDisease/Model/StageMap/FlowerStage/blackboard.png",
-                    "unlit": false,
-                    "uvPosition": [
-                        0.0,
-                        0.0
-                    ],
-                    "uvRotate": 0.0,
-                    "uvScale": [
-                        1.0,
-                        1.0
-                    ]
-                },
-                "MeshComponent": {
-                    "isVisible": true,
-                    "meshName": "resources/game/ClockworksDisease/Model/primitive/box.gltf"
-                },
-                "OBBCollider": {
-                    "extents": [
-                        46.54277420043945,
-                        3.253211498260498,
-                        48.18701171875
-                    ]
-                },
-                "PlatformDeltaComponent": {
-                    "frameDelta": [
-                        0.0,
-                        0.0,
-                        0.0
-                    ],
-                    "previousTranslate": [
-                        0.0,
-                        0.0,
-                        0.0
-                    ]
-                },
-                "TransformComponent": {
-                    "parent": null,
-                    "rotation": [
-                        0.0,
-                        0.0,
-                        0.0,
-                        1.0
-                    ],
-                    "scale": [
-                        46.54277420043945,
-                        3.253211498260498,
-                        48.18701171875
-                    ],
-                    "translate": [
-                        23.336711883544922,
-                        1.1332021951675415,
-                        -33.183250427246094
-                    ]
-                }
-            },
-            "prefabBase": {
-                "components": {
-                    "ColliderUpdateTag": null,
-                    "CollisionLayerComponent": {
-                        "layer": "Terrain"
-                    },
-                    "MaterialComponent": {
-                        "blendMode": "kNormal",
-                        "castShadow": true,
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "drawOutline": false,
-                        "edgeColor": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "emissiveIntensity": 1.0,
-                        "environmentCoefficient": 0.0,
-                        "noiseScrollSpeed": 0.30000001192092896,
-                        "noiseTextureName": "noise0",
-                        "receiveShadow": true,
-                        "renderMode": "kDefault",
-                        "rimPower": 2.0,
-                        "shininess": 60.0,
-                        "textureName": "resources/game/ClockworksDisease/Model/StageMap/FlowerStage/blackboard.png",
-                        "unlit": false,
-                        "uvPosition": [
-                            0.0,
-                            0.0
-                        ],
-                        "uvRotate": 0.0,
-                        "uvScale": [
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "MeshComponent": {
-                        "isVisible": true,
-                        "meshName": "resources/game/ClockworksDisease/Model/primitive/box.gltf"
-                    },
-                    "OBBCollider": {
-                        "extents": [
-                            1.944907784461975,
-                            0.649077832698822,
-                            3.8871123790740967
-                        ]
-                    },
-                    "PlatformDeltaComponent": {
-                        "frameDelta": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "previousTranslate": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ]
-                    },
-                    "TransformComponent": {
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            0.0,
-                            1.0
-                        ],
-                        "scale": [
-                            1.944907784461975,
-                            0.649077832698822,
-                            3.8871123790740967
-                        ],
-                        "translate": [
-                            23.33697509765625,
-                            9.436787605285645,
-                            69.66848754882813
-                        ]
-                    }
-                }
-            },
-            "prefabInstance": "resources/game/Prefabs\\FlowerBox.json",
-            "prefabOverrides": [
-                {
-                    "op": "replace",
-                    "path": "/components/OBBCollider/extents",
-                    "value": [
-                        46.54277420043945,
-                        3.253211498260498,
-                        48.18701171875
-                    ]
-                },
-                {
-                    "op": "replace",
-                    "path": "/components/TransformComponent/scale",
-                    "value": [
-                        46.54277420043945,
-                        3.253211498260498,
-                        48.18701171875
-                    ]
-                },
-                {
-                    "op": "replace",
-                    "path": "/components/TransformComponent/translate",
-                    "value": [
-                        23.336711883544922,
-                        1.1332021951675415,
-                        -33.183250427246094
-                    ]
-                }
-            ]
-        },
         "FlowerBox_3_4": {
             "components": {
                 "ColliderUpdateTag": null,
@@ -4848,20 +4643,20 @@
                                     "duration": 6.0,
                                     "easing": "EaseInOutQuad",
                                     "rotation": [
+                                        -0.590408444404602,
                                         0.0,
                                         0.0,
-                                        0.0,
-                                        1.0
+                                        0.8071045875549316
                                     ],
                                     "scale": [
                                         7.0,
-                                        7.0,
+                                        15.637819290161133,
                                         7.0
                                     ],
                                     "translate": [
                                         23.33669662475586,
-                                        8.630549430847168,
-                                        -31.373435974121094
+                                        12.011516571044922,
+                                        -35.81123733520508
                                     ]
                                 },
                                 {
@@ -5023,20 +4818,20 @@
                                         "duration": 6.0,
                                         "easing": "EaseInOutQuad",
                                         "rotation": [
+                                            -0.590408444404602,
                                             0.0,
                                             0.0,
-                                            0.0,
-                                            1.0
+                                            0.8071045875549316
                                         ],
                                         "scale": [
                                             7.0,
-                                            7.0,
+                                            15.637819290161133,
                                             7.0
                                         ],
                                         "translate": [
                                             23.33669662475586,
-                                            8.630549430847168,
-                                            -31.373435974121094
+                                            12.011516571044922,
+                                            -35.81123733520508
                                         ]
                                     },
                                     {
@@ -5065,621 +4860,6 @@
                             }
                         ]
                     }
-                }
-            ]
-        },
-        "FlowerBox_3_5": {
-            "components": {
-                "ColliderUpdateTag": null,
-                "CollisionLayerComponent": {
-                    "layer": "Terrain"
-                },
-                "EditTag": {
-                    "name": "FlowerBox_3_5",
-                    "parent": "Stage"
-                },
-                "MaterialComponent": {
-                    "blendMode": "kNormal",
-                    "castShadow": true,
-                    "color": [
-                        1.0,
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "drawOutline": false,
-                    "edgeColor": [
-                        1.0,
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "emissiveIntensity": 1.0,
-                    "environmentCoefficient": 0.0,
-                    "noiseScrollSpeed": 0.30000001192092896,
-                    "noiseTextureName": "noise0",
-                    "receiveShadow": true,
-                    "renderMode": "kDefault",
-                    "rimPower": 2.0,
-                    "shininess": 60.0,
-                    "textureName": "resources/game/ClockworksDisease/Model/StageMap/FlowerStage/blackboard.png",
-                    "unlit": false,
-                    "uvPosition": [
-                        0.0,
-                        0.0
-                    ],
-                    "uvRotate": 0.0,
-                    "uvScale": [
-                        1.0,
-                        1.0
-                    ]
-                },
-                "MeshComponent": {
-                    "isVisible": true,
-                    "meshName": "resources/game/ClockworksDisease/Model/primitive/box.gltf"
-                },
-                "OBBCollider": {
-                    "extents": [
-                        6.989251136779785,
-                        2.2418031692504883,
-                        7.782844066619873
-                    ]
-                },
-                "PlatformDeltaComponent": {
-                    "frameDelta": [
-                        0.0,
-                        0.0,
-                        0.0
-                    ],
-                    "previousTranslate": [
-                        0.0,
-                        0.0,
-                        0.0
-                    ]
-                },
-                "TransformComponent": {
-                    "parent": null,
-                    "rotation": [
-                        0.0,
-                        0.0,
-                        0.0,
-                        1.0
-                    ],
-                    "scale": [
-                        6.989251136779785,
-                        2.2418031692504883,
-                        7.782844066619873
-                    ],
-                    "translate": [
-                        37.12233352661133,
-                        3.8702964782714844,
-                        -30.839168548583984
-                    ]
-                }
-            },
-            "prefabBase": {
-                "components": {
-                    "ColliderUpdateTag": null,
-                    "CollisionLayerComponent": {
-                        "layer": "Terrain"
-                    },
-                    "MaterialComponent": {
-                        "blendMode": "kNormal",
-                        "castShadow": true,
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "drawOutline": false,
-                        "edgeColor": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "emissiveIntensity": 1.0,
-                        "environmentCoefficient": 0.0,
-                        "noiseScrollSpeed": 0.30000001192092896,
-                        "noiseTextureName": "noise0",
-                        "receiveShadow": true,
-                        "renderMode": "kDefault",
-                        "rimPower": 2.0,
-                        "shininess": 60.0,
-                        "textureName": "resources/game/ClockworksDisease/Model/StageMap/FlowerStage/blackboard.png",
-                        "unlit": false,
-                        "uvPosition": [
-                            0.0,
-                            0.0
-                        ],
-                        "uvRotate": 0.0,
-                        "uvScale": [
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "MeshComponent": {
-                        "isVisible": true,
-                        "meshName": "resources/game/ClockworksDisease/Model/primitive/box.gltf"
-                    },
-                    "OBBCollider": {
-                        "extents": [
-                            1.944907784461975,
-                            0.649077832698822,
-                            3.8871123790740967
-                        ]
-                    },
-                    "PlatformDeltaComponent": {
-                        "frameDelta": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "previousTranslate": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ]
-                    },
-                    "TransformComponent": {
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            0.0,
-                            1.0
-                        ],
-                        "scale": [
-                            1.944907784461975,
-                            0.649077832698822,
-                            3.8871123790740967
-                        ],
-                        "translate": [
-                            23.33697509765625,
-                            9.436787605285645,
-                            69.66848754882813
-                        ]
-                    }
-                }
-            },
-            "prefabInstance": "resources/game/Prefabs\\FlowerBox.json",
-            "prefabOverrides": [
-                {
-                    "op": "replace",
-                    "path": "/components/OBBCollider/extents",
-                    "value": [
-                        6.989251136779785,
-                        2.2418031692504883,
-                        7.782844066619873
-                    ]
-                },
-                {
-                    "op": "replace",
-                    "path": "/components/TransformComponent/scale",
-                    "value": [
-                        6.989251136779785,
-                        2.2418031692504883,
-                        7.782844066619873
-                    ]
-                },
-                {
-                    "op": "replace",
-                    "path": "/components/TransformComponent/translate",
-                    "value": [
-                        37.12233352661133,
-                        3.8702964782714844,
-                        -30.839168548583984
-                    ]
-                }
-            ]
-        },
-        "FlowerBox_3_5_2": {
-            "components": {
-                "ColliderUpdateTag": null,
-                "CollisionLayerComponent": {
-                    "layer": "Terrain"
-                },
-                "EditTag": {
-                    "name": "FlowerBox_3_5_2",
-                    "parent": "Stage"
-                },
-                "MaterialComponent": {
-                    "blendMode": "kNormal",
-                    "castShadow": true,
-                    "color": [
-                        1.0,
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "drawOutline": false,
-                    "edgeColor": [
-                        1.0,
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "emissiveIntensity": 1.0,
-                    "environmentCoefficient": 0.0,
-                    "noiseScrollSpeed": 0.30000001192092896,
-                    "noiseTextureName": "noise0",
-                    "receiveShadow": true,
-                    "renderMode": "kDefault",
-                    "rimPower": 2.0,
-                    "shininess": 60.0,
-                    "textureName": "resources/game/ClockworksDisease/Model/StageMap/FlowerStage/blackboard.png",
-                    "unlit": false,
-                    "uvPosition": [
-                        0.0,
-                        0.0
-                    ],
-                    "uvRotate": 0.0,
-                    "uvScale": [
-                        1.0,
-                        1.0
-                    ]
-                },
-                "MeshComponent": {
-                    "isVisible": true,
-                    "meshName": "resources/game/ClockworksDisease/Model/primitive/box.gltf"
-                },
-                "OBBCollider": {
-                    "extents": [
-                        6.989251136779785,
-                        2.2418031692504883,
-                        7.782844066619873
-                    ]
-                },
-                "PlatformDeltaComponent": {
-                    "frameDelta": [
-                        0.0,
-                        0.0,
-                        0.0
-                    ],
-                    "previousTranslate": [
-                        0.0,
-                        0.0,
-                        0.0
-                    ]
-                },
-                "TransformComponent": {
-                    "parent": null,
-                    "rotation": [
-                        0.0,
-                        0.0,
-                        0.0,
-                        1.0
-                    ],
-                    "scale": [
-                        6.989251136779785,
-                        2.2418031692504883,
-                        7.782844066619873
-                    ],
-                    "translate": [
-                        37.12233352661133,
-                        6.012176513671875,
-                        -22.78811264038086
-                    ]
-                }
-            },
-            "prefabBase": {
-                "components": {
-                    "ColliderUpdateTag": null,
-                    "CollisionLayerComponent": {
-                        "layer": "Terrain"
-                    },
-                    "MaterialComponent": {
-                        "blendMode": "kNormal",
-                        "castShadow": true,
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "drawOutline": false,
-                        "edgeColor": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "emissiveIntensity": 1.0,
-                        "environmentCoefficient": 0.0,
-                        "noiseScrollSpeed": 0.30000001192092896,
-                        "noiseTextureName": "noise0",
-                        "receiveShadow": true,
-                        "renderMode": "kDefault",
-                        "rimPower": 2.0,
-                        "shininess": 60.0,
-                        "textureName": "resources/game/ClockworksDisease/Model/StageMap/FlowerStage/blackboard.png",
-                        "unlit": false,
-                        "uvPosition": [
-                            0.0,
-                            0.0
-                        ],
-                        "uvRotate": 0.0,
-                        "uvScale": [
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "MeshComponent": {
-                        "isVisible": true,
-                        "meshName": "resources/game/ClockworksDisease/Model/primitive/box.gltf"
-                    },
-                    "OBBCollider": {
-                        "extents": [
-                            1.944907784461975,
-                            0.649077832698822,
-                            3.8871123790740967
-                        ]
-                    },
-                    "PlatformDeltaComponent": {
-                        "frameDelta": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "previousTranslate": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ]
-                    },
-                    "TransformComponent": {
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            0.0,
-                            1.0
-                        ],
-                        "scale": [
-                            1.944907784461975,
-                            0.649077832698822,
-                            3.8871123790740967
-                        ],
-                        "translate": [
-                            23.33697509765625,
-                            9.436787605285645,
-                            69.66848754882813
-                        ]
-                    }
-                }
-            },
-            "prefabInstance": "resources/game/Prefabs\\FlowerBox.json",
-            "prefabOverrides": [
-                {
-                    "op": "replace",
-                    "path": "/components/OBBCollider/extents",
-                    "value": [
-                        6.989251136779785,
-                        2.2418031692504883,
-                        7.782844066619873
-                    ]
-                },
-                {
-                    "op": "replace",
-                    "path": "/components/TransformComponent/scale",
-                    "value": [
-                        6.989251136779785,
-                        2.2418031692504883,
-                        7.782844066619873
-                    ]
-                },
-                {
-                    "op": "replace",
-                    "path": "/components/TransformComponent/translate",
-                    "value": [
-                        37.12233352661133,
-                        6.012176513671875,
-                        -22.78811264038086
-                    ]
-                }
-            ]
-        },
-        "FlowerBox_3_5_2_2": {
-            "components": {
-                "ColliderUpdateTag": null,
-                "CollisionLayerComponent": {
-                    "layer": "Terrain"
-                },
-                "EditTag": {
-                    "name": "FlowerBox_3_5_2_2",
-                    "parent": "Stage"
-                },
-                "MaterialComponent": {
-                    "blendMode": "kNormal",
-                    "castShadow": true,
-                    "color": [
-                        1.0,
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "drawOutline": false,
-                    "edgeColor": [
-                        1.0,
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "emissiveIntensity": 1.0,
-                    "environmentCoefficient": 0.0,
-                    "noiseScrollSpeed": 0.30000001192092896,
-                    "noiseTextureName": "noise0",
-                    "receiveShadow": true,
-                    "renderMode": "kDefault",
-                    "rimPower": 2.0,
-                    "shininess": 60.0,
-                    "textureName": "resources/game/ClockworksDisease/Model/StageMap/FlowerStage/blackboard.png",
-                    "unlit": false,
-                    "uvPosition": [
-                        0.0,
-                        0.0
-                    ],
-                    "uvRotate": 0.0,
-                    "uvScale": [
-                        1.0,
-                        1.0
-                    ]
-                },
-                "MeshComponent": {
-                    "isVisible": true,
-                    "meshName": "resources/game/ClockworksDisease/Model/primitive/box.gltf"
-                },
-                "OBBCollider": {
-                    "extents": [
-                        6.989251136779785,
-                        2.2418031692504883,
-                        7.782844066619873
-                    ]
-                },
-                "PlatformDeltaComponent": {
-                    "frameDelta": [
-                        0.0,
-                        0.0,
-                        0.0
-                    ],
-                    "previousTranslate": [
-                        0.0,
-                        0.0,
-                        0.0
-                    ]
-                },
-                "TransformComponent": {
-                    "parent": null,
-                    "rotation": [
-                        0.0,
-                        0.0,
-                        0.0,
-                        1.0
-                    ],
-                    "scale": [
-                        6.989251136779785,
-                        2.2418031692504883,
-                        7.782844066619873
-                    ],
-                    "translate": [
-                        37.12233352661133,
-                        8.29229736328125,
-                        -14.744246482849121
-                    ]
-                }
-            },
-            "prefabBase": {
-                "components": {
-                    "ColliderUpdateTag": null,
-                    "CollisionLayerComponent": {
-                        "layer": "Terrain"
-                    },
-                    "MaterialComponent": {
-                        "blendMode": "kNormal",
-                        "castShadow": true,
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "drawOutline": false,
-                        "edgeColor": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "emissiveIntensity": 1.0,
-                        "environmentCoefficient": 0.0,
-                        "noiseScrollSpeed": 0.30000001192092896,
-                        "noiseTextureName": "noise0",
-                        "receiveShadow": true,
-                        "renderMode": "kDefault",
-                        "rimPower": 2.0,
-                        "shininess": 60.0,
-                        "textureName": "resources/game/ClockworksDisease/Model/StageMap/FlowerStage/blackboard.png",
-                        "unlit": false,
-                        "uvPosition": [
-                            0.0,
-                            0.0
-                        ],
-                        "uvRotate": 0.0,
-                        "uvScale": [
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "MeshComponent": {
-                        "isVisible": true,
-                        "meshName": "resources/game/ClockworksDisease/Model/primitive/box.gltf"
-                    },
-                    "OBBCollider": {
-                        "extents": [
-                            1.944907784461975,
-                            0.649077832698822,
-                            3.8871123790740967
-                        ]
-                    },
-                    "PlatformDeltaComponent": {
-                        "frameDelta": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "previousTranslate": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ]
-                    },
-                    "TransformComponent": {
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            0.0,
-                            1.0
-                        ],
-                        "scale": [
-                            1.944907784461975,
-                            0.649077832698822,
-                            3.8871123790740967
-                        ],
-                        "translate": [
-                            23.33697509765625,
-                            9.436787605285645,
-                            69.66848754882813
-                        ]
-                    }
-                }
-            },
-            "prefabInstance": "resources/game/Prefabs\\FlowerBox.json",
-            "prefabOverrides": [
-                {
-                    "op": "replace",
-                    "path": "/components/OBBCollider/extents",
-                    "value": [
-                        6.989251136779785,
-                        2.2418031692504883,
-                        7.782844066619873
-                    ]
-                },
-                {
-                    "op": "replace",
-                    "path": "/components/TransformComponent/scale",
-                    "value": [
-                        6.989251136779785,
-                        2.2418031692504883,
-                        7.782844066619873
-                    ]
-                },
-                {
-                    "op": "replace",
-                    "path": "/components/TransformComponent/translate",
-                    "value": [
-                        37.12233352661133,
-                        8.29229736328125,
-                        -14.744246482849121
-                    ]
                 }
             ]
         },
@@ -6323,10 +5503,10 @@
                     "heightRiseFollowSpeed": 2.0,
                     "lookUpCameraClearance": 1.25,
                     "maxAutoFollowAngularSpeed": 0.6000000238418579,
-                    "maxDistance": 15.0,
+                    "maxDistance": 25.0,
                     "maxFov": 0.8500000238418579,
                     "maxPhi": 1.5707963705062866,
-                    "minDistance": 2.0,
+                    "minDistance": 3.0,
                     "minFov": 0.6499999761581421,
                     "minPhi": 0.6283185482025146,
                     "moveSpeed": 20.0,
@@ -9246,6 +8426,7 @@
                     "fadeInDuration": 0.800000011920929,
                     "fadeOutDuration": 0.699999988079071,
                     "holdDuration": 2.5,
+                    "introId": "",
                     "startDelay": 0.30000001192092896
                 },
                 "TextComponent": {
@@ -9289,6 +8470,7 @@
                         "fadeInDuration": 0.800000011920929,
                         "fadeOutDuration": 0.699999988079071,
                         "holdDuration": 11.199999809265137,
+                        "introId": "",
                         "startDelay": 1.0
                     },
                     "TextComponent": {
@@ -9635,6 +8817,7 @@
                 },
                 "StageTransitionComponent": {
                     "destinationScene": "FlowerDimension",
+                    "persistentId": "",
                     "returnPosition": [
                         24.458276748657227,
                         8.216109275817871,
@@ -9717,6 +8900,7 @@
                     },
                     "StageTransitionComponent": {
                         "destinationScene": "GameScene",
+                        "persistentId": "",
                         "returnPosition": [
                             0.0,
                             0.0,
@@ -9830,6 +9014,7 @@
                 },
                 "StageTransitionComponent": {
                     "destinationScene": "FlowerDimension",
+                    "persistentId": "",
                     "returnPosition": [
                         24.458276748657227,
                         8.216109275817871,
@@ -9912,6 +9097,7 @@
                     },
                     "StageTransitionComponent": {
                         "destinationScene": "GameScene",
+                        "persistentId": "",
                         "returnPosition": [
                             0.0,
                             0.0,

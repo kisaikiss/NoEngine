@@ -1,0 +1,142 @@
+{
+  "links": [
+    {
+      "fromNodeId": "event-1",
+      "fromPinId": "exec.out",
+      "id": "link-4",
+      "toNodeId": "action-3",
+      "toPinId": "exec.in"
+    },
+    {
+      "fromNodeId": "action-3",
+      "fromPinId": "exec.out",
+      "id": "link-6",
+      "toNodeId": "action-5",
+      "toPinId": "exec.in"
+    },
+    {
+      "fromNodeId": "action-5",
+      "fromPinId": "exec.out",
+      "id": "link-8",
+      "toNodeId": "action-7",
+      "toPinId": "exec.in"
+    },
+    {
+      "fromNodeId": "action-7",
+      "fromPinId": "exec.out",
+      "id": "link-9",
+      "toNodeId": "action-2",
+      "toPinId": "exec.in"
+    },
+    {
+      "fromNodeId": "event-10",
+      "fromPinId": "exec.out",
+      "id": "link-12",
+      "toNodeId": "action-11",
+      "toPinId": "exec.in"
+    },
+    {
+      "fromNodeId": "action-11",
+      "fromPinId": "exec.out",
+      "id": "link-14",
+      "toNodeId": "action-13",
+      "toPinId": "exec.in"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "event-1",
+      "kind": "event",
+      "position": [
+        -23.0,
+        45.0
+      ],
+      "properties": {},
+      "typeId": "engine.trigger.enter"
+    },
+    {
+      "id": "action-2",
+      "kind": "action",
+      "position": [
+        1218.0,
+        -13.0
+      ],
+      "properties": {
+        "routineId": "default",
+        "targetEntity": "Camera_1"
+      },
+      "typeId": "engine.mover.activate"
+    },
+    {
+      "id": "action-3",
+      "kind": "action",
+      "position": [
+        163.0,
+        -11.0
+      ],
+      "properties": {
+        "targetEntity": "player"
+      },
+      "typeId": "game.player.lock"
+    },
+    {
+      "id": "action-5",
+      "kind": "action",
+      "position": [
+        467.0,
+        -51.0
+      ],
+      "properties": {
+        "targetCamera": "Camera_1"
+      },
+      "typeId": "engine.camera.changeActive"
+    },
+    {
+      "id": "action-7",
+      "kind": "action",
+      "position": [
+        803.0,
+        -51.0
+      ],
+      "properties": {
+        "targetEntity": "TriggerStriker"
+      },
+      "typeId": "application.dialogue.play"
+    },
+    {
+      "id": "event-10",
+      "kind": "event",
+      "position": [
+        25.0,
+        253.0
+      ],
+      "properties": {},
+      "typeId": "application.dialogue.finished"
+    },
+    {
+      "id": "action-11",
+      "kind": "action",
+      "position": [
+        259.0,
+        213.0
+      ],
+      "properties": {
+        "targetCamera": "MainCamera"
+      },
+      "typeId": "engine.camera.changeActive"
+    },
+    {
+      "id": "action-13",
+      "kind": "action",
+      "position": [
+        658.0,
+        277.0
+      ],
+      "properties": {
+        "targetEntity": "player"
+      },
+      "typeId": "game.player.unlock"
+    }
+  ],
+  "version": 1
+}
