@@ -35,7 +35,7 @@ void TitleCursorSystem::Update(No::Registry& registry, float deltaTime) {
 			switch (cursor->options) {
 			case Option::kStart:
 				MainStageProgress::Reset();
-				event.nextScene = "OpeningScene";
+				event.nextScene = "TutorialStage";
 				break;
 			case Option::kContinue:
 				if (auto save = MainStageProgress::ReadSave()) {

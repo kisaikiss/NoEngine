@@ -1,5 +1,422 @@
 {
     "entities": {
+        "BGM": {
+            "components": {
+                "BgmComponent": {
+                    "filePath": "resources/game/ClockworksDisease/Sounds/BGM/nucleusDimension.mp3",
+                    "loop": true,
+                    "volume": 0.5
+                },
+                "EditTag": {
+                    "name": "BGM",
+                    "parent": null
+                }
+            }
+        },
+        "BigPowerItem": {
+            "components": {
+                "BigPowerItemComponent": {
+                    "grantPower": 30
+                },
+                "CollectibleItemTag": {
+                    "persistentId": ""
+                },
+                "CollisionBody": {
+                    "type": "Through"
+                },
+                "CollisionLayerComponent": {
+                    "layer": "Item"
+                },
+                "EditTag": {
+                    "name": "BigPowerItem",
+                    "parent": null
+                },
+                "EffectEmitterComponent": {
+                    "burstCount": 1,
+                    "burstInterval": 0.10000000149011612,
+                    "color": [
+                        1.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ],
+                    "count": 200,
+                    "emitRange": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "maxLifeTime": 2.0,
+                    "maxRotate": 3.1415927410125732,
+                    "maxScale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "maxSpeed": [
+                        4.0,
+                        2.0,
+                        0.5
+                    ],
+                    "minLifeTime": 1.0,
+                    "minRotate": 0.0,
+                    "minScale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "minSpeed": [
+                        4.0,
+                        0.0,
+                        -0.5
+                    ],
+                    "shape": "kPlane",
+                    "spawnOffset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "spawnRadius": 1.0,
+                    "spawnShape": "kBox",
+                    "startDelay": 0.0,
+                    "textureName": "getBigItem",
+                    "velocityDistribution": "kSphere"
+                },
+                "MaterialComponent": {
+                    "blendMode": "kAdd",
+                    "castShadow": true,
+                    "color": [
+                        2.0999999046325684,
+                        2.0,
+                        2.0,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        0.5,
+                        0.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                    "receiveShadow": true,
+                    "renderMode": "kEmissive",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "power"
+                },
+                "ParticleEmitterComponent": {
+                    "active": false,
+                    "color": [
+                        1.0,
+                        0.0,
+                        1.0,
+                        1.0
+                    ],
+                    "count": 10,
+                    "emitRange": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "frequency": 0.10000000149011612,
+                    "localPosition": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "maxCount": 100,
+                    "maxLifeTime": 1.899999976158142,
+                    "maxScale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "maxSpeed": [
+                        1.0,
+                        -1.0,
+                        1.0
+                    ],
+                    "minLifeTime": 0.699999988079071,
+                    "minScale": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "minSpeed": [
+                        -1.0,
+                        -2.0,
+                        -1.0
+                    ],
+                    "textureName": "getEffect"
+                },
+                "PointLightComponent": {
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "decay": 1.5,
+                    "intensity": 1.0,
+                    "radius": 5.199999809265137,
+                    "shadowRadius": 0.10000000149011612,
+                    "shadowSamples": "kOneRay"
+                },
+                "SphereCollider": {
+                    "localCenter": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "radius": 0.699999988079071
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "scale": [
+                        2.0,
+                        2.0,
+                        2.0
+                    ],
+                    "translate": [
+                        -4.8441948890686035,
+                        51.907230377197266,
+                        -6.2547502517700195
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "BigPowerItemComponent": {
+                        "grantPower": 30
+                    },
+                    "CollectibleItemTag": null,
+                    "CollisionBody": {
+                        "type": "Through"
+                    },
+                    "CollisionLayerComponent": {
+                        "layer": "Item"
+                    },
+                    "EffectEmitterComponent": {
+                        "burstCount": 1,
+                        "burstInterval": 0.10000000149011612,
+                        "color": [
+                            1.0,
+                            0.0,
+                            1.0,
+                            1.0
+                        ],
+                        "count": 200,
+                        "emitRange": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "maxLifeTime": 2.0,
+                        "maxRotate": 3.1415927410125732,
+                        "maxScale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "maxSpeed": [
+                            4.0,
+                            2.0,
+                            0.5
+                        ],
+                        "minLifeTime": 1.0,
+                        "minRotate": 0.0,
+                        "minScale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "minSpeed": [
+                            4.0,
+                            0.0,
+                            -0.5
+                        ],
+                        "shape": "kPlane",
+                        "spawnOffset": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "spawnRadius": 1.0,
+                        "spawnShape": "kBox",
+                        "startDelay": 0.0,
+                        "textureName": "getBigItem",
+                        "velocityDistribution": "kSphere"
+                    },
+                    "MaterialComponent": {
+                        "blendMode": "kAdd",
+                        "castShadow": true,
+                        "color": [
+                            2.0999999046325684,
+                            2.0,
+                            2.0,
+                            1.0
+                        ],
+                        "drawOutline": false,
+                        "edgeColor": [
+                            0.5,
+                            0.0,
+                            1.0,
+                            1.0
+                        ],
+                        "emissiveIntensity": 1.0,
+                        "environmentCoefficient": 0.0,
+                        "noiseScrollSpeed": 0.30000001192092896,
+                        "noiseTextureName": "resources/engine/Texture/noise/Noise_Gradients/T_Random_22.png",
+                        "receiveShadow": true,
+                        "renderMode": "kEmissive",
+                        "rimPower": 2.0,
+                        "shininess": 60.0,
+                        "textureName": "",
+                        "unlit": false,
+                        "uvPosition": [
+                            0.0,
+                            0.0
+                        ],
+                        "uvRotate": 0.0,
+                        "uvScale": [
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "MeshComponent": {
+                        "isVisible": true,
+                        "meshName": "power"
+                    },
+                    "ParticleEmitterComponent": {
+                        "active": false,
+                        "color": [
+                            1.0,
+                            0.0,
+                            1.0,
+                            1.0
+                        ],
+                        "count": 10,
+                        "emitRange": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "frequency": 0.10000000149011612,
+                        "localPosition": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "maxCount": 100,
+                        "maxLifeTime": 1.899999976158142,
+                        "maxScale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "maxSpeed": [
+                            1.0,
+                            -1.0,
+                            1.0
+                        ],
+                        "minLifeTime": 0.699999988079071,
+                        "minScale": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "minSpeed": [
+                            -1.0,
+                            -2.0,
+                            -1.0
+                        ],
+                        "textureName": "getEffect"
+                    },
+                    "PointLightComponent": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "decay": 1.5,
+                        "intensity": 1.0,
+                        "radius": 5.199999809265137,
+                        "shadowRadius": 0.10000000149011612,
+                        "shadowSamples": "kOneRay"
+                    },
+                    "SphereCollider": {
+                        "localCenter": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "radius": 0.699999988079071
+                    },
+                    "TransformComponent": {
+                        "rotation": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            2.0,
+                            2.0,
+                            2.0
+                        ],
+                        "translate": [
+                            0.028732657432556152,
+                            8.399985313415527,
+                            0.110810786485672
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\BigPowerItem.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/CollectibleItemTag",
+                    "value": {
+                        "persistentId": ""
+                    }
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/TransformComponent/translate",
+                    "value": [
+                        -4.8441948890686035,
+                        51.907230377197266,
+                        -6.2547502517700195
+                    ]
+                }
+            ]
+        },
         "Camera": {
             "components": {
                 "CameraComponent": {
@@ -12,10 +429,10 @@
                 "TransformComponent": {
                     "parent": null,
                     "rotation": [
-                        4.0468239603796974e-07,
-                        0.7967829704284668,
-                        4.0468239603796974e-07,
-                        0.604265570640564
+                        0.1142055094242096,
+                        0.7885562777519226,
+                        -0.08661048114299774,
+                        0.5980257391929626
                     ],
                     "scale": [
                         1.0,
@@ -23,8 +440,8 @@
                         1.0
                     ],
                     "translate": [
-                        -24.641010284423828,
-                        11.528522491455078,
+                        0.06142616271972656,
+                        39.614959716796875,
                         17.15386199951172
                     ]
                 }
@@ -60,18 +477,18 @@
                     "op": "replace",
                     "path": "/components/TransformComponent/rotation",
                     "value": [
-                        4.0468239603796974e-07,
-                        0.7967829704284668,
-                        4.0468239603796974e-07,
-                        0.604265570640564
+                        0.1142055094242096,
+                        0.7885562777519226,
+                        -0.08661048114299774,
+                        0.5980257391929626
                     ]
                 },
                 {
                     "op": "replace",
                     "path": "/components/TransformComponent/translate",
                     "value": [
-                        -24.641010284423828,
-                        11.528522491455078,
+                        0.06142616271972656,
+                        39.614959716796875,
                         17.15386199951172
                     ]
                 }
@@ -370,9 +787,9 @@
                 },
                 "DebugCameraComponent": {
                     "center": [
-                        -4.84576416015625,
-                        19.535186767578125,
-                        24.82973861694336
+                        -32.69636535644531,
+                        61.2820930480957,
+                        12.534381866455078
                     ],
                     "distance": 24.76100730895996,
                     "drawCenter": false,
@@ -387,10 +804,10 @@
                 "TransformComponent": {
                     "parent": null,
                     "rotation": [
-                        0.05121835693717003,
-                        0.8034522533416748,
-                        -0.06986276805400848,
-                        0.5890334248542786
+                        0.17029006779193878,
+                        0.7408073544502258,
+                        -0.2045472413301468,
+                        0.6167383790016174
                     ],
                     "scale": [
                         1.0,
@@ -398,9 +815,9 @@
                         1.0
                     ],
                     "translate": [
-                        -28.105361938476563,
-                        23.808971405029297,
-                        32.16686248779297
+                        -53.59722900390625,
+                        73.98719024658203,
+                        16.38690757751465
                     ]
                 }
             }
@@ -524,12 +941,8 @@
                     "interactable": true,
                     "lines": [
                         {
-                            "profileId": "profile_1",
-                            "text": "気づいてる？自分がありえないほど怪しいってこと。"
-                        },
-                        {
                             "profileId": "",
-                            "text": "...ああ"
+                            "text": "ある程度の魔力が手に入ったらここに戻ってきて、\n先に進んだ方が良いだろうな"
                         }
                     ],
                     "portraitFrameCount": 4,
@@ -568,11 +981,6 @@
                         1.0,
                         1.0
                     ]
-                },
-                "MoverComponent": {
-                    "active": false,
-                    "initialized": false,
-                    "startOnAwake": false
                 },
                 "PointLightComponent": {
                     "color": [
@@ -616,449 +1024,11 @@
                         1.0
                     ],
                     "translate": [
-                        -17.838607788085938,
-                        10.000415802001953,
-                        8.285995483398438
+                        -13.973184585571289,
+                        11.11843204498291,
+                        7.819904327392578
                     ]
-                },
-                "TransformRoutineComponent": {
-                    "defaultRoutineId": "One",
-                    "playbackSpeed": 1.0,
-                    "playing": false,
-                    "routines": [
-                        {
-                            "globalDuration": 7.0,
-                            "globalEasing": "EaseInQuad",
-                            "id": "One",
-                            "interpolation": "CatmullRom",
-                            "keyframes": [
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.0,
-                                        0.0,
-                                        0.0,
-                                        1.0
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        -2.420149087905884,
-                                        2.2430579662323,
-                                        -0.7344805002212524
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.2157314121723175,
-                                        -0.3227171301841736,
-                                        0.0009129931568168104,
-                                        0.9215816855430603
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        2.1496715545654297,
-                                        4.2148237228393555,
-                                        -3.7922794818878174
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        -0.21613948047161102,
-                                        0.11332567036151886,
-                                        0.015902264043688774,
-                                        0.9696329832077026
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        5.379858016967773,
-                                        6.078526973724365,
-                                        -2.0342612266540527
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        1.2791917924914742e-06,
-                                        -0.7800682783126831,
-                                        1.2791917924914742e-06,
-                                        0.6256943941116333
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        12.052172660827637,
-                                        8.68338680267334,
-                                        -4.952589988708496
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.0,
-                                        0.5404558777809143,
-                                        0.0,
-                                        0.8413723707199097
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        21.918384552001953,
-                                        8.68338680267334,
-                                        -1.4240913391113281
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.2677707076072693,
-                                        -0.043154891580343246,
-                                        0.15314611792564392,
-                                        0.9502540826797485
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        34.02308654785156,
-                                        8.68338680267334,
-                                        -5.875184059143066
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        -0.5748730897903442,
-                                        0.45948347449302673,
-                                        -0.06463488936424255,
-                                        0.673957109451294
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        44.09177780151367,
-                                        10.073880195617676,
-                                        -4.324830055236816
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.695408821105957,
-                                        -0.617878258228302,
-                                        -0.0030751307494938374,
-                                        0.3669108748435974
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        55.86909103393555,
-                                        12.584385871887207,
-                                        -8.254419326782227
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.0,
-                                        0.0,
-                                        0.0,
-                                        1.0
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        62.318328857421875,
-                                        19.18613052368164,
-                                        -5.224235534667969
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.0,
-                                        0.0,
-                                        0.0,
-                                        1.0
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        80.0,
-                                        22.0,
-                                        -2.0
-                                    ]
-                                }
-                            ],
-                            "loop": false,
-                            "useGlobalTiming": true
-                        },
-                        {
-                            "globalDuration": 7.0,
-                            "globalEasing": "EaseInOutQuad",
-                            "id": "Two",
-                            "interpolation": "CatmullRom",
-                            "keyframes": [
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.0,
-                                        0.0,
-                                        0.0,
-                                        1.0
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        80.0,
-                                        22.0,
-                                        -2.0
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.33525770902633667,
-                                        -0.008280634880065918,
-                                        0.2223888486623764,
-                                        0.9154654145240784
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        95.5055923461914,
-                                        23.935789108276367,
-                                        -2.484687328338623
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.5447304248809814,
-                                        -0.29157909750938416,
-                                        -0.1531725823879242,
-                                        0.7712253332138062
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        108.01737213134766,
-                                        22.87541961669922,
-                                        0.4801260232925415
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        -0.4627309739589691,
-                                        0.3782420754432678,
-                                        -0.027127835899591446,
-                                        0.801297128200531
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        121.0397720336914,
-                                        17.675119400024414,
-                                        5.441450119018555
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.0,
-                                        0.0,
-                                        0.0,
-                                        1.0
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        150.0,
-                                        16.0,
-                                        -4.0
-                                    ]
-                                }
-                            ],
-                            "loop": false,
-                            "useGlobalTiming": true
-                        },
-                        {
-                            "globalDuration": 6.0,
-                            "globalEasing": "EaseInOutQuad",
-                            "id": "Three",
-                            "interpolation": "CatmullRom",
-                            "keyframes": [
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.0,
-                                        0.0,
-                                        0.0,
-                                        1.0
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        150.0,
-                                        16.0,
-                                        -4.0
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.18422871828079224,
-                                        0.07846371829509735,
-                                        0.18388588726520538,
-                                        0.9623352885246277
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        162.60421752929688,
-                                        19.520349502563477,
-                                        2.4985239505767822
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        -0.3767108917236328,
-                                        -0.23609007894992828,
-                                        -0.4008820652961731,
-                                        0.8010268211364746
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        171.39732360839844,
-                                        16.66141700744629,
-                                        0.6981751918792725
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.18232236802577972,
-                                        0.19330883026123047,
-                                        0.24410992860794067,
-                                        0.9326310157775879
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        181.18719482421875,
-                                        16.66141700744629,
-                                        -3.470794200897217
-                                    ]
-                                },
-                                {
-                                    "duration": 1.0,
-                                    "easing": "Linear",
-                                    "rotation": [
-                                        0.0,
-                                        0.0,
-                                        0.0,
-                                        1.0
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    "translate": [
-                                        189.31517028808594,
-                                        16.66141700744629,
-                                        4.061901092529297
-                                    ]
-                                }
-                            ],
-                            "loop": false,
-                            "useGlobalTiming": true
-                        }
-                    ]
-                },
-                "TutorialMoverTag": null
+                }
             }
         },
         "MainCamera": {
@@ -1073,7 +1043,7 @@
                     "fadeOutDuration": 0.5,
                     "introId": "",
                     "phase": "kPlayingRoutine",
-                    "playInEditor": false
+                    "playInEditor": true
                 },
                 "CameraLockTag": null,
                 "EditTag": {
@@ -1094,10 +1064,10 @@
                     "heightRiseFollowSpeed": 2.0,
                     "lookUpCameraClearance": 1.25,
                     "maxAutoFollowAngularSpeed": 0.6000000238418579,
-                    "maxDistance": 15.0,
+                    "maxDistance": 25.0,
                     "maxFov": 0.8500000238418579,
                     "maxPhi": 1.5707963705062866,
-                    "minDistance": 2.0,
+                    "minDistance": 3.0,
                     "minFov": 0.6499999761581421,
                     "minPhi": 0.6283185482025146,
                     "moveSpeed": 20.0,
@@ -1627,27 +1597,11 @@
                     "lines": [
                         {
                             "profileId": "profile_1",
-                            "text": "で、あんた誰？負けたってどういうこと？"
+                            "text": "で、あんた誰？"
                         },
                         {
                             "profileId": "",
-                            "text": "本当に覚えていないんだな。フフフ..."
-                        },
-                        {
-                            "profileId": "",
-                            "text": "君は警察官で、犯罪者を追っていた。"
-                        },
-                        {
-                            "profileId": "",
-                            "text": "で、その犯罪者にやられてさっきの場所に飛ばされた。"
-                        },
-                        {
-                            "profileId": "",
-                            "text": "私はレイマー。その犯罪者に個人的な恨みがある。"
-                        },
-                        {
-                            "profileId": "",
-                            "text": "市民として協力させてもらうぞ。"
+                            "text": "お前の仲間だよ"
                         }
                     ],
                     "portraitFrameCount": 4,
@@ -1696,7 +1650,11 @@
                         },
                         {
                             "profileId": "",
-                            "text": "あれさえ手に入れれば奴を捕まえるのも容易だろう。"
+                            "text": "強い魔力を得るために私たちは二人でここまで来たんだ"
+                        },
+                        {
+                            "profileId": "",
+                            "text": "事故で変な場所にお前が飛ばされたときは焦ったよ"
                         },
                         {
                             "profileId": "profile_1",
@@ -1705,10 +1663,6 @@
                         {
                             "profileId": "",
                             "text": "そうだ。あれを取るための魔力を蓄える必要がある。"
-                        },
-                        {
-                            "profileId": "profile_1",
-                            "text": "魔力を手に入れるための魔力が必要なわけね。"
                         }
                     ],
                     "portraitFrameCount": 4,
@@ -1783,6 +1737,111 @@
                 },
                 "GimmickGraphComponent": {
                     "graphPath": "resources/game/ClockworksDisease/GimmickGraph/NucleusDimension/StartEvent4.json"
+                }
+            }
+        },
+        "StopPoint": {
+            "components": {
+                "DialogueComponent": {
+                    "defaultProfileId": "",
+                    "enabled": true,
+                    "firstDialogueId": "",
+                    "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
+                    "interactDistance": 5.0,
+                    "interactable": true,
+                    "lines": [
+                        {
+                            "profileId": "profile_1",
+                            "text": "この先は制作中です"
+                        }
+                    ],
+                    "portraitFrameCount": 4,
+                    "portraitTexture": "resources/game/ClockworksDisease/Texture/Portrait/Leimar.png",
+                    "profiles": [
+                        {
+                            "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
+                            "id": "profile_1",
+                            "portraitFrameCount": 4,
+                            "portraitTexture": "resources/game/ClockworksDisease/Texture/Portrait/Leimar.png",
+                            "showPortrait": false,
+                            "textScale": 1.0,
+                            "voiceFiles": [],
+                            "voiceVolume": 0.3499999940395355
+                        }
+                    ],
+                    "voiceFiles": [],
+                    "voiceVolume": 0.3499999940395355
+                },
+                "EditTag": {
+                    "name": "StopPoint",
+                    "parent": null
+                },
+                "MaterialComponent": {
+                    "blendMode": "kNormal",
+                    "castShadow": true,
+                    "color": [
+                        0.9893238544464111,
+                        0.0,
+                        0.7393525242805481,
+                        1.0
+                    ],
+                    "drawOutline": false,
+                    "edgeColor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "emissiveIntensity": 1.0,
+                    "environmentCoefficient": 0.0,
+                    "noiseScrollSpeed": 0.30000001192092896,
+                    "noiseTextureName": "noise0",
+                    "receiveShadow": true,
+                    "renderMode": "kDefault",
+                    "rimPower": 2.0,
+                    "shininess": 60.0,
+                    "textureName": "",
+                    "unlit": false,
+                    "uvPosition": [
+                        0.0,
+                        0.0
+                    ],
+                    "uvRotate": 0.0,
+                    "uvScale": [
+                        1.0,
+                        1.0
+                    ]
+                },
+                "MeshComponent": {
+                    "isVisible": true,
+                    "meshName": "resources/engine/Model/enemy.obj"
+                },
+                "SphereCollider": {
+                    "localCenter": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "radius": 1.0
+                },
+                "TransformComponent": {
+                    "parent": null,
+                    "rotation": [
+                        0.0,
+                        -0.21644680202007294,
+                        0.0,
+                        0.9762943983078003
+                    ],
+                    "scale": [
+                        1.75,
+                        1.75,
+                        1.75
+                    ],
+                    "translate": [
+                        68.68578338623047,
+                        12.819463729858398,
+                        0.35011398792266846
+                    ]
                 }
             }
         },
@@ -3848,6 +3907,107 @@
             "prefabInstance": "resources/game/Prefabs\\shaderBackground.json",
             "prefabOverrides": []
         },
+        "stageName": {
+            "components": {
+                "EditTag": {
+                    "name": "stageName",
+                    "parent": null
+                },
+                "StageIntroDisplayComponent": {
+                    "fadeInDuration": 0.800000011920929,
+                    "fadeOutDuration": 0.699999988079071,
+                    "holdDuration": 4.099999904632568,
+                    "introId": "",
+                    "startDelay": 1.0
+                },
+                "TextComponent": {
+                    "anchor": [
+                        0.5,
+                        0.5
+                    ],
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
+                    "hAlign": "kCenter",
+                    "isVisible": true,
+                    "layer": 0,
+                    "letterSpacing": 0.0,
+                    "orderInLayer": 0,
+                    "scale": 3.0,
+                    "space": "Screen",
+                    "text": "Nucleus\nDimension",
+                    "vAlign": "kMiddle"
+                },
+                "Transform2DComponent": {
+                    "parent": null,
+                    "rotation": 0.0,
+                    "scale": [
+                        1.0,
+                        1.0
+                    ],
+                    "translate": [
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "prefabBase": {
+                "components": {
+                    "StageIntroDisplayComponent": {
+                        "fadeInDuration": 0.800000011920929,
+                        "fadeOutDuration": 0.699999988079071,
+                        "holdDuration": 11.199999809265137,
+                        "introId": "",
+                        "startDelay": 1.0
+                    },
+                    "TextComponent": {
+                        "anchor": [
+                            0.5,
+                            0.5
+                        ],
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            0.0
+                        ],
+                        "fontName": "resources/engine/fonts/ISE-FONT4/Isego.otf",
+                        "hAlign": "kCenter",
+                        "isVisible": true,
+                        "layer": 0,
+                        "letterSpacing": 0.0,
+                        "orderInLayer": 0,
+                        "scale": 3.0,
+                        "space": "Screen",
+                        "text": "Nucleus\nDimension",
+                        "vAlign": "kMiddle"
+                    },
+                    "Transform2DComponent": {
+                        "rotation": 0.0,
+                        "scale": [
+                            1.0,
+                            1.0
+                        ],
+                        "translate": [
+                            0.0,
+                            0.0
+                        ]
+                    }
+                }
+            },
+            "prefabInstance": "resources/game/Prefabs\\stageName.json",
+            "prefabOverrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/StageIntroDisplayComponent/holdDuration",
+                    "value": 4.099999904632568
+                }
+            ]
+        },
         "staminaGauge": {
             "components": {
                 "EditTag": {
@@ -5138,6 +5298,7 @@
     ],
     "systems": [
         "EditSystem",
+        "BgmSystem",
         "MainStageProgressRestoreSystem",
         "NumberDisplaySystem",
         "PauseMenuSystem",
@@ -5176,6 +5337,7 @@
         "PlayerLevelUpSystem",
         "DebugSkillPointGrantSystem",
         "LevelUISystem",
+        "StageIntroDisplaySystem",
         "DialogueAutoTriggerSystem",
         "DialogueInteractSystem",
         "DialogueSystem",

@@ -36,6 +36,8 @@ constexpr float kBaseBoxOffsetY = -140.f;
 constexpr float kBaseTextPaddingX = 40.f;
 constexpr float kBaseTextScale = 0.55f;
 constexpr float kBasePortraitSize = 128.0f;
+constexpr float kBaseButtonSize = 48.0f;    // Xボタンの一辺
+constexpr float kBaseButtonMargin = 16.0f;  // ボックス右下端からの余白
 
 std::mt19937& VoiceRandom() {
 	static std::mt19937 generator{ std::random_device{}() };
@@ -153,6 +155,7 @@ void DialogueSystem::ShowLine(No::Registry& registry) {
 	registry.GetComponent<No::TextComponent>(textEntity_)->isVisible = true;
 	registry.GetComponent<No::SpriteComponent>(boxEntity_)->isVisible = true;
 	registry.GetComponent<No::SpriteComponent>(portraitEntity_)->isVisible = currentProfile_.showPortrait;
+	registry.GetComponent<No::SpriteComponent>(buttonEntity_)->isVisible = true;
 	portraitFrame_ = 0;
 	UpdatePortraitFrame(registry, 0);
 	UpdateShownText(registry); // 空文字から始める
@@ -214,6 +217,13 @@ void DialogueSystem::UpdateLayout(No::Registry& registry) {
 	portraitT->scale = { kBasePortraitSize * scale, kBasePortraitSize * scale };
 	portraitT->translate = { -boxWidth * 0.5f + kBasePortraitSize * 0.65f * scale, boxOffsetY + kBasePortraitSize * 0.12f * scale };
 
+	// Xボタンはボックスの右下隅に配置する(スプライトは中心ピボット)
+	const float buttonSize = kBaseButtonSize * scale;
+	const float buttonInset = kBaseButtonMargin * scale + buttonSize * 0.5f;
+	auto* buttonT = registry.GetComponent<No::Transform2DComponent>(buttonEntity_);
+	buttonT->scale = { buttonSize, buttonSize };
+	buttonT->translate = { boxWidth * 0.5f - buttonInset, boxOffsetY + boxHeight * 0.5f - buttonInset };
+
 	registry.GetComponent<No::TextComponent>(textEntity_)->scale = kBaseTextScale * std::max(0.01f, currentProfile_.textScale) * scale;
 
 }
@@ -257,6 +267,7 @@ void DialogueSystem::End(No::Registry& registry, bool cancelled) {
 	registry.GetComponent<No::TextComponent>(textEntity_)->isVisible = false;
 	registry.GetComponent<No::SpriteComponent>(boxEntity_)->isVisible = false;
 	registry.GetComponent<No::SpriteComponent>(portraitEntity_)->isVisible = false;
+	registry.GetComponent<No::SpriteComponent>(buttonEntity_)->isVisible = false;
 	UpdatePortraitFrame(registry, 0);
 	portraitFrame_ = 0;
 	for (auto player : registry.View<PlayerComponent>()) {
@@ -304,6 +315,16 @@ void DialogueSystem::CreateTextBox(No::Registry& registry) {
 	portrait->anchor = { 0.5f, 1.0f };
 	portrait->layer = 150001;
 	portrait->isVisible = false;
+
+	// 会話送りを示すXボタン。ボックス右下に表示する。
+	buttonEntity_ = registry.GenerateEntity();
+	registry.AddComponent<No::Transform2DComponent>(buttonEntity_);
+	auto* button = registry.AddComponent<No::SpriteComponent>(buttonEntity_);
+	button->textureHandle = NoEngine::TextureManager::LoadCovertTexture("resources/game/ClockworksDisease/Texture/UI/xButton.png");
+	button->space = NoEngine::SpriteSpace::Screen;
+	button->anchor = { 0.5f, 1.0f };
+	button->layer = 150001;
+	button->isVisible = false;
 
 	// テキスト
 	textEntity_ = registry.GenerateEntity();

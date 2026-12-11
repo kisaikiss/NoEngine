@@ -14,6 +14,7 @@ private:
 	No::Entity boxEntity_ = No::INVALID_ENTITY;
 	No::Entity portraitEntity_ = No::INVALID_ENTITY;
 	No::Entity textEntity_ = No::INVALID_ENTITY;
+	No::Entity buttonEntity_ = No::INVALID_ENTITY; // 右下のXボタン表示
 	No::Entity speaker_ = No::INVALID_ENTITY;
 	No::Entity interactingPlayer_ = No::INVALID_ENTITY;
 
