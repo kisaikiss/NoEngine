@@ -5,7 +5,7 @@ on:
       - master
 env:
   # リポジトリのルートディレクトリを基点としたソリューションファイルのパス
-  SOLUTION_FILE_PATH: project/NoEngine.sln
+  SOLUTION_FILE_PATH: project/NoEngine.slnx
   # visual studioの構成
   CONFIGURATION: Release
 jobs:
