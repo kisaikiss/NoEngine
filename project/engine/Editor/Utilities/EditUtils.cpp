@@ -372,7 +372,7 @@ void DrawSceneImGuiWindow(ECS::Registry& registry, CommandContext& ctx, ColorBuf
 #endif // USE_IMGUI
 }
 
-void SetGizmoCallback(std::function<void(const Math::Vector4& imageRect)> cb) {
+void SetGizmoCallback(const std::function<void(const Math::Vector4& imageRect)>& cb) {
 #ifdef USE_IMGUI
 	sGizmoCallback = cb;
 #else

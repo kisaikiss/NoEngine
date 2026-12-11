@@ -52,6 +52,6 @@ void RefreshSceneImGuiTexture(ColorBuffer& debugColor);
 
 void DrawGameImGuiWindow();
 void DrawSceneImGuiWindow(ECS::Registry& registry, CommandContext& ctx, ColorBuffer& worldPositionColorBuffer, ReadbackBuffer& readBackBuffer);
-void SetGizmoCallback(std::function<void(const Math::Vector4& imageRect)> cb);
+void SetGizmoCallback(const std::function<void(const Math::Vector4& imageRect)>& cb);
 
 }

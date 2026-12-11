@@ -148,7 +148,9 @@ uint32_t DynamicDescriptorHeap::DescriptorHandleCache::ComputeStagedSize() {
 }
 
 void DynamicDescriptorHeap::DescriptorHandleCache::CopyAndBindStaleTables(D3D12_DESCRIPTOR_HEAP_TYPE type, uint32_t descriptorSize,
-    DescriptorHandle destHandleStart, ID3D12GraphicsCommandList4* cmdList, void(__stdcall ID3D12GraphicsCommandList4::* setFunc)(UINT, D3D12_GPU_DESCRIPTOR_HANDLE)) {
+    const DescriptorHandle& destHandleBase, ID3D12GraphicsCommandList4* cmdList, void(__stdcall ID3D12GraphicsCommandList4::* setFunc)(UINT, D3D12_GPU_DESCRIPTOR_HANDLE)) {
+    // テーブルごとに書き込み先を進めるため、作業用のコピーを持つ。
+    DescriptorHandle destHandleStart = destHandleBase;
     uint32_t staleParamCount = 0;
     uint32_t tableSize[DescriptorHandleCache::kMaxNumDescriptorTables];
     uint32_t rootIndices[DescriptorHandleCache::kMaxNumDescriptorTables];

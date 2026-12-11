@@ -415,7 +415,7 @@ RootSignature& GetRootSignature(uint32_t rootSigId) {
 	return *sRootSignatures[rootSigId];
 }
 
-uint32_t GetRootSignatureID(std::wstring rootSigName) {
+uint32_t GetRootSignatureID(const std::wstring& rootSigName) {
 	return sRootSignatureIndexMap[rootSigName];
 }
 

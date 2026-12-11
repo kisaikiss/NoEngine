@@ -4,14 +4,14 @@
 
 namespace NoEngine {
 ColorBuffer* RenderGraphRegistry::CreateColorBuffer(const std::string& name, uint32_t width, uint32_t height, uint32_t depthOrArraySize, DXGI_FORMAT format,
-    std::optional<Math::Color> clearColor) {
+    const std::optional<Math::Color>& clearColor) {
     auto& buffer = clearColor ? colorBuffers_.try_emplace(name, *clearColor).first->second : colorBuffers_[name];
     buffer.Create(ConvertString(name), width, height, depthOrArraySize, 1, format);
     colorBufferDescs_.push_back({ name, depthOrArraySize, format });
     return &buffer;
 }
 ColorBuffer* RenderGraphRegistry::CreateColorBuffer(const std::string& name, float width, float height, uint32_t depthOrArraySize, DXGI_FORMAT format,
-    std::optional<Math::Color> clearColor) {
+    const std::optional<Math::Color>& clearColor) {
     return CreateColorBuffer(name, static_cast<uint32_t>(width), static_cast<uint32_t>(height), depthOrArraySize, format, clearColor);
 }
 ColorBuffer* RenderGraphRegistry::CreateColorBuffer(const std::string& name, uint32_t width, uint32_t height, DXGI_FORMAT format) {

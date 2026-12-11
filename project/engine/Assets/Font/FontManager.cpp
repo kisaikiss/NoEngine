@@ -118,7 +118,7 @@ public:
 		while ((volatile bool&)isLoading_)
 			this_thread::yield();
 	}
-	void CreateFromMemory(ByteArray memory);
+	void CreateFromMemory(const ByteArray& memory);
 
 private:
 	bool IsValid(void) const { return isValid_; }
@@ -132,7 +132,7 @@ private:
 	size_t referenceCount_;
 };
 
-void ManagedFont::CreateFromMemory(ByteArray ba) {
+void ManagedFont::CreateFromMemory(const ByteArray& ba) {
 	if (!ba || ba->empty()) {
 		LogWarning("FontManager: font file is empty. key : " + ConvertString(mapKey_));
 		isValid_ = false;
@@ -192,7 +192,7 @@ void FontManager::Shutdown() {
 	std::lock_guard<std::mutex> Guard(sMutex);
 	sFontCache.clear();
 }
-void FontManager::DestroyFont(std::wstring mapKey) {
+void FontManager::DestroyFont(const std::wstring& mapKey) {
 	lock_guard<mutex> Guard(sMutex);
 
 	auto iter = sFontCache.find(mapKey);

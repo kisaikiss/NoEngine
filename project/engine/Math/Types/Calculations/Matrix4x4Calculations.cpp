@@ -153,7 +153,7 @@ Vector3 TransformNormal(const Vector3& vector, const Matrix4x4& matrix) {
 	return result;
 }
 
-Matrix4x4 Inverse(Matrix4x4 matrix) {
+Matrix4x4 Inverse(const Matrix4x4& matrix) {
 	Matrix4x4 result{};
 
 	float determinant =
@@ -202,7 +202,7 @@ Matrix4x4 Inverse(Matrix4x4 matrix) {
 	return result;
 }
 
-Matrix4x4 Transpose(Matrix4x4 matrix) {
+Matrix4x4 Transpose(const Matrix4x4& matrix) {
 	Matrix4x4 result{};
 	for (int i = 0; i < 4; i++) {
 		for (int j = 0; j < 4; j++) {

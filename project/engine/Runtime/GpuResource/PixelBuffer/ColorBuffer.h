@@ -7,7 +7,7 @@ namespace NoEngine {
 /// </summary>
 class ColorBuffer : public PixelBuffer{
 public:
-    ColorBuffer(Math::Color clearColor = Math::Color(0x66cdaaff)) :
+    ColorBuffer(const Math::Color& clearColor = Math::Color(0x66cdaaff)) :
         clearColor_(clearColor), numMipMaps_(0), fragmentCount_(1), sampleCount_(1) {
         srvHandle_.ptr = D3D12_GPU_VIRTUAL_ADDRESS_UNKNOWN;
         rtvHandle_.ptr = D3D12_GPU_VIRTUAL_ADDRESS_UNKNOWN;

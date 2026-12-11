@@ -109,14 +109,14 @@ Math::Vector3 TransformNormal(const Math::Vector3& vector, const Math::Matrix4x4
 /// </summary>
 /// <param name="matrix"></param>
 /// <returns></returns>
-Math::Matrix4x4 Inverse(Math::Matrix4x4 matrix);
+Math::Matrix4x4 Inverse(const Math::Matrix4x4& matrix);
 
 /// <summary>
 /// 転置行列
 /// </summary>
 /// <param name="matrix"></param>
 /// <returns></returns>
-Math::Matrix4x4 Transpose(Math::Matrix4x4 matrix);
+Math::Matrix4x4 Transpose(const Math::Matrix4x4& matrix);
 
 /// <summary>
 /// 正射影行列

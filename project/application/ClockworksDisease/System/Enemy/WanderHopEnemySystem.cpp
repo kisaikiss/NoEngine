@@ -5,9 +5,10 @@
 namespace {
 using Phase = WanderHopEnemyStateComponent::Phase;
 
-No::Vector3 Horizontal(No::Vector3 vector) {
-	vector.y = 0.0f;
-	return vector;
+No::Vector3 Horizontal(const No::Vector3& vector) {
+	No::Vector3 horizontal = vector;
+	horizontal.y = 0.0f;
+	return horizontal;
 }
 
 No::Vector3 MoveToward(const No::Vector3& offset, float speed, float stopDistance, float deltaTime) {

@@ -10,13 +10,13 @@ namespace NoEngine {
 /// </summary>
 class WindowManager final {
 public:
-	Window* Create(std::wstring title, uint32_t width, uint32_t height, const std::wstring& iconPath = L"resources/engine/noicon.ico");
+	Window* Create(const std::wstring& title, uint32_t width, uint32_t height, const std::wstring& iconPath = L"resources/engine/noicon.ico");
 
 	void Shutdown();
 
 	bool ProcessMessage();
 
-	void SetMainWindowName(std::wstring title);
+	void SetMainWindowName(const std::wstring& title);
 
 	Window* GetWindow(const std::wstring& windowTitle);
 

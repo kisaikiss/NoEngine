@@ -33,7 +33,7 @@ void LoadMeshCollider(const std::string& filePath, TerrainMesh* outTerrain) {
     UpdateTerrainWorld(*outTerrain, Matrix4x4::IDENTITY);
 }
 
-void UpdateTerrainWorld(TerrainMesh& terrain, Matrix4x4 world) {
+void UpdateTerrainWorld(TerrainMesh& terrain, const Matrix4x4& world) {
     // 行列の全要素を比較し、親の移動や回転・スケールの変更も検出する。
     bool worldChanged = false;
     for (int row = 0; row < 4; ++row) {

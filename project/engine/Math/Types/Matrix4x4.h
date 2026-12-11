@@ -30,8 +30,8 @@ __declspec(align(16))struct Matrix4x4 {
 
 	Vector3 GetTranslate() const { return Vector3(m[3][0], m[3][1], m[3][2]); }
 
-	Vector3 Transform(const Vector3& vector);
-	Vector3 TransformNormal(const Vector3& vector);
+	Vector3 Transform(const Vector3& vector) const;
+	Vector3 TransformNormal(const Vector3& vector) const;
 
 	void MakeScale(const Vector3& scale);
 	void MakeRotate(const Quaternion& quaternion);

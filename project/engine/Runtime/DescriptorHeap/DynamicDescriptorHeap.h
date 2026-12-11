@@ -98,7 +98,7 @@ private:
         static const uint32_t kMaxNumDescriptorTables = 16;
 
         uint32_t ComputeStagedSize();
-        void CopyAndBindStaleTables(D3D12_DESCRIPTOR_HEAP_TYPE Type, uint32_t DescriptorSize, DescriptorHandle DestHandleStart, ID3D12GraphicsCommandList4* CmdList,
+        void CopyAndBindStaleTables(D3D12_DESCRIPTOR_HEAP_TYPE Type, uint32_t DescriptorSize, const DescriptorHandle& DestHandleStart, ID3D12GraphicsCommandList4* CmdList,
             void (STDMETHODCALLTYPE ID3D12GraphicsCommandList4::* SetFunc)(UINT, D3D12_GPU_DESCRIPTOR_HANDLE));
 
         DescriptorTableCache rootDescriptorTable_[kMaxNumDescriptorTables];

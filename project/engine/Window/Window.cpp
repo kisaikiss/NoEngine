@@ -20,7 +20,7 @@ Window::~Window() {
 	Destroy();
 }
 
-void Window::Create(WNDPROC windowProc, std::wstring title, uint32_t width, uint32_t height, const std::wstring& iconPath) {
+void Window::Create(WNDPROC windowProc, const std::wstring& title, uint32_t width, uint32_t height, const std::wstring& iconPath) {
 	LogInfo("Window_WindowCreateStart title : " + ConvertString(title));
 	core_.title = title;
 	isDead_ = false;

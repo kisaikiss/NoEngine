@@ -133,11 +133,11 @@ Matrix4x4::Matrix4x4(float m00, float m01, float m02, float m03,
 	m[3][0] = m30; m[3][1] = m31; m[3][2] = m32; m[3][3] = m33;
 }
 
-Vector3 Matrix4x4::Transform(const Vector3& vector) {
+Vector3 Matrix4x4::Transform(const Vector3& vector) const {
 	return MathCalculations::Transform(vector, *this);
 }
 
-Vector3 Matrix4x4::TransformNormal(const Vector3& vector) {
+Vector3 Matrix4x4::TransformNormal(const Vector3& vector) const {
 	return MathCalculations::TransformNormal(vector, *this);
 }
 

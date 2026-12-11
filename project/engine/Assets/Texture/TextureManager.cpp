@@ -23,7 +23,7 @@ public:
 		while ((volatile bool&)isLoading_)
 			this_thread::yield();
 	}
-	void CreateFromMemory(ByteArray memory, eDefaultTexture fallback, bool sRGB);
+	void CreateFromMemory(const ByteArray& memory, eDefaultTexture fallback, bool sRGB);
 private:
 
 	bool IsValid(void) const { return isValid_; }
@@ -31,7 +31,7 @@ private:
 	bool isLoading_;
 };
 
-void ManagedTexture::CreateFromMemory(ByteArray ba, eDefaultTexture fallback, bool forceSRGB) {
+void ManagedTexture::CreateFromMemory(const ByteArray& ba, eDefaultTexture fallback, bool forceSRGB) {
 	if (ba->empty()) {
 		cpuDescriptorHandle_ = GetDefaultTexture(fallback);
 		isLoading_ = false;
@@ -134,7 +134,7 @@ void TextureManager::Shutdown() {
 	lock_guard<mutex> Guard(sMutex);
 	sTextureCache.clear();
 }
-void TextureManager::DestroyTexture(std::wstring mapKey) {
+void TextureManager::DestroyTexture(const std::wstring& mapKey) {
 	lock_guard<mutex> Guard(sMutex);
 
 	auto iter = sTextureCache.find(mapKey);

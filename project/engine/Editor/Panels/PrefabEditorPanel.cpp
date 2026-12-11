@@ -34,7 +34,7 @@ void PrefabEditorPanel::Begin(const std::string& prefabPath) {
 	Open(prefabPath);
 }
 
-void PrefabEditorPanel::Open(std::string prefabPath) {
+void PrefabEditorPanel::Open(const std::string& prefabPath) {
 	try {
 		// 読み込みに成功してから切り替え、シーンのRegistryにはEntityを生成しない。
 		auto editingRegistry = std::make_shared<ECS::Registry>();

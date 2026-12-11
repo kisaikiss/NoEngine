@@ -5,7 +5,7 @@
 #include "engine/Runtime/GraphicsCore.h"
 
 namespace NoEngine {
-GraphicsPSO::GraphicsPSO(std::wstring name) : PSO(name) {
+GraphicsPSO::GraphicsPSO(const std::wstring& name) : PSO(name) {
 	// PSODescの中身を0で埋めます。
 	ZeroMemory(&psoDesc_, sizeof(psoDesc_));
 	// PSODescのメンバ変数の初期値を設定します。

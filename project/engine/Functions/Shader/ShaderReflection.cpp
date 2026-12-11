@@ -448,7 +448,7 @@ void RootSignatureBuilder::BuildFromReflection(const std::vector<ShaderReflectio
 	rootSig.Dump();
 }
 
-std::unordered_map<std::string, uint32_t>& RootSignatureBuilder::GetRootIndexMap(std::string rootSigName) {
+std::unordered_map<std::string, uint32_t>& RootSignatureBuilder::GetRootIndexMap(const std::string& rootSigName) {
 	return rootPramIndexMapMap[rootSigName];
 }
 

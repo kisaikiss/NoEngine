@@ -13,7 +13,7 @@ void Shutdown();
 extern DescriptorHeap gTextureHeap;
 
 RootSignature& GetRootSignature(uint32_t rootSigId);
-uint32_t GetRootSignatureID(std::wstring rootSigName);
+uint32_t GetRootSignatureID(const std::wstring& rootSigName);
 
 Microsoft::WRL::ComPtr<ID3D12StateObject>& GetShadowRtStateObject();
 D3D12_DISPATCH_RAYS_DESC& GetShadowDispatchRaysDesc();

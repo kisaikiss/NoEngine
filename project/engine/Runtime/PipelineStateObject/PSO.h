@@ -9,7 +9,7 @@ class RootSignature;
 /// </summary>
 class PSO {
 public:
-	PSO(std::wstring name) : name_(name), rootSignature_(nullptr), pso_(nullptr) {}
+	PSO(const std::wstring& name) : name_(name), rootSignature_(nullptr), pso_(nullptr) {}
 
 	static void DestroyAll(void);
 

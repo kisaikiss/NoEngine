@@ -32,7 +32,7 @@ bool SoundPlay(const std::string& name, float volume, bool isLoop);
 /// </summary>
 /// <param name="name">音声データ識別用の名前</param>
 /// <param name="volume">音量</param>
-void SoundEffectPlay(std::string name, float volume);
+void SoundEffectPlay(const std::string& name, float volume);
 
 /// <summary>
 /// 音声データ再生一時停止
@@ -47,7 +47,7 @@ bool SoundResume(const std::string& name);
 /// 音声データ再生完全停止(次回再生するときは最初から)
 /// </summary>
 /// <param name="name">音声データ識別用の名前</param>
-void SoundCompleteStop(std::string name);
+void SoundCompleteStop(const std::string& name);
 
 /// <summary>
 /// 全ての音声データを完全停止する(次回再生するときは最初から)
@@ -59,13 +59,13 @@ void SoundAllCompleteStop();
 /// </summary>
 /// <param name="name">音声データ識別用の名前</param>
 /// <param name="volume">音量</param>
-void SetVolume(std::string name, float volume);
+void SetVolume(const std::string& name, float volume);
 
 /// <summary>
 /// 音楽のピッチ調節
 /// </summary>
 /// <param name="name">音声データ識別用の名前</param>
 /// <param name="pitch">ピッチ</param>
-void SetPitch(std::string name, float pitch);
+void SetPitch(const std::string& name, float pitch);
 }
 }
