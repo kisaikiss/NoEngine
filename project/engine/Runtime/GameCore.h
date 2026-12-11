@@ -65,7 +65,7 @@ protected:
 	/// </summary>
 	/// <param name="name">変更先のシーン名</param>
 	/// <param name="immediate">遷移演出(true : 演出なし、false : 演出あり)</param>
-	void ChangeScene(const std::string& name, bool immediate = true, Event::SceneTransitionType type = Event::SceneTransitionType::kCircleScale, std::string customTransitionName = "") { 
+	void ChangeScene(const std::string& name, bool immediate = true, Event::SceneTransitionType type = Event::SceneTransitionType::kCircleScale, const std::string& customTransitionName = "") { 
 		sceneManager_->ChangeScene(name, immediate, type, customTransitionName);
 	}
 

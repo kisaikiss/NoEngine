@@ -20,7 +20,7 @@ struct TerrainMesh {
 };
 
 void LoadMeshCollider(const std::string& filePath, TerrainMesh* outTerrain);
-void UpdateTerrainWorld(TerrainMesh& terrain, Matrix4x4 world);
+void UpdateTerrainWorld(TerrainMesh& terrain, const Matrix4x4& world);
 }
 
 // Assimp の aiVector3D -> Math::Vector3

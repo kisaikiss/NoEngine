@@ -12,7 +12,7 @@ public:
 
     static void Initialize(const std::wstring& TextureRoot);
     static void Shutdown(void);
-    static void DestroyTexture(std::wstring mapKey);
+    static void DestroyTexture(const std::wstring& mapKey);
     static TextureRef LoadTextureFile(const std::wstring& filePath, Graphics::eDefaultTexture fallback = Graphics::eDefaultTexture::kMagenta2D, bool sRGB = false);
     static TextureRef LoadTextureFile(const std::string& filePath, Graphics::eDefaultTexture fallback = Graphics::eDefaultTexture::kMagenta2D, bool sRGB = false);
 

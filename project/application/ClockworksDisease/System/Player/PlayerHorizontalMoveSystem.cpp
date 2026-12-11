@@ -23,7 +23,8 @@ void FacePlayerTowardsMoveDirection(No::TransformComponent* transform, const No:
 	transform->rotation = transform->rotation.Slerp(transform->rotation, newRotation, deltaTime * kSlerpScale);
 }
 
-void SetPlayerWorldFacing(No::Registry& registry, No::TransformComponent& transform, No::Vector3 direction) {
+void SetPlayerWorldFacing(No::Registry& registry, No::TransformComponent& transform, const No::Vector3& worldDirection) {
+	auto direction = worldDirection;
 	auto up = No::Vector3::UP;
 	if (const auto* parent = registry.GetComponent<No::TransformComponent>(transform.parent)) {
 		auto inverseParent = parent->MakeAffineMatrix4x4(registry);

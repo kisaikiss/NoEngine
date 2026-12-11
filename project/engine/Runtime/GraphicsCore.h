@@ -51,7 +51,8 @@ public:
 	/// フレーム終了
 	/// </summary>
 	/// <param name="context">グラフィックス用のコマンドリストラッパークラス</param>
-	static void EndFrame(GraphicsContext& context, ColorBuffer& finalColor);
+	/// <returns>true : 正常, false : Presentに失敗(デバイスロスト等)。描画を続けてはいけない</returns>
+	static bool EndFrame(GraphicsContext& context, ColorBuffer& finalColor);
 
 	/// <summary>
 	/// ディスクリプタを割り当てます。
@@ -74,7 +75,7 @@ public:
 	/// Deviceの状態を確認
 	/// </summary>
 	/// <returns>true : 正常, false : 異常(RemoveDevice)</returns>
-	static void CheckDeviceStatus();
+	static bool CheckDeviceStatus();
 private:
 	GraphicsCore() = default;
 	~GraphicsCore() = default;

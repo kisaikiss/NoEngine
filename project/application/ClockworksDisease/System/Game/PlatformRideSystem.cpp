@@ -5,9 +5,9 @@
 
 namespace {
 
-No::Vector3 GetAngularDisplacement(No::Quaternion rotation) {
+No::Vector3 GetAngularDisplacement(const No::Quaternion& sourceRotation) {
 	// 同じ回転を表すクォータニオンのうち、回転角が小さい方を使う。
-	if (rotation.w < 0.f) rotation = -rotation;
+	const No::Quaternion rotation = sourceRotation.w < 0.f ? -sourceRotation : sourceRotation;
 	const No::Vector3 axis{ rotation.x, rotation.y, rotation.z };
 	const float sinHalfAngle = axis.Length();
 	const float scale = sinHalfAngle > 1e-6f

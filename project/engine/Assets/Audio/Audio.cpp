@@ -177,7 +177,7 @@ bool SoundPlay(const std::string& name, float volume, bool isLoop) {
 	return sound && StartSound(*sound->sourceVoice, *sound, name, volume, isLoop);
 }
 
-void SoundEffectPlay(std::string name, float volume) {
+void SoundEffectPlay(const std::string& name, float volume) {
 	auto* sound = FindSound(name);
 	if (!sound) return;
 
@@ -200,7 +200,7 @@ bool SoundResume(const std::string& name) {
 	return sound && CheckAudioResult(sound->sourceVoice->Start(), "Resume", name);
 }
 
-void SoundCompleteStop(std::string name) {
+void SoundCompleteStop(const std::string& name) {
 	if (SoundStop(name)) {
 		CheckAudioResult(soundData.at(name).sourceVoice->FlushSourceBuffers(), "FlushSourceBuffers", name);
 	}
@@ -215,11 +215,11 @@ void SoundAllCompleteStop() {
 	}
 }
 
-void SetVolume(std::string name, float volume) {
+void SetVolume(const std::string& name, float volume) {
 	if (auto* sound = FindSound(name)) sound->sourceVoice->SetVolume(volume);
 }
 
-void SetPitch(std::string name, float pitch) {
+void SetPitch(const std::string& name, float pitch) {
 	if (auto* sound = FindSound(name)) sound->sourceVoice->SetFrequencyRatio(pitch);
 }
 }

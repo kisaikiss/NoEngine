@@ -6,7 +6,7 @@
 namespace NoEngine {
 using namespace std;
 
-ComputePSO::ComputePSO(std::wstring name) : PSO(name) {
+ComputePSO::ComputePSO(const std::wstring& name) : PSO(name) {
 	ZeroMemory(&psoDesc_, sizeof(psoDesc_));
 	psoDesc_.NodeMask = 1;
 }

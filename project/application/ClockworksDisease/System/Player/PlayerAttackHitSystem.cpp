@@ -128,15 +128,16 @@ void UpdateDefeatMotion(No::Registry& registry, No::Entity enemy, float deltaTim
 	if (position.y < motion.launchHeight - kMaxFallDistance) DestroyDefeatedEnemy(registry, enemy, motion.instigator);
 }
 
-void DefeatEnemy(No::Registry& registry, No::Entity enemy, No::Entity player, No::Vector3 away) {
+void DefeatEnemy(No::Registry& registry, No::Entity enemy, No::Entity player, const No::Vector3& away) {
 	auto* layer = registry.GetComponent<CollisionLayerComponent>(enemy);
 	if (!layer || (layer->layer & CollisionLayerComponent::Enemy) == CollisionLayerComponent::None) return;
 	const auto* enemyTransform = registry.GetComponent<No::TransformComponent>(enemy);
 	const auto* enemyCollider = registry.GetComponent<No::CapsuleCollider>(enemy);
 	if (!enemyTransform || !enemyCollider) return;
 
-	away.y = 0.f;
-	const auto launchVelocity = away.Normalize() * kLaunchHorizontalSpeed + No::Vector3::UP * kLaunchUpSpeed;
+	No::Vector3 horizontalAway = away;
+	horizontalAway.y = 0.f;
+	const auto launchVelocity = horizontalAway.Normalize() * kLaunchHorizontalSpeed + No::Vector3::UP * kLaunchUpSpeed;
 	const auto launchHeight = enemyTransform->GetWorldPosition(registry).y;
 	*registry.AddComponent<EnemyDefeatMotionComponent>(enemy) = {*enemyCollider, launchVelocity, launchHeight, player};
 

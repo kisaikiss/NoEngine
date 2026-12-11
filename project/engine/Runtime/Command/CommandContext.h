@@ -34,7 +34,7 @@ public:
 
 	static void DestroyAllContexts(void);
 
-	static CommandContext& Begin(const std::wstring id = L"");
+	static CommandContext& Begin(const std::wstring& id = L"");
 
 	/// <summary>
 	/// 既存のコマンドをフラッシュし、現在のコンテキストを解放します。結果を uint64_t で返します。

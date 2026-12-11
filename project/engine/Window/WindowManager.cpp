@@ -18,7 +18,7 @@ wstring sMainWindowName;
 
 LRESULT CALLBACK WindowProc(HWND, UINT, WPARAM, LPARAM);
 
-Window* WindowManager::Create(std::wstring title, uint32_t width, uint32_t height, const std::wstring& iconPath) {
+Window* WindowManager::Create(const std::wstring& title, uint32_t width, uint32_t height, const std::wstring& iconPath) {
 	LogDebug("WindowManager_WindowCreateStart title : " + ConvertString(title));
 	unique_ptr<Window> window = make_unique<Window>();
 	window->Create(WindowProc, title, width, height, iconPath);
@@ -73,7 +73,7 @@ bool WindowManager::ProcessMessage() {
 	return false;
 }
 
-void WindowManager::SetMainWindowName(std::wstring title) {
+void WindowManager::SetMainWindowName(const std::wstring& title) {
 	sMainWindowName = title;
 	LogInfo("SetMainWindowName : " + ConvertString(title));
 }

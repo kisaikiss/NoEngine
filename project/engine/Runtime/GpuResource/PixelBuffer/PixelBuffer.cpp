@@ -47,7 +47,7 @@ void PixelBuffer::AssociateWithResource(const std::wstring& name, ID3D12Resource
 #endif
 }
 
-void PixelBuffer::CreateTextureResource(ID3D12Device* device, const std::wstring& name, const D3D12_RESOURCE_DESC& resourceDesc, D3D12_CLEAR_VALUE clearValue) {
+void PixelBuffer::CreateTextureResource(ID3D12Device* device, const std::wstring& name, const D3D12_RESOURCE_DESC& resourceDesc, const D3D12_CLEAR_VALUE& clearValue) {
     Destroy();
     {
         CD3DX12_HEAP_PROPERTIES HeapProps(D3D12_HEAP_TYPE_DEFAULT);

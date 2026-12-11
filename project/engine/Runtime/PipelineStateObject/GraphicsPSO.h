@@ -9,7 +9,7 @@ public:
 	/// 空のステートから開始します。
 	/// </summary>
 	/// <param name="name">PSOに付ける名前</param>
-	GraphicsPSO(std::wstring name = L"Unnamed Graphics PSO");
+	GraphicsPSO(const std::wstring& name = L"Unnamed Graphics PSO");
 
     void SetBlendState(const D3D12_BLEND_DESC& blendDesc);
     void SetRasterizerState(const D3D12_RASTERIZER_DESC& rasterizerDesc);

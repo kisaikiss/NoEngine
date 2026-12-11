@@ -138,7 +138,7 @@ public:
     /// </summary>
     /// <param name="rootSigName">生成時に指定したルートシグネチャ名</param>
     /// <returns>インデックスマップ</returns>
-    static std::unordered_map<std::string, uint32_t>& GetRootIndexMap(std::string rootSigName);
+    static std::unordered_map<std::string, uint32_t>& GetRootIndexMap(const std::string& rootSigName);
 };
 
 }

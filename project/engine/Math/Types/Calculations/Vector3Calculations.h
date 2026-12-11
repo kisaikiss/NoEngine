@@ -10,7 +10,7 @@ namespace MathCalculations {
 /// <param name="v1"></param>
 /// <param name="v2"></param>
 /// <returns></returns>
-float Dot(Math::Vector3 v1, Math::Vector3 v2);
+float Dot(const Math::Vector3& v1, const Math::Vector3& v2);
 
 /// <summary>
 /// ベクトルの外積
@@ -25,7 +25,7 @@ Math::Vector3 Cross(const Math::Vector3& v1, const Math::Vector3& v2);
 /// </summary>
 /// <param name="vector3"></param>
 /// <returns></returns>
-float Length(Math::Vector3 vector3);
+float Length(const Math::Vector3& vector3);
 
 float LengthSquared(const Math::Vector3& v);
 

@@ -42,7 +42,7 @@ protected:
     /// <param name="name">デバッグ用の名前</param>
     /// <param name="resourceDesc">リソースの設定</param>
     /// <param name="clearValue">クリアする値</param>
-    void CreateTextureResource(ID3D12Device* device, const std::wstring& name, const D3D12_RESOURCE_DESC& resourceDesc, D3D12_CLEAR_VALUE clearValue);
+    void CreateTextureResource(ID3D12Device* device, const std::wstring& name, const D3D12_RESOURCE_DESC& resourceDesc, const D3D12_CLEAR_VALUE& clearValue);
 
     /// <summary>
     /// 指定したDXGI_FORMATのTYPELESS版を返します。

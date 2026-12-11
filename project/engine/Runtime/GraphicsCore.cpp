@@ -49,7 +49,9 @@ ImTextureID sDebugTexture;
 #endif // USE_IMGUI
 
 // レイトレーシングが有効か
-bool sIsEnableRaytracing = false;
+// true : GPUがサポートしていれば有効にする / false : サポートの有無に関わらず強制的に無効にする
+// CheckRaytracingEnable() でサポート外と判定された場合は false に落とされる
+bool sIsEnableRaytracing = true;
 
 }
 
@@ -202,7 +204,7 @@ void GraphicsCore::StartFrame(GraphicsContext& context) {
 	context.SetViewportAndScissor(sViewport, sScissorRect);
 }
 
-void GraphicsCore::EndFrame(GraphicsContext& context, ColorBuffer& finalColor) {
+bool GraphicsCore::EndFrame(GraphicsContext& context, ColorBuffer& finalColor) {
 	// 本描画
 	sBackBufferIndex = sSwapChain->GetSwapChain()->GetCurrentBackBufferIndex();
 	context.TransitionResource(*sFrameBuffers[sBackBufferIndex].get(), D3D12_RESOURCE_STATE_RENDER_TARGET);
@@ -229,22 +231,38 @@ void GraphicsCore::EndFrame(GraphicsContext& context, ColorBuffer& finalColor) {
 		ImGui::RenderPlatformWindowsDefault();
 	}
 #endif
-	sSwapChain->Get()->Present(1, 0);
+	HRESULT hr = sSwapChain->Get()->Present(1, 0);
+
+	if (hr == DXGI_ERROR_DEVICE_REMOVED || hr == DXGI_ERROR_DEVICE_RESET) {
+		// デバイスロスト。詳細な理由は GetDeviceRemovedReason で取得する
+		LogCritical("Present() failed: device lost");
+		return CheckDeviceStatus();
+	}
+
+	if (FAILED(hr)) {
+		// デバイスロスト以外の失敗。継続できないので異常として返す
+		LogCritical("Present() failed: " + GetHResultMessage(hr));
+		return false;
+	}
+
+	// DXGI_STATUS_OCCLUDED などの成功コードは正常扱い
+	return true;
 }
 
 bool GraphicsCore::IsEnableRaytracing() {
 	return sIsEnableRaytracing;
 }
 
-void GraphicsCore::CheckDeviceStatus() {
+bool GraphicsCore::CheckDeviceStatus() {
 	HRESULT hr = sGraphicsDevice->GetDevice()->GetDeviceRemovedReason();
 
 	if (SUCCEEDED(hr)) {
-		return; //!< 正常
+		return true; //!< 正常
 	}
 
-	LogCritical(GetHResultMessage(hr));
-	assert(false);
+	// Release版でも呼び出し側が描画を止められるよう、assert ではなく false を返す
+	LogCritical("Device removed: " + GetHResultMessage(hr));
+	return false;
 }
 
 void GraphicsCore::CreatePixelBuffer() {
@@ -326,10 +344,16 @@ void GraphicsCore::CheckRaytracingEnable() {
 	HRESULT hr = sGraphicsDevice->GetDevice()->CheckFeatureSupport(D3D12_FEATURE_D3D12_OPTIONS5, &option, sizeof(option));
 
 	if (FAILED(hr) || option.RaytracingTier == D3D12_RAYTRACING_TIER_NOT_SUPPORTED) {
-		sIsEnableRaytracing =  false; // Raytracingがサポートされていない
+		sIsEnableRaytracing = false; // Raytracingがサポートされていない
+		return; // 下の判定で上書きされないようにここで抜ける
 	}
 
-	sIsEnableRaytracing = true; // Raytracingがサポートされていたら有効にする。
+	// サポートされていても、初期値で無効化されていればそのまま無効にしておく
+	if (sIsEnableRaytracing) {
+		LogDebug("Raytracing is enabled");
+	} else {
+		LogDebug("Raytracing is supported but disabled by setting");
+	}
 }
 
 }

@@ -39,7 +39,7 @@ public:
 	/// <param name="width">ウィンドウの幅</param>
 	/// <param name="height">ウィンドウの高さ</param>
 	/// <param name="iconPath">アイコンパス</param>
-	void Create(WNDPROC windowProc, std::wstring title, uint32_t width, uint32_t height, const std::wstring& iconPath = L"");
+	void Create(WNDPROC windowProc, const std::wstring& title, uint32_t width, uint32_t height, const std::wstring& iconPath = L"");
 
 	/// <summary>
 	/// ウィンドウハンドルを取得

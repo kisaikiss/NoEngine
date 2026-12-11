@@ -21,7 +21,7 @@ public:
 
 private:
 	enum class PendingAction { None, Close, Switch };
-	void Open(std::string prefabPath);
+	void Open(const std::string& prefabPath);
 	void Clear();
 	void CompletePendingAction();
 	bool SaveAndApply(ECS::Registry& sceneRegistry);

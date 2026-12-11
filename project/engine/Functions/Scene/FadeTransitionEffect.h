@@ -6,7 +6,7 @@ namespace NoEngine {
 namespace Scene {
 class FadeTransitionEffect : public ITransitionEffect {
 public:
-	explicit FadeTransitionEffect(Math::Color color = Math::Color::BLACK) : color_(color) {}
+	explicit FadeTransitionEffect(const Math::Color& color = Math::Color::BLACK) : color_(color) {}
 	void OnFadingOutStart(ECS::Registry& registry) override { CreateOverlay(registry, 0.f); }
 	void UpdateFadingOut(ECS::Registry& registry, float t) override {
 		UpdateOverlay(registry, Easing::ApplyEasing(Easing::EasingType::EaseInOutSine, t));

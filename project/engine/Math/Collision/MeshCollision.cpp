@@ -363,9 +363,11 @@ struct MovementBox {
 	bool carriesMover;
 };
 
-CapsuleMoveResult MoveCapsuleAgainstTerrainAndBoxes(ECS::Registry& registry, CapsuleWorld capsule,
+CapsuleMoveResult MoveCapsuleAgainstTerrainAndBoxes(ECS::Registry& registry, const CapsuleWorld& startCapsule,
 	const Vector3& displacement, Vector3* velocity, float groundSnapDistance, float minGroundNormalY,
 	std::span<const MovementBox> boxes, bool checkSupport) {
+	// 押し出しやスライドで位置を更新するため、作業用のコピーを持つ。
+	CapsuleWorld capsule = startCapsule;
 	const auto sweep = [&](const Vector3& motion) {
 		auto nearest = SweepCapsuleTerrain(registry, capsule, motion);
 		bool carriesMover = false;
@@ -451,13 +453,13 @@ CapsuleMoveResult MoveCapsuleAgainstTerrainAndBoxes(ECS::Registry& registry, Cap
 }
 }
 
-Vector3 MoveCapsuleTerrain(ECS::Registry& registry, CapsuleWorld capsule,
+Vector3 MoveCapsuleTerrain(ECS::Registry& registry, const CapsuleWorld& capsule,
 	const Vector3& displacement, Vector3* velocity, float groundSnapDistance, float minGroundNormalY) {
 	return MoveCapsuleAgainstTerrainAndBoxes(registry, capsule, displacement, velocity, groundSnapDistance,
 		minGroundNormalY, {}, false).displacement;
 }
 
-CapsuleMoveResult MoveCapsule(ECS::Registry& registry, ECS::Entity mover, CapsuleWorld capsule,
+CapsuleMoveResult MoveCapsule(ECS::Registry& registry, ECS::Entity mover, const CapsuleWorld& capsule,
 	const Vector3& displacement, Vector3* velocity, float groundSnapDistance, float minGroundNormalY) {
 	const auto* ground = registry.GetComponent<Component::GroundStateComponent>(mover);
 	const auto blocksMovement = [&](ECS::Entity box) {

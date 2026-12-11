@@ -59,7 +59,7 @@ void CommandContext::DestroyAllContexts(void) {
 	GraphicsCore::sContextManager.DestroyAllContexts();
 }
 
-CommandContext& CommandContext::Begin(const std::wstring id) {
+CommandContext& CommandContext::Begin(const std::wstring& id) {
 	CommandContext* newContext = GraphicsCore::sContextManager.AllocateContext(D3D12_COMMAND_LIST_TYPE_DIRECT);
 	newContext->SetID(id);
 	return *newContext;

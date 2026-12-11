@@ -61,12 +61,18 @@ int RunApplication(std::unique_ptr<IGameApp> game) {
 #endif
 	
 	CalculateDeltaTime();
+	// 終了コード(デバイスロスト等の異常終了時は 1)
+	int exitCode = 0;
 	// メインループ
 	while (GraphicsCore::sWindowManager.ProcessMessage() == 0) {
 #ifdef USE_IMGUI
 		frameProfiler.BeginFrame();
 #endif
-		GraphicsCore::CheckDeviceStatus();
+		// デバイスが壊れていたら描画を続けずにループを抜ける(Release版でも有効)
+		if (!GraphicsCore::CheckDeviceStatus()) {
+			exitCode = 1;
+			break;
+		}
 
 		UINT newWidth, newHeight;
 		if (GraphicsCore::sWindowManager.GetMainWindow()->ConsumeResizeRequest(newWidth, newHeight)) {
@@ -102,10 +108,15 @@ int RunApplication(std::unique_ptr<IGameApp> game) {
 #endif
 		Log::GetInstance().DrawImGuiWindow("Console");
 
-		GraphicsCore::EndFrame(context, renderPassScheduler.GetScreenDrawBuffer());
+		const bool presentSucceeded = GraphicsCore::EndFrame(context, renderPassScheduler.GetScreenDrawBuffer());
 #ifdef USE_IMGUI
 		frameProfiler.EndFrame();
 #endif
+		// Presentに失敗(デバイスロスト等)したら次のフレームを描画しない
+		if (!presentSucceeded) {
+			exitCode = 1;
+			break;
+		}
 		if (game->Exit()) break;
 	}
 
@@ -115,7 +126,7 @@ int RunApplication(std::unique_ptr<IGameApp> game) {
 	game->Cleanup();
 	EngineFinalize();
 
-	return 0;
+	return exitCode;
 }
 
 void EngineInitialize() {

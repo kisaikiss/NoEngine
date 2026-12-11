@@ -9,7 +9,7 @@ class FontManager {
 public:
 	static void Initialize(const std::wstring& FontRoot);
 	static void Shutdown(void);
-	static void DestroyFont(std::wstring mapKey);
+	static void DestroyFont(const std::wstring& mapKey);
 
 	// filePath: グリフメタデータファイル(テキスト形式, 書式は FontManager.cpp 冒頭のコメント参照)
 	// メタデータ内のATLAS行に書かれたパスを使い、アトラステクスチャはTextureManager経由でロードされる

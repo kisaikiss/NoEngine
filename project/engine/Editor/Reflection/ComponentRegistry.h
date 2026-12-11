@@ -16,7 +16,7 @@ public:
 	
 	static const std::vector<TypeInfo>& GetAll() { return Get().components_; }
 	
-	static TypeInfo* FindByName(std::string name) {
+	static TypeInfo* FindByName(const std::string& name) {
 		for (auto& comp : Get().components_) {
 			if (comp.name == name) {
 				return &comp;

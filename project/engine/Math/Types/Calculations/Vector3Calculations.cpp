@@ -3,7 +3,7 @@
 namespace NoEngine {
 namespace MathCalculations {
 using namespace Math;
-float Dot(Vector3 v1, Vector3 v2) {
+float Dot(const Vector3& v1, const Vector3& v2) {
 	return v1.x * v2.x + v1.y * v2.y + v1.z * v2.z;
 }
 
@@ -15,7 +15,7 @@ Vector3 Cross(const Vector3& v1, const Vector3& v2) {
 	return result;
 }
 
-float Length(Vector3 vector3) {
+float Length(const Vector3& vector3) {
 	return sqrtf(powf(vector3.x, 2.0f) + powf(vector3.y, 2.0f) + powf(vector3.z, 2.0f));
 }
 
